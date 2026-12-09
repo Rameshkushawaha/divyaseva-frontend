@@ -1,0 +1,606 @@
+
+    <app-site-header />
+    <section class="puja-detail-hero">
+      <div class="container">
+        <a class="puja-detail-back" routerLink="/puja">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 18-6-6 6-6M9 12h11" />
+          </svg>
+          All pujas
+        </a>
+        <div class="puja-detail-hero-grid">
+          <div class="puja-detail-visual">
+            <img id="detail-image" [src]="heroImage()" [alt]="puja()?.name + ' ritual' || 'Puja ritual'" />
+            <span class="puja-detail-visual-mark" aria-hidden="true">ॐ</span>
+          </div>
+          <div class="puja-detail-intro">
+            <span class="eyebrow"
+              ><span class="eyebrow-line"></span
+              ><span id="detail-category">{{ puja()?.category || "SACRED RITUAL" }}</span></span
+            >
+            <h1 id="detail-title">{{ puja()?.name || "Puja details" }}</h1>
+            <p class="puja-detail-deity" id="detail-deity">{{ deityLine() }}</p>
+            <p class="puja-detail-description" id="detail-description">{{ puja()?.description }}</p>
+            <div class="puja-detail-facts">
+              <div>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+                  <circle cx="12" cy="10" r="2.4" />
+                </svg>
+                <span
+                  ><small>Temple</small><strong id="detail-temple">{{ puja()?.temple_name }}</strong
+                ></span>
+              </div>
+              <div>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <span
+                  ><small>Approx. duration</small
+                  ><strong id="detail-duration">{{ puja()?.duration }}</strong
+                ></span>
+              </div>
+              <div>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 20h16M6 17V8l6-5 6 5v9M9 17v-5h6v5" />
+                </svg>
+                <span
+                  ><small>Deity</small><strong id="detail-deity-fact">{{ puja()?.deity }}</strong
+                ></span>
+              </div>
+            </div>
+            <p class="puja-detail-disclaimer">
+              Demo listing · no live temple availability or booking.
+            </p>
+            <a class="puja-detail-hero-cta" href="#detail-packages">Select Puja Package</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="puja-detail-overview"
+      id="detail-overview"
+      aria-labelledby="detail-overview-title"
+      tabindex="-1"
+    >
+      <div class="home-section-heading">
+        <span class="heading-flourish" aria-hidden="true"></span>
+        <div>
+          <h2 id="detail-overview-title">About this Puja</h2>
+          <p id="detail-package-subtitle">{{ puja()?.description }}</p>
+        </div>
+        <span class="heading-flourish" aria-hidden="true"></span>
+      </div>
+      <div class="container puja-detail-overview-container">
+        <nav class="puja-detail-tabs" role="tablist" aria-label="Puja details" (keydown)="onTabKeydown($event)">
+          @for (tab of tabs; track tab.id) {
+            <button
+              type="button"
+              role="tab"
+              [attr.id]="'detail-tab-' + tab.id"
+              [attr.aria-controls]="'detail-panel-' + tab.id"
+              [attr.aria-selected]="activeTab() === tab.id"
+              [class.is-active]="activeTab() === tab.id"
+              [tabindex]="activeTab() === tab.id ? 0 : -1"
+              (click)="setTab(tab.id)"
+            >
+              {{ tab.label }}
+            </button>
+          }
+        </nav>
+        <article class="puja-detail-overview-card" aria-label="Selected puja information">
+          <div class="puja-detail-overview-meta">
+            <div class="puja-detail-overview-meta-items">
+              <span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-7h6v7M8 9h.01M12 9h.01M16 9h.01" />
+                </svg>
+                <strong id="detail-overview-temple">{{ puja()?.temple_name }}</strong>
+              </span>
+              <span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <strong id="detail-overview-duration">{{ puja()?.duration }}</strong>
+              </span>
+            </div>
+
+            <div class="puja-detail-overview-label">
+              <strong>ABOUT THIS PUJA</strong>
+              <span id="detail-overview-category">{{ puja()?.name }}</span>
+            </div>
+          </div>
+          <div class="puja-detail-overview-body">
+            <section
+              id="detail-panel-about"
+              class="puja-detail-tab-panel"
+              role="tabpanel"
+              aria-labelledby="detail-tab-about"
+              [hidden]="activeTab() !== 'about'"
+            >
+              <h3>Overview</h3>
+              <p id="detail-full-description">{{ puja()?.full_description || puja()?.description }}</p>
+            </section>
+            <section
+              id="detail-panel-temple"
+              class="puja-detail-tab-panel"
+              role="tabpanel"
+              aria-labelledby="detail-tab-temple"
+              [hidden]="activeTab() !== 'temple'"
+            >
+              <h3>Deity &amp; Temple Details</h3>
+              <div class="puja-detail-inline-info">
+                <div>
+                  <strong>Presiding deity</strong
+                  ><span id="detail-deity-name">{{ puja()?.deity }}</span>
+                  <p id="detail-deity-description">{{ deityDescription() }}</p>
+                </div>
+                <div>
+                  <strong>Temple reference</strong
+                  ><span id="detail-temple-name">{{ puja()?.temple_name }}</span>
+                  <p id="detail-temple-description">
+                    This is the temple reference for this demo listing. Temple affiliation,
+                    participation and availability have not been confirmed.
+                  </p>
+                </div>
+              </div>
+            </section>
+            <section
+              id="detail-panel-benefits"
+              class="puja-detail-tab-panel"
+              role="tabpanel"
+              aria-labelledby="detail-tab-benefits"
+              [hidden]="activeTab() !== 'benefits'"
+            >
+              <h3>Benefits &amp; Significance</h3>
+              <p>
+                Devotional practices can hold personal meaning; these are
+                intentions for reflection, not promised outcomes.
+              </p>
+              <ul class="puja-detail-panel-list">
+                <li>A moment for prayer, gratitude and personal sankalp.</li>
+                <li>A devotional connection with the puja’s deity and tradition.</li>
+                <li>An opportunity to include loved ones in a shared prayer.</li>
+              </ul>
+            </section>
+            <section
+              id="detail-panel-process"
+              class="puja-detail-tab-panel"
+              role="tabpanel"
+              aria-labelledby="detail-tab-process"
+              [hidden]="activeTab() !== 'process'"
+            >
+              <h3>Puja Process</h3>
+              <p>
+                Ritual practices vary by tradition and temple. This is a
+                general illustration, not a confirmed schedule.
+              </p>
+              <ol class="puja-detail-panel-list">
+                <li><strong>Sankalp:</strong> Begin with a prayerful intention.</li>
+                <li><strong>Invocation:</strong> Offer a respectful invocation to the presiding deity.</li>
+                <li><strong>Prayer &amp; offerings:</strong> Continue with customary prayers, mantra or devotional recitation.</li>
+                <li><strong>Closing prayer:</strong> Conclude with gratitude and a prayer for wellbeing.</li>
+              </ol>
+            </section>
+            <section
+              id="detail-panel-why"
+              class="puja-detail-tab-panel"
+              role="tabpanel"
+              aria-labelledby="detail-tab-why"
+              [hidden]="activeTab() !== 'why'"
+            >
+              <h3>Why Perform This Puja?</h3>
+              <p id="detail-why-description">{{ whyDescription() }}</p>
+            </section>
+            <section
+              id="detail-panel-participate"
+              class="puja-detail-tab-panel"
+              role="tabpanel"
+              aria-labelledby="detail-tab-participate"
+              [hidden]="activeTab() !== 'participate'"
+            >
+              <h3>How to Participate</h3>
+              <p>
+                Select a package to open the demo login form. SMS delivery and
+                OTP verification are not configured, so a puja request cannot
+                be completed yet.
+              </p>
+              <a class="puja-detail-panel-link" href="#detail-packages"
+                >View Puja Packages <span aria-hidden="true">→</span></a
+              >
+            </section>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="puja-detail-content-section">
+      <div class="container puja-detail-sections">
+        <section
+          class="puja-detail-section puja-detail-packages"
+          id="detail-packages"
+          aria-labelledby="detail-packages-title"
+        >
+          <div class="home-section-heading">
+            <span class="heading-flourish" aria-hidden="true"></span>
+            <div>
+              <h2 id="detail-packages-title">Participate in Puja</h2>
+              <p>Seek divine blessings with our most booked and revered pujas</p>
+            </div>
+            <span class="heading-flourish" aria-hidden="true"></span>
+          </div>
+          <form class="puja-detail-selection" id="puja-detail-form" (ngSubmit)="bookSelectedPackage()">
+            <label class="field puja-detail-date-field"
+              >Preferred date <span class="optional">(optional)</span>
+              <input
+                id="detail-date"
+                name="detailDate"
+                type="date"
+                [min]="todayIso()"
+                [(ngModel)]="selectedDate"
+                [ngModelOptions]="{ standalone: true }"
+              />
+            </label>
+            <fieldset class="puja-package-field">
+              <div class="puja-detail-package-grid">
+                <article class="puja-detail-package-card">
+                  <label class="puja-detail-package-select"
+                    ><input
+                      type="radio"
+                      name="package"
+                      value="individual"
+                      required
+                      [(ngModel)]="selectedPackage"
+                      [ngModelOptions]="{ standalone: true }"
+                    /><span
+                      class="puja-detail-package-avatar"
+                      aria-hidden="true"
+                      ><svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4.5 21a7.5 7.5 0 0 1 15 0z" /></svg></span
+                    ><strong>Individual Puja</strong
+                    ><small>1 Devotee</small></label
+                  >
+                  <div class="puja-detail-package-price">
+                    <strong id="detail-price-individual">{{ packagePrice("individual") | rupees }}</strong
+                    ><small>illustrative estimate · demo only</small>
+                  </div>
+                  <ul>
+                    <li>Sankalp with your Name &amp; Gotra</li>
+                    <li>One devotee in request summary</li>
+                    <li>Date and time preference can be added</li>
+                    <li>No live ritual, video or delivery</li>
+                  </ul>
+                  <button
+                    class="puja-detail-package-cta"
+                    type="button"
+                    data-package-select="individual"
+                    (click)="bookPackage('individual')"
+                  >
+                    Book Puja
+                  </button>
+                </article>
+                <article class="puja-detail-package-card">
+                  <span class="puja-detail-package-badge">🔥 Most Chosen</span>
+                  <label class="puja-detail-package-select"
+                    ><input
+                      type="radio"
+                      name="package"
+                      value="partner"
+                      [(ngModel)]="selectedPackage"
+                      [ngModelOptions]="{ standalone: true }"
+                    /><span
+                      class="puja-detail-package-avatar"
+                      aria-hidden="true"
+                      ><svg viewBox="0 0 32 24">
+                        <circle cx="11" cy="7" r="4" />
+                        <path d="M3.5 21a7.5 7.5 0 0 1 15 0z" />
+                        <circle cx="23" cy="8" r="3.5" />
+                        <path d="M19 15a6.7 6.7 0 0 1 9.5 6" /></svg></span
+                    ><strong>Partner Puja</strong
+                    ><small>Up to 2 Devotees</small></label
+                  >
+                  <div class="puja-detail-package-price">
+                    <strong id="detail-price-partner">{{ packagePrice("partner") | rupees }}</strong
+                    ><small>illustrative estimate · demo only</small>
+                  </div>
+                  <ul>
+                    <li>Joint sankalp for both Names &amp; Gotras</li>
+                    <li>Two devotees in request summary</li>
+                    <li>Date and time preference can be added</li>
+                    <li>No live ritual, video or delivery</li>
+                  </ul>
+                  <button
+                    class="puja-detail-package-cta"
+                    type="button"
+                    data-package-select="partner"
+                    (click)="bookPackage('partner')"
+                  >
+                    Book Puja
+                  </button>
+                </article>
+                <article class="puja-detail-package-card">
+                  <span class="puja-detail-package-badge">★ Best Value</span>
+                  <label class="puja-detail-package-select"
+                    ><input
+                      type="radio"
+                      name="package"
+                      value="family"
+                      [(ngModel)]="selectedPackage"
+                      [ngModelOptions]="{ standalone: true }"
+                    /><span
+                      class="puja-detail-package-avatar"
+                      aria-hidden="true"
+                      ><svg viewBox="0 0 36 26">
+                        <circle cx="18" cy="6" r="3.5" />
+                        <path d="M11 16a7 7 0 0 1 14 0z" />
+                        <circle cx="7" cy="9" r="3" />
+                        <path d="M1 22a6 6 0 0 1 11-3" />
+                        <circle cx="29" cy="9" r="3" />
+                        <path d="M24 19a6 6 0 0 1 11 3" /></svg></span
+                    ><strong>Family Puja</strong
+                    ><small>Up to 5 Devotees</small></label
+                  >
+                  <div class="puja-detail-package-price">
+                    <strong id="detail-price-family">{{ packagePrice("family") | rupees }}</strong
+                    ><small>illustrative estimate · demo only</small>
+                  </div>
+                  <ul>
+                    <li>Family sankalp for up to 5 devotees</li>
+                    <li>Five devotees in request summary</li>
+                    <li>Date and time preference can be added</li>
+                    <li>No live ritual, video or delivery</li>
+                  </ul>
+                  <button
+                    class="puja-detail-package-cta"
+                    type="button"
+                    data-package-select="family"
+                    (click)="bookPackage('family')"
+                  >
+                    Book Puja
+                  </button>
+                </article>
+                <article class="puja-detail-package-card">
+                  <label class="puja-detail-package-select"
+                    ><input
+                      type="radio"
+                      name="package"
+                      value="joint-family"
+                      [(ngModel)]="selectedPackage"
+                      [ngModelOptions]="{ standalone: true }"
+                    /><span
+                      class="puja-detail-package-avatar"
+                      aria-hidden="true"
+                      ><svg viewBox="0 0 36 26">
+                        <circle cx="18" cy="6" r="3.5" />
+                        <path d="M11 16a7 7 0 0 1 14 0z" />
+                        <circle cx="7" cy="9" r="3" />
+                        <path d="M1 22a6 6 0 0 1 11-3" />
+                        <circle cx="29" cy="9" r="3" />
+                        <path d="M24 19a6 6 0 0 1 11 3" /></svg></span
+                    ><strong>Joint Family Puja</strong
+                    ><small>Up to 10 Devotees</small></label
+                  >
+                  <div class="puja-detail-package-price">
+                    <strong id="detail-price-joint-family">{{ packagePrice("joint-family") | rupees }}</strong
+                    ><small>illustrative estimate · demo only</small>
+                  </div>
+                  <ul>
+                    <li>Joint family sankalp for up to 10 devotees</li>
+                    <li>Ten devotees in request summary</li>
+                    <li>Date and time preference can be added</li>
+                    <li>No live ritual, video or delivery</li>
+                  </ul>
+                  <button
+                    class="puja-detail-package-cta"
+                    type="button"
+                    data-package-select="joint-family"
+                    (click)="bookPackage('joint-family')"
+                  >
+                    Book Puja
+                  </button>
+                </article>
+              </div>
+            </fieldset>
+
+            <p class="puja-detail-selection-disclaimer">
+              Book Puja opens a demo login form. SMS delivery and OTP
+              verification are not configured, so requests cannot be completed
+              and no details are saved.
+            </p>
+            <button class="btn btn-primary btn-large btn-block" id="detail-book-submit" type="submit">
+              Book a puja
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons.svg#arrow-right"></use>
+              </svg>
+            </button>
+          </form>
+        </section>
+
+        <section
+          class="puja-detail-section puja-detail-inclusions"
+          id="detail-included"
+          aria-labelledby="detail-included-title"
+        >
+          <div class="home-section-heading">
+            <span class="heading-flourish" aria-hidden="true"></span>
+            <div>
+              <h2 id="detail-included-title">Every Puja Package Includes</h2>
+              <p>
+                Included in this website's demo request flow, not a list of
+                confirmed temple services.
+              </p>
+            </div>
+            <span class="heading-flourish" aria-hidden="true"></span>
+          </div>
+
+          <ul class="puja-detail-included">
+            <li>
+              <span aria-hidden="true">♧</span>
+              <div>
+                <h3>Puja request</h3>
+                <p>Your chosen puja is carried into the request form.</p>
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">✧</span>
+              <div>
+                <h3>Sankalp details</h3>
+                <p>Add devotee names and a prayer intention to your demo request.</p>
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">◷</span>
+              <div>
+                <h3>Date &amp; time preference</h3>
+                <p>Your preferred date and example time slot appear in the request.</p>
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">♙</span>
+              <div>
+                <h3>Package participants</h3>
+                <p>The selected package sets a participant count in the summary.</p>
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">✓</span>
+              <div>
+                <h3>Login form</h3>
+                <p>
+                  Enter a name and mobile number in the demo form. SMS
+                  delivery and OTP verification are not available.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section
+          class="puja-detail-section puja-detail-reviews home-section home-reviews-section review-experience-section"
+          id="detail-reviews"
+          aria-labelledby="detail-reviews-title"
+        >
+          <div class="home-section-heading">
+            <span class="heading-flourish" aria-hidden="true"></span>
+            <div>
+              <h2 id="detail-reviews-title">Reviews &amp; Ratings</h2>
+              <p>Sample reviews · demonstration only, not verified</p>
+            </div>
+            <span class="heading-flourish" aria-hidden="true"></span>
+          </div>
+
+          <div class="home-reviews">
+            <article>
+              <span class="review-avatar review-avatar-one" aria-hidden="true">PS</span>
+              <div>
+                <div class="review-stars" aria-label="Sample 5 out of 5 stars">★★★★★</div>
+                <p>
+                  “The puja details were clear and helped me understand the
+                  ritual and its traditional significance.”
+                </p>
+                <div class="review-meta">
+                  <strong>Sample devotee</strong>
+                  <small>Demo review</small>
+                </div>
+              </div>
+            </article>
+            <article>
+              <span class="review-avatar review-avatar-two" aria-hidden="true">AV</span>
+              <div>
+                <div class="review-stars" aria-label="Sample 5 out of 5 stars">★★★★★</div>
+                <p>
+                  “The information was easy to follow and made it simple to
+                  explore the puja steps.”
+                </p>
+                <div class="review-meta">
+                  <strong>Sample devotee</strong>
+                  <small>Demo review</small>
+                </div>
+              </div>
+            </article>
+            <article>
+              <span class="review-avatar review-avatar-three" aria-hidden="true">NR</span>
+              <div>
+                <div class="review-stars" aria-label="Sample 5 out of 5 stars">★★★★★</div>
+                <p>
+                  “I appreciated having the package and participation details
+                  together in one place.”
+                </p>
+                <div class="review-meta">
+                  <strong>Sample devotee</strong>
+                  <small>Demo review</small>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section
+          class="home-section home-faq-section faq-experience-section"
+          id="detail-faq"
+          aria-labelledby="detail-faq-title"
+        >
+          <div class="home-section-heading">
+            <span class="heading-flourish" aria-hidden="true"></span>
+            <div>
+              <h2 id="detail-faq-title">Frequently Asked Questions</h2>
+              <p>Answers about this puja and the demo booking flow</p>
+            </div>
+            <span class="heading-flourish" aria-hidden="true"></span>
+          </div>
+          <div class="home-faq-list">
+            <details>
+              <summary>
+                <span>1. &nbsp;Is this a confirmed temple puja?</span>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                No. This website is a front-end demonstration and does not
+                contact temples or schedule ceremonies.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>2. &nbsp;Are dates and timings live?</span>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                No. Date and time choices are saved as preferences in the demo
+                request and are not checked for availability.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>3. &nbsp;Are the package prices final?</span>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                No. Displayed amounts are illustrative estimates based on the
+                puja's example price and selected participant count.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>4. &nbsp;Can I verify my mobile number?</span>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Not yet. This demo shows an OTP login form, but no SMS
+                provider or verification service is connected.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>5. &nbsp;Does this page collect a payment?</span>
+                <span aria-hidden="true">+</span>
+              </summary>
+              <p>No. No payment is collected and no booking is confirmed.</p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </section>

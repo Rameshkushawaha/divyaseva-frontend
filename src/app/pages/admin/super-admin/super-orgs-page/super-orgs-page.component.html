@@ -1,0 +1,110 @@
+<header class="page-head">
+  <div>
+    <h1>Organizations</h1>
+    <p>
+      Every tenant on the platform. Suspend abusive tenants, move plans and onboard new
+      organizations — their admin accounts are granted later from Users &amp; Roles.
+    </p>
+  </div>
+  <button class="btn btn-primary btn-small" type="button" (click)="toggleCreate()">
+    {{ showCreate() ? "Close form" : "+ Create organization" }}
+  </button>
+</header>
+
+@if (showCreate()) {
+  <section class="admin-card admin-section form-card">
+    <h2 class="section-title">Create organization</h2>
+    <p class="section-sub">Name and slug identify the tenant; contact details are for platform records.</p>
+    <form class="form-grid" (submit)="$event.preventDefault(); createOrg()">
+      <label class="field">Name <span class="required">*</span><input type="text" name="orgName" [(ngModel)]="form.name" placeholder="Shree Ram Seva Trust" /></label>
+      <label class="field">Slug <span class="required">*</span><input type="text" name="orgSlug" [(ngModel)]="form.slug" placeholder="shree-ram-seva" /></label>
+      <label class="field">Legal name<input type="text" name="legalName" [(ngModel)]="form.legalName" placeholder="Shree Ram Seva Trust Pvt. Ltd." /></label>
+      <label class="field">Contact phone <span class="required">*</span> <span class="optional">(10 digits)</span><input type="tel" name="contactPhone" maxlength="10" [(ngModel)]="form.contactPhone" placeholder="9876543210" /></label>
+      <label class="field">Contact email<input type="email" name="contactEmail" [(ngModel)]="form.contactEmail" placeholder="office@example.org" /></label>
+      <label class="field">Plan
+        <select name="planCode" [(ngModel)]="form.planCode">
+          @for (plan of planCodes; track plan) {
+            <option [value]="plan">{{ plan }}</option>
+          }
+        </select>
+      </label>
+      <label class="field form-wide">Address<input type="text" name="address" [(ngModel)]="form.address" placeholder="Street, area" /></label>
+      <label class="field">City<input type="text" name="city" [(ngModel)]="form.city" /></label>
+      <label class="field">State<input type="text" name="state" [(ngModel)]="form.state" /></label>
+      <label class="field">Pincode<input type="text" name="pincode" maxlength="6" [(ngModel)]="form.pincode" /></label>
+      <div class="form-actions form-wide">
+        <button class="btn btn-primary btn-small" type="submit" [disabled]="saving()">
+          {{ saving() ? "Creating…" : "Create organization" }}
+        </button>
+        <button class="btn btn-outline btn-small" type="button" (click)="toggleCreate()">Cancel</button>
+      </div>
+    </form>
+  </section>
+}
+
+<section class="admin-card">
+  @if (loading()) {
+    <p class="state-note">Loading organizations…</p>
+  } @else if (!orgs().length) {
+    <p class="state-note">No organizations yet — create the first tenant with the button above.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Organization</th>
+            <th>Location</th>
+            <th>Plan</th>
+            <th>Temples</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (org of orgs(); track org.id) {
+            <tr>
+              <td>
+                <span class="cell-main">{{ org.name }}</span>
+                <span class="cell-sub"><code class="id-code">{{ org.slug }}</code></span>
+              </td>
+              <td>
+                {{ org.city || "—" }}
+                @if (org.state) {
+                  <span class="cell-sub">{{ org.state }}</span>
+                }
+              </td>
+              <td>
+                <select
+                  class="plan-select"
+                  [ngModel]="org.planCode"
+                  (ngModelChange)="changePlan(org, $event)"
+                  [disabled]="busy()"
+                  [attr.aria-label]="'Plan for ' + org.name"
+                >
+                  @for (plan of planCodes; track plan) {
+                    <option [value]="plan">{{ plan }}</option>
+                  }
+                </select>
+              </td>
+              <td>{{ org.templeCount ?? 0 }}</td>
+              <td><app-status-chip [status]="org.status" /></td>
+              <td>{{ prettyDate(org.createdAt) }}</td>
+              <td class="actions">
+                <button
+                  class="btn btn-outline btn-small"
+                  type="button"
+                  [disabled]="busy()"
+                  (click)="toggleStatus(org)"
+                >
+                  {{ org.status === "active" ? "Suspend" : "Activate" }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Plan changes and suspensions apply immediately and are written to the audit log.</p>
+  }
+</section>

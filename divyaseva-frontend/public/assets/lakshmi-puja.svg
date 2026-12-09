@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title">
+<title id="title">Goddess Lakshmi seated on a lotus in golden temple light</title>
+<defs>
+  <linearGradient id="background" x2="0" y2="1"><stop stop-color="#381009"/><stop offset=".52" stop-color="#9b3211"/><stop offset="1" stop-color="#37100b"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#fff3bc"/><stop offset=".34" stop-color="#ffbf4a"/><stop offset="1" stop-color="#ee641e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="skin" x2="1" y2="1"><stop stop-color="#ffe2b7"/><stop offset=".55" stop-color="#eaa277"/><stop offset="1" stop-color="#ba5c4d"/></linearGradient>
+  <linearGradient id="sari" x2="1" y2="1"><stop stop-color="#ffdf72"/><stop offset=".45" stop-color="#d62c36"/><stop offset="1" stop-color="#791326"/></linearGradient>
+  <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff2a1"/><stop offset=".46" stop-color="#eca22e"/><stop offset="1" stop-color="#944317"/></linearGradient>
+  <linearGradient id="petal" x2="0" y2="1"><stop stop-color="#ffb5a3"/><stop offset=".6" stop-color="#f05a72"/><stop offset="1" stop-color="#9c1646"/></linearGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="20"/></filter>
+  <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="960" height="420" fill="url(#background)"/>
+<ellipse cx="480" cy="188" rx="340" ry="282" fill="url(#halo)"/>
+<g opacity=".8" filter="url(#soft)"><circle cx="97" cy="103" r="25" fill="#ffb342"/><circle cx="236" cy="260" r="21" fill="#f35e31"/><circle cx="764" cy="94" r="28" fill="#ffd46a"/><circle cx="852" cy="251" r="22" fill="#f58635"/></g>
+<g fill="#ffd06a" opacity=".8"><circle cx="66" cy="203" r="4"/><circle cx="172" cy="83" r="3"/><circle cx="295" cy="133" r="4"/><circle cx="698" cy="75" r="3"/><circle cx="835" cy="167" r="4"/><circle cx="781" cy="325" r="3"/></g>
+<path d="M0 0h80l47 47-38 25 42 32-51 38 38 36-39 39 42 34-48 38 30 33-27 34 14 64H0Zm960 0h-80l-42 45 39 29-34 40 43 34-34 37 40 34-36 41 38 35-33 38 33 43-12 64h78Z" fill="#4a190d" opacity=".68"/>
+<g fill="none" stroke="#e9b55b" opacity=".57">
+  <path d="M81 0v92m-18-20h36m-36 24 18 17 18-17M879 0v92m-18-20h36m-36 24 18 17 18-17" stroke-width="4"/>
+  <path d="M49 271q48-56 97 0m665-9q49-57 100 0" stroke-width="7"/>
+</g>
+<g filter="url(#shadow)">
+  <path d="M300 358q-66-58-86-27 18-74 84-80 32-66 89-79l93 31 96-31q63 24 86 82 66 8 82 78-31-31-89 16-123 58-355 10Z" fill="url(#petal)" stroke="#ffce91" stroke-width="5"/>
+  <g fill="#ffb3a5" opacity=".85">
+    <path d="M241 327q-54-39-92-13 30-56 98-47l37 53Z"/><path d="M718 320q54-39 94-13-31-56-99-47l-36 53Z"/>
+    <path d="M318 305q-21-76 38-105 35 50 16 111Zm319 0q21-76-38-105-35 50-16 111Z"/>
+  </g>
+  <path d="M372 165q10-70 109-77 93 9 109 77l-9 94q-17 57-98 70-80-13-99-70Z" fill="url(#skin)" stroke="#ffdbad" stroke-width="5"/>
+  <path d="M377 159q16-81 104-109 82 23 105 109-89-31-209 0Z" fill="url(#gold)" stroke="#8f4516" stroke-width="6"/>
+  <path d="m401 138 80-74 76 74m-128-12 53-56 52 56" fill="none" stroke="#fff1a1" stroke-width="6"/>
+  <circle cx="438" cy="201" r="8" fill="#38201a"/><circle cx="526" cy="201" r="8" fill="#38201a"/>
+  <path d="M458 239q23 21 47 0" fill="none" stroke="#8f3b35" stroke-linecap="round" stroke-width="7"/>
+  <path d="M479 159v44" stroke="#c52d32" stroke-width="9"/><circle cx="483" cy="155" r="8" fill="#fff0a0"/>
+  <path d="M386 266q93 36 190 0l82 91q-76 42-166 37-93 5-184-38Z" fill="url(#sari)" stroke="#ffdc72" stroke-width="7"/>
+  <path d="M397 283q79 27 166 4m-144 28q72 25 132 7m-108 28q55 20 94 13" fill="none" stroke="#ffe8a0" stroke-width="8"/>
+  <path d="M405 267q-58 18-96 70m279-69q58 18 96 70" fill="none" stroke="url(#gold)" stroke-width="20" stroke-linecap="round"/>
+</g>
+<g fill="url(#gold)" stroke="#8e4618" stroke-width="3">
+  <circle cx="395" cy="270" r="10"/><circle cx="423" cy="280" r="9"/><circle cx="452" cy="285" r="10"/>
+  <circle cx="510" cy="285" r="10"/><circle cx="540" cy="279" r="9"/><circle cx="566" cy="268" r="10"/>
+</g>
+<g filter="url(#shadow)">
+  <path d="M391 229q-85-11-104-71-9-33 18-43 25-8 39 17l45 60m177 36q81-11 103-71 10-33-18-43-24-8-38 17l-46 60" fill="none" stroke="url(#skin)" stroke-linecap="round" stroke-width="26"/>
+  <path d="M298 119q-22-21-42-7-15 13-1 35l31 30 22-13Zm363 0q22-21 42-7 15 13 1 35l-31 30-22-13Z" fill="url(#skin)" stroke="#ffdeab" stroke-width="4"/>
+  <path d="M287 106q-4-38 27-48 29 16 25 52l-23 27Zm386 0q4-38-27-48-29 16-25 52l23 27Z" fill="url(#gold)" stroke="#994b17" stroke-width="5"/>
+</g>
+<g fill="url(#gold)" stroke="#8b3c18" stroke-width="3">
+  <path d="M262 241q-43 28-45 67 37-5 55-32 19 29 57 29-8-47-67-64Z"/>
+  <path d="M697 241q43 28 45 67-37-5-55-32-19 29-57 29 8-47 67-64Z"/>
+</g>
+<g>
+  <path d="M95 362h82l-12 17h-59Z" fill="url(#gold)"/><path d="M136 359v-52" stroke="#d39a43" stroke-width="6"/><path d="M136 309q-17-23 0-48 18 25 0 48Z" fill="#ffca54"/><path d="M136 304q-8-12 0-24 8 12 0 24Z" fill="#fff3ba"/>
+  <path d="M785 362h82l-12 17h-59Z" fill="url(#gold)"/><path d="M826 359v-52" stroke="#d39a43" stroke-width="6"/><path d="M826 309q-17-23 0-48 18 25 0 48Z" fill="#ffca54"/><path d="M826 304q-8-12 0-24 8 12 0 24Z" fill="#fff3ba"/>
+</g>
+<rect y="398" width="960" height="22" fill="#210d0b" opacity=".55"/>
+</svg>

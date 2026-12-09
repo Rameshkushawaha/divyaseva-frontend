@@ -1,0 +1,16 @@
+<div
+      class="toast-region"
+      role="region"
+      aria-label="Notifications"
+      aria-live="polite"
+    >
+      @for (toast of toast.messages(); track toast.id) {
+        <div
+          class="toast"
+          [class.error]="toast.isError"
+          [attr.role]="toast.isError ? 'alert' : 'status'"
+        >
+          {{ toast.text }}
+        </div>
+      }
+    </div>

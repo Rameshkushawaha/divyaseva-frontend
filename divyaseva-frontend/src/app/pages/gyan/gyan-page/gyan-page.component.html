@@ -1,0 +1,137 @@
+<app-site-header />
+<section class="gyan-hero" aria-labelledby="gyan--gyan-title">
+  <img
+    class="gyan-hero-image"
+    src="assets/home-temple.jpg"
+    alt=""
+    aria-hidden="true"
+    fetchpriority="high"
+  />
+  <div class="gyan-hero-shade" aria-hidden="true"></div>
+  <div class="gyan-hero-content">
+    <h1 id="gyan--gyan-title">Explore the Divine<br />Wisdom</h1>
+    <p>
+      Discover mantras, stories, and spiritual knowledge<br
+        class="gyan-desktop-break"
+      />
+      to enrich your life.
+    </p>
+    <form
+      class="gyan-search"
+      id="gyan--gyan-search-form"
+      role="search"
+      (ngSubmit)="onSearchSubmit()"
+    >
+      <label class="sr-only" for="gyan--gyan-search">
+        Search spiritual articles
+      </label>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.8" cy="10.8" r="7" />
+        <path d="m16 16 5 5" />
+      </svg>
+      <input
+        id="gyan--gyan-search"
+        type="search"
+        placeholder="Search for mantras, articles, or topics..."
+        autocomplete="off"
+        [ngModel]="query"
+        [ngModelOptions]="{ standalone: true }"
+        (ngModelChange)="onQueryChange($event)"
+      />
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+<section class="gyan-topic-bar" aria-label="Explore by topic">
+  <div class="home-section-heading">
+    <span class="heading-flourish" aria-hidden="true"></span>
+    <div>
+      <h2 id="gyan--popular-pujas-title">Explore Dharmik Gyan</h2>
+      <p>
+        Mantras, aartis, chalisas, and timeless wisdom from Hindu scriptures — your daily guide to dharmic living.
+      </p>
+    </div>
+    <span class="heading-flourish" aria-hidden="true"></span>
+  </div>
+  <div class="gyan-topic-list">
+    @for (filter of filters; track filter.value) {
+      <button
+        class="gyan-filter"
+        type="button"
+        [class.active]="category === filter.value"
+        [attr.aria-pressed]="category === filter.value"
+        (click)="setCategory(filter.value)"
+      >
+        {{ filter.label }}
+      </button>
+    }
+  </div>
+</section>
+
+<section class="gyan-section" id="gyan--gyan-articles">
+  <div class="gyan-card-grid">
+    @for (article of articles(); track article.slug) {
+      <article
+        class="gyan-card gyan-article"
+        [attr.data-category]="article.category"
+      >
+        <a class="gyan-card-image" href="#gyan--gyan-articles">
+          <img
+            [src]="article.image"
+            [alt]="article.title"
+            loading="lazy"
+          />
+          <span class="gyan-card-tag">{{ categoryLabel(article.category) }}</span>
+        </a>
+        <div class="gyan-card-body">
+          <h3>{{ article.title }}</h3>
+          <p>{{ article.excerpt }}</p>
+        </div>
+      </article>
+    }
+  </div>
+  @if (articles().length === 0) {
+    <p class="gyan-empty" id="gyan--gyan-empty" role="status">
+      No articles match your search. Try another topic or keyword.
+    </p>
+  }
+</section>
+
+<section class="gyan-spotlight" aria-labelledby="gyan--gyan-spotlight-title">
+  <div class="gyan-spotlight-feature">
+    <div class="gyan-spotlight-image">
+      <img src="assets/home-temple.jpg" alt="A temple at sunset" loading="lazy" />
+    </div>
+    <div class="gyan-spotlight-copy">
+      <p class="gyan-kicker"><span></span> Spiritual Knowledge</p>
+      <h2 id="gyan--gyan-spotlight-title">The Essence of<br />Sanatan Dharma</h2>
+      <p>
+        Explore the eternal wisdom of Sanatan Dharma and its timeless
+        teachings.
+      </p>
+      <a class="gyan-primary-button" href="#gyan--gyan-articles">
+        Explore Wisdom
+      </a>
+    </div>
+  </div>
+  <aside class="gyan-quick-links">
+    <h2>Quick Links</h2>
+    <a href="#gyan--gyan-articles">Popular Mantras</a>
+    <a href="#gyan--gyan-articles">Daily Aarti</a>
+    <a href="#gyan--gyan-articles">Hanuman Chalisa</a>
+    <a href="#gyan--gyan-articles">Bhagavad Gita</a>
+    <a href="#gyan--gyan-articles">Temple Stories ></a>
+  </aside>
+</section>
+
+<section class="gyan-knowledge-banner">
+  <div>
+    <h2>Spread the Light of Knowledge</h2>
+    <p>
+      Let the wisdom of our traditions guide you towards a peaceful and
+      purposeful life.
+    </p>
+  </div>
+  <a href="#gyan--gyan-articles">Explore More</a>
+</section>

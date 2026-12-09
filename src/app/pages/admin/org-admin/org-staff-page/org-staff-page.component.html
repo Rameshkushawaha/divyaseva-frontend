@@ -1,0 +1,125 @@
+<section class="page-head">
+  <div>
+    <h1>Staff Management</h1>
+    <p class="page-sub">Temple managers and pujaris of your organization.</p>
+  </div>
+  <div class="head-actions">
+    <button class="btn btn-primary btn-small" type="button" (click)="toggleForm()">
+      {{ showForm() ? "Close form" : "Invite staff" }}
+    </button>
+  </div>
+</section>
+
+@if (showForm()) {
+  <section class="admin-card form-card">
+    <h2>Invite staff</h2>
+    <p class="form-note">
+      The staff member logs in at <strong>/staff-login</strong> with this mobile number and password.
+      Share it securely.
+    </p>
+    <div class="form-grid">
+      <label class="field">
+        Full name <span class="required">*</span>
+        <input type="text" [(ngModel)]="form.fullName" placeholder="Pandit Ramesh Sharma" />
+      </label>
+      <label class="field">
+        Phone (10 digits) <span class="required">*</span>
+        <input type="tel" [(ngModel)]="form.phone" placeholder="9876543210" maxlength="10" />
+      </label>
+      <label class="field">
+        Email <span class="optional">(optional)</span>
+        <input type="email" [(ngModel)]="form.email" placeholder="ramesh@trust.org" />
+      </label>
+      <label class="field">
+        Role <span class="required">*</span>
+        <select [(ngModel)]="form.role">
+          @for (role of roles; track role) {
+            <option [value]="role">{{ role === "temple_manager" ? "Temple manager" : "Pujari" }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        Temple <span class="required">*</span>
+        <select [(ngModel)]="form.templeId">
+          <option value="" disabled hidden>Select temple</option>
+          @for (t of temples(); track t.id) {
+            <option [value]="t.id">{{ t.name }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        Password (min 8) <span class="required">*</span>
+        <input type="text" [(ngModel)]="form.password" placeholder="Share it securely" />
+      </label>
+      <label class="field">
+        Designation
+        <input type="text" [(ngModel)]="form.designation" placeholder="Head priest / Temple manager" />
+      </label>
+      @if (form.role === "pujari") {
+        <label class="field">
+          Specialization
+          <input type="text" [(ngModel)]="form.specialization" placeholder="Rudrabhishek, Grah Shanti" />
+        </label>
+        <label class="field">
+          Experience (years)
+          <input type="number" min="0" [(ngModel)]="form.experienceYears" />
+        </label>
+      }
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="button" [disabled]="busy()" (click)="invite()">
+        {{ busy() ? "Inviting…" : "Send invite" }}
+      </button>
+    </div>
+  </section>
+}
+
+<section class="admin-card">
+  <h2>Staff list</h2>
+  @if (loading()) {
+    <p class="loading">Loading staff&#8230;</p>
+  } @else if (staff().length === 0) {
+    <p class="empty">No staff yet. Use &#8220;Invite staff&#8221; to add temple managers and pujaris.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Temple</th>
+            <th>Designation</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (s of staff(); track s.userId) {
+            <tr>
+              <td><strong>{{ s.fullName }}</strong></td>
+              <td class="nowrap">{{ s.phone }}</td>
+              <td>{{ s.email || "—" }}</td>
+              <td><app-status-chip [status]="s.role" tone="neutral" /></td>
+              <td>{{ s.templeName || "—" }}</td>
+              <td>{{ s.designation || s.specialization || "—" }}</td>
+              <td><app-status-chip [status]="s.isActive ? 'active' : 'inactive'" /></td>
+              <td>
+                @if (s.isActive) {
+                  <button class="btn btn-outline btn-small danger" type="button" [disabled]="busy()" (click)="setActive(s, false)">
+                    Deactivate
+                  </button>
+                } @else {
+                  <button class="btn btn-cream btn-small" type="button" [disabled]="busy()" (click)="setActive(s, true)">
+                    Activate
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

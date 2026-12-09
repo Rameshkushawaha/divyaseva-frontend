@@ -1,0 +1,368 @@
+<app-site-header />
+    <section class="page-hero offering-hero">
+      <img
+        class="offering-hero-image"
+        src="assets/chadhava-hero-background.png"
+        alt=""
+        aria-hidden="true"
+        fetchpriority="high"
+      />
+      <div class="offering-hero-shade" aria-hidden="true"></div>
+      <div class="container split-page-hero">
+        <div>
+          <span class="eyebrow">CHADHAVA AT SACRED SITES</span>
+          <h1>
+            Offer with devotion.<br />
+            Honor a <em>tradition.</em>
+          </h1>
+          <p>
+            Explore temple rituals and community sevas listed for sacred
+            occasions. The referenced provider describes priest-led offerings
+            with a Sankalp in your name and ritual videos shared within 24-48
+            hours. This demo does not arrange temple services.
+          </p>
+          <a href="#chadhava--chadhava-listings" class="btn btn-primary">
+            Explore offerings
+            <svg class="icon" aria-hidden="true">
+              <use href="assets/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+        </div>
+        <div class="page-hero-art offering-art">
+          <div class="art-circle" aria-hidden="true"></div>
+          <img
+            src="assets/ritual-flowers.svg"
+            alt="Illustration of fresh flowers for a devotional offering"
+          />
+        </div>
+      </div>
+    </section>
+    <section
+      class="section chadhava-listings-section"
+      id="chadhava--chadhava-listings"
+      aria-labelledby="chadhava--popular-pujas-title"
+    >
+      <div class="container">
+        <div class="home-section-heading">
+          <span class="heading-flourish" aria-hidden="true"></span>
+          <div>
+            <h2 id="chadhava--popular-pujas-title">All Chadhavas</h2>
+            <p>Seek divine blessings with our most booked and revered pujas</p>
+          </div>
+          <span class="heading-flourish" aria-hidden="true"></span>
+        </div>
+
+        <div class="puja-popular-filterbar chadhava-filterbar">
+          <div
+            class="puja-popular-filter-tabs"
+            role="group"
+            aria-label="Filter Chadhava listings"
+          >
+            @for (option of filters; track option.value) {
+              <button
+                type="button"
+                class="puja-popular-filter chadhava-filter-button"
+                [class.active]="filter === option.value"
+                [attr.data-chadhava-filter]="option.value"
+                [attr.aria-pressed]="filter === option.value"
+                (click)="setFilter(option.value)"
+              >
+                {{ option.label }}
+              </button>
+            }
+          </div>
+          <form
+            class="puja-popular-search chadhava-search"
+            id="chadhava--chadhava-search-form"
+            role="search"
+            (submit)="$event.preventDefault()"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 5 5"></path>
+            </svg>
+            <input
+              id="chadhava--chadhava-search-input"
+              type="search"
+              maxlength="100"
+              placeholder="Search Chadhava, temple, occasion"
+              aria-label="Search Chadhava listings"
+              [(ngModel)]="searchQuery"
+              [ngModelOptions]="{ standalone: true }"
+              (input)="loadCampaigns()"
+            />
+            <button type="submit">Search</button>
+          </form>
+        </div>
+        <p
+          class="puja-popular-results chadhava-results-count"
+          id="chadhava--chadhava-results-count"
+          aria-live="polite"
+        >
+          Showing {{ campaigns().length }} of {{ total() }} listings
+        </p>
+
+        <div
+          class="chadhava-listings-grid"
+          id="chadhava--chadhava-listings-grid"
+        >
+          @for (campaign of campaigns(); track campaign.slug) {
+            <article class="chadhava-campaign-card">
+              <div class="chadhava-campaign-image">
+                <img
+                  [src]="campaign.image"
+                  [alt]="campaign.alt_text ?? campaign.name"
+                  loading="lazy"
+                />
+                <span class="chadhava-campaign-tag">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2zM19 2v4m-2-2h4"
+                    />
+                  </svg>
+                  {{ campaign.label }}
+                </span>
+              </div>
+              <div class="chadhava-campaign-content">
+                <p class="chadhava-campaign-highlight">
+                  {{ campaign.occasion }} · {{ campaign.type }}
+                </p>
+                <h3>{{ campaign.name }}</h3>
+                <p class="chadhava-campaign-description">
+                  {{ campaign.description }}
+                </p>
+                <div class="chadhava-campaign-details">
+                  <p class="chadhava-campaign-temple">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M3 20h18M5 20v-9h14v9M3 11l9-8 9 8M9 20v-5h6v5M8 11V9m8 2V9m-4 2V8"
+                      />
+                    </svg>
+                    <span>
+                      <small>Temple / location</small>
+                      <strong>{{
+                        campaign.location && campaign.location !== campaign.temple
+                          ? campaign.temple + " · " + campaign.location
+                          : campaign.temple
+                      }}</strong>
+                    </span>
+                  </p>
+                  <p class="chadhava-campaign-schedule">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="16" rx="2" />
+                      <path d="M7 3v4m10-4v4M3 10h18" />
+                    </svg>
+                    <span>
+                      <small>Scheduled date</small>
+                      <time [attr.datetime]="campaign.event_date ?? undefined">{{
+                        campaign.event_date_label
+                      }}</time>
+                    </span>
+                  </p>
+                  <p class="chadhava-campaign-countdown">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                    <span>
+                      <small>Schedule status</small>
+                      <strong>{{ countdown(campaign) }}</strong>
+                    </span>
+                  </p>
+                </div>
+                <div
+                  class="chadhava-campaign-community"
+                  aria-label="Demo listing information"
+                >
+                  <span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M4 21c.5-5 3-7 8-7s7.5 2 8 7" />
+                    </svg>
+                    Activity and devotee counts are not verified
+                  </span>
+                  <span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="m12 2 3.1 6.4 7.1 1-5.1 5 .9 7-6-3.4-6 3.4.9-7-5.1-5 7.1-1z"
+                      />
+                    </svg>
+                    Ratings are not available in this demo
+                  </span>
+                </div>
+                <div class="chadhava-campaign-footer">
+                  <span>
+                    Illustrative amount
+                    <strong>{{ campaign.amount | rupees }}</strong>
+                  </span>
+                  <button
+                    class="chadhava-campaign-action"
+                    type="button"
+                    (click)="selectCampaign(campaign)"
+                  >
+                    Select Chadhava
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 12h16m-6-6 6 6-6 6" />
+                    </svg>
+                  </button>
+                  <small class="chadhava-campaign-demo-note"
+                    >Demo only · no temple service is arranged</small
+                  >
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+        <p
+          class="puja-popular-empty chadhava-no-results"
+          id="chadhava--chadhava-no-results"
+          [hidden]="campaigns().length > 0 || loading()"
+        >
+          No listings match these filters. Try changing your selection or
+          search.
+        </p>
+      </div>
+    </section>
+    <section
+      class="section section-soft chadhava-about-section"
+      aria-labelledby="chadhava--chadhava-about-title"
+    >
+      <div class="container meaning-grid">
+        <div>
+          <span class="eyebrow">A GESTURE OF DEVOTION</span>
+          <h2 id="chadhava--chadhava-about-title">About <em>Chadhava</em></h2>
+          <p>
+            Chadhava is a devotional offering made with gratitude, prayer, and
+            personal intention. Explore the listed temple rituals, festival
+            offerings, and community seva to learn about the traditions
+            connected with each gesture.
+          </p>
+          <p class="chadhava-about-note">
+            Offerings on this website are illustrative demo listings. No temple
+            ritual, donation, or service is arranged or confirmed.
+          </p>
+        </div>
+        <img
+          src="assets/About-Chadhava.jpg"
+          alt="Illustration of incense representing a devotional offering"
+          loading="lazy"
+        />
+      </div>
+    </section>
+    <section
+      class="section chadhava-how-section"
+      aria-labelledby="chadhava--chadhava-how-title"
+    >
+      <div class="container">
+        <div class="home-section-heading">
+          <span class="heading-flourish" aria-hidden="true"></span>
+          <div>
+            <span class="eyebrow">A SIMPLE DEMO JOURNEY</span>
+            <h2 id="chadhava--chadhava-how-title">How Chadhava Works</h2>
+            <p>Explore an offering and review your demo request</p>
+          </div>
+          <span class="heading-flourish" aria-hidden="true"></span>
+        </div>
+        <ol class="chadhava-how-steps">
+          <li>
+            <span class="chadhava-how-number" aria-hidden="true">01</span>
+            <h3>Choose an offering</h3>
+            <p>
+              Browse the listings and select a temple ritual, festival offering,
+              or community seva to explore.
+            </p>
+          </li>
+          <li>
+            <span class="chadhava-how-number" aria-hidden="true">02</span>
+            <h3>Enter your details</h3>
+            <p>
+              Continue through the demo login and provide the requested devotee
+              and intention details.
+            </p>
+          </li>
+          <li>
+            <span class="chadhava-how-number" aria-hidden="true">03</span>
+            <h3>Review your request</h3>
+            <p>
+              Check the selected offering and details in the on-screen summary.
+              Nothing is submitted to a temple.
+            </p>
+          </li>
+        </ol>
+        <p class="chadhava-how-disclaimer">
+          Demonstration only: no payment is collected and no offering or temple
+          service is confirmed.
+        </p>
+      </div>
+    </section>
+    <section
+      class="home-section home-reviews-section review-experience-section"
+      aria-labelledby="chadhava--chadhava-reviews-title"
+    >
+      <div class="home-section-heading">
+        <span class="heading-flourish" aria-hidden="true"></span>
+        <div>
+          <h2 id="chadhava--chadhava-reviews-title">Reviews &amp; Ratings</h2>
+          <p>Sample reviews · demonstration only, not verified</p>
+        </div>
+        <span class="heading-flourish" aria-hidden="true"></span>
+      </div>
+      <div class="home-reviews">
+        @for (review of reviews(); track $index) {
+          <article>
+            <span
+              class="review-avatar"
+              [class]="'review-avatar review-avatar-' + avatarName($index)"
+              aria-hidden="true"
+            >
+              {{ initials(review.author_name) }}
+            </span>
+            <div>
+              <div
+                class="review-stars"
+                [attr.aria-label]="review.rating + ' out of 5 stars'"
+              >
+                ★★★★★
+              </div>
+              <p>{{ review.comment }}</p>
+              <div class="review-meta">
+                <strong>{{ review.author_name }}</strong>
+                @if (review.author_city) {
+                  <small>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="assets/icons.svg#pin" />
+                    </svg>
+                    {{ review.author_city }}
+                  </small>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+    <section
+      class="home-section home-faq-section faq-experience-section"
+      id="chadhava--faq"
+      aria-labelledby="chadhava--faq-title"
+    >
+      <div class="home-section-heading">
+        <span class="heading-flourish" aria-hidden="true"></span>
+        <div>
+          <h2 id="chadhava--faq-title">Frequently Asked Questions</h2>
+          <p>Answers about Chadhava and the demo offering flow</p>
+        </div>
+        <span class="heading-flourish" aria-hidden="true"></span>
+      </div>
+      <div class="home-faq-list">
+        @for (faq of faqs(); track $index) {
+          <details>
+            <summary>
+              <span>{{ $index + 1 }}. &nbsp;{{ faq.question }}</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>{{ faq.answer }}</p>
+          </details>
+        }
+      </div>
+    </section>

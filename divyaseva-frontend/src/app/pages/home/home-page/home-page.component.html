@@ -1,0 +1,603 @@
+<app-site-header />
+<section class="home-banner" aria-labelledby="home--home-title">
+  <img
+    class="home-banner-image"
+    src="assets/home-temple.jpg"
+    alt=""
+    aria-hidden="true"
+    fetchpriority="high"
+  />
+  <div class="home-banner-shade" aria-hidden="true"></div>
+
+  <div class="home-banner-content">
+    <p class="home-mantra">॥ ॐ ॥</p>
+    <h1 id="home--home-title">
+      Bring Divine<br />
+      <em>Blessings Home</em>
+    </h1>
+    <p class="home-banner-lede">
+      Book authentic pujas online, offer chadhava at revered temples, and
+      get trusted spiritual guidance — all from the comfort of your home.
+    </p>
+
+    <div class="home-banner-actions">
+      <a class="home-button home-button-gold" routerLink="/book-puja">
+        <svg class="icon" aria-hidden="true">
+          <use href="assets/icons.svg#calendar"></use>
+        </svg>
+        Book a Puja
+        <svg class="icon" aria-hidden="true">
+          <use href="assets/icons.svg#arrow-right"></use>
+        </svg>
+      </a>
+      <a class="home-button home-button-outline" routerLink="/temples">
+        <svg class="icon" aria-hidden="true">
+          <use href="assets/icons.svg#pin"></use>
+        </svg>
+        Explore Temples
+      </a>
+    </div>
+
+    <div class="home-banner-trust" aria-label="Our services">
+      <div>
+        <svg class="icon" aria-hidden="true">
+          <use href="assets/icons.svg#user"></use>
+        </svg>
+        <span>
+          <strong>10 Lakh+</strong>
+          <small>Devotees</small>
+        </span>
+      </div>
+      <div>
+        <svg class="icon" aria-hidden="true">
+          <use href="assets/icons.svg#temple"></use>
+        </svg>
+        <span>
+          <strong>500+</strong>
+          <small>Partner Temples</small>
+        </span>
+      </div>
+      <div>
+        <svg class="icon" aria-hidden="true">
+          <use href="assets/icons.svg#calendar"></use>
+        </svg>
+        <span>
+          <strong>2 Lakh+</strong>
+          <small>Pujas Performed</small>
+        </span>
+      </div>
+      <div>
+        <svg class="icon" aria-hidden="true">
+          <use href="assets/icons.svg#shield"></use>
+        </svg>
+        <span>
+          <strong>Trusted &amp;</strong>
+          <small>Secure Platform</small>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panchang-wrap" aria-label="Today's Panchang">
+  <div class="panchang-card">
+    <div class="panchang-title">
+      <span class="panchang-scroll" aria-hidden="true">ॐ</span>
+      <div>
+        <h2>Today’s<br />Panchang</h2>
+        <span class="gold-divider">◇</span>
+      </div>
+    </div>
+
+    <div class="panchang-info">
+      <div class="panchang-topline">
+        <span class="panchang-calendar">
+          <svg class="icon" aria-hidden="true">
+            <use href="assets/icons.svg#calendar"></use>
+          </svg>
+        </span>
+        <div class="panchang-date">
+          <strong id="home--panchang-date">{{ panchangDate }}</strong>
+          <small>{{ panchang()?.samvat_label || "Vikram Samvat 2082, Shubh Paksha" }}</small>
+        </div>
+        <label class="panchang-city">
+          <svg class="icon" aria-hidden="true">
+            <use href="assets/icons.svg#pin"></use>
+          </svg>
+          <span>Select City</span>
+          <select
+            aria-label="Select city"
+            [ngModel]="city"
+            [ngModelOptions]="{ standalone: true }"
+            (ngModelChange)="onCityChange($event)"
+          >
+            @for (option of cities; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <div class="panchang-facts">
+        @for (fact of panchangFacts; track fact.label) {
+          <div>
+            <span class="panchang-symbol">{{ fact.symbol }}</span>
+            <span>
+              <strong>{{ fact.label }}</strong>
+              <small>{{ factValue(fact.key) }}</small>
+            </span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section
+  class="home-section home-pujas-section"
+  id="home--popular-pujas"
+  aria-labelledby="home--popular-pujas-title"
+>
+  <div class="home-section-heading">
+    <span class="heading-flourish" aria-hidden="true"></span>
+    <div>
+      <h2 id="home--popular-pujas-title">Popular Puja</h2>
+      <p>
+        Seek divine blessings with our most booked and revered pujas
+      </p>
+    </div>
+    <span class="heading-flourish" aria-hidden="true"></span>
+  </div>
+  <div class="home-puja-grid" id="home--home-pujas">
+    @for (puja of popularPujas(); track puja.slug) {
+      <article class="home-puja-card">
+        <div class="home-card-photo">
+          <img [src]="puja.image" [alt]="puja.name" loading="lazy" />
+          <span class="home-card-tag">
+            <svg class="home-tag-flame" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2c1 5-4 6-2 11 1-2 3-3 4-5 4 4 5 7 3 11a6 6 0 0 1-11-3c0-4 3-7 6-14Z" />
+              <path d="M12 14c2 2 2 5 0 7-2-2-2-5 0-7Z" />
+            </svg>
+            {{ puja.category }}
+          </span>
+        </div>
+        <div class="home-card-body">
+          <h3>{{ puja.name }}</h3>
+          <p class="home-card-place">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+              <circle cx="12" cy="10" r="2.4" />
+            </svg>
+            {{ puja.temple_name }}
+          </p>
+          <p class="home-card-date">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M7 3v4m10-4v4M3 10h18" />
+            </svg>
+            {{ puja.duration }}
+          </p>
+          <p class="home-card-description">
+            {{ puja.description }}
+          </p>
+          <a
+            class="home-card-button"
+            [routerLink]="['/puja-details']"
+            [queryParams]="{ puja: puja.slug }"
+          >
+            Book Now
+          </a>
+        </div>
+      </article>
+    }
+  </div>
+  <div class="home-puja-actions">
+    <a class="home-puja-view-all" routerLink="/puja">
+      <span>View All Pujas</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h14m-6-6 6 6-6 6" />
+      </svg>
+    </a>
+  </div>
+</section>
+
+<section
+  class="home-steps-section"
+  id="home--how-it-works"
+  aria-labelledby="home--booking-steps-title"
+>
+  <div class="home-section-heading home-steps-heading">
+    <span class="heading-flourish" aria-hidden="true"></span>
+    <div>
+      <h2 id="home--booking-steps-title">How to Book a Pooja</h2>
+      <p>
+        A simple and trustworthy process to connect you with the divine
+      </p>
+    </div>
+    <span class="heading-flourish" aria-hidden="true"></span>
+  </div>
+
+  <ol class="home-timeline" aria-label="Puja booking steps">
+    <li>
+      <span class="home-timeline-number" aria-hidden="true">1</span>
+      <span class="home-timeline-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path d="M8 40h32M12 40V21h24v19M8 21l16-14 16 14M20 40V29h8v11M18 21v-5m12 5v-5m-6 5v-7" />
+        </svg>
+      </span>
+      <span class="home-timeline-copy">
+        <strong>1. Choose puja</strong>
+        <span>Select a puja from our curated list of sacred rituals.</span>
+      </span>
+    </li>
+    <li>
+      <span class="home-timeline-number" aria-hidden="true">2</span>
+      <span class="home-timeline-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path d="M8 40h32M12 40V21h24v19M8 21l16-14 16 14M20 40V29h8v11M18 21v-5m12 5v-5m-6 5v-7" />
+        </svg>
+      </span>
+      <span class="home-timeline-copy">
+        <strong>2. Select Package</strong>
+        <span>Choose the package that best suits your spiritual needs.</span>
+      </span>
+    </li>
+    <li>
+      <span class="home-timeline-number" aria-hidden="true">3</span>
+      <span class="home-timeline-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path d="M8 40h32M12 40V21h24v19M8 21l16-14 16 14M20 40V29h8v11M18 21v-5m12 5v-5m-6 5v-7" />
+        </svg>
+      </span>
+      <span class="home-timeline-copy">
+        <strong>3. Choose Additional Seva and donation</strong>
+        <span>Add additional sevas and donations to your booking.</span>
+      </span>
+    </li>
+    <li>
+      <span class="home-timeline-number" aria-hidden="true">4</span>
+      <span class="home-timeline-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path d="M8 40h32M12 40V21h24v19M8 21l16-14 16 14M20 40V29h8v11M18 21v-5m12 5v-5m-6 5v-7" />
+        </svg>
+      </span>
+      <span class="home-timeline-copy">
+        <strong>4. Fill Required Details</strong>
+        <span>Share your name, gotra and prayer intentions (sankalp).</span>
+      </span>
+    </li>
+    <li>
+      <span class="home-timeline-number" aria-hidden="true">5</span>
+      <span class="home-timeline-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <rect x="7" y="8" width="29" height="31" rx="3" />
+          <path d="M13 16h16M13 22h12M13 28h7m8 11 3-8 9-9 5 5-9 9-8 3Zm10-14 5 5" />
+        </svg>
+      </span>
+      <span class="home-timeline-copy">
+        <strong>5. Review all details</strong>
+        <span>Review your selection and confirm your booking details..</span>
+      </span>
+    </li>
+    <li>
+      <span class="home-timeline-number" aria-hidden="true">6</span>
+      <span class="home-timeline-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path d="M8 37h32M12 33h24l-4 5H16l-4-5Zm12-28c1 7-6 9-2 15 1-3 4-4 5-7 6 6 8 12 3 17H17c-6-5-3-11 0-15 0 5 3 6 4 7 3-5-2-9 3-17Z" />
+          <path d="M24 24c3 3 3 6 0 9-3-3-3-6 0-9Z" />
+        </svg>
+      </span>
+      <span class="home-timeline-copy">
+        <strong>6. Confirm booking</strong>
+        <span>Our trusted temple priests perform the puja on your behalf.</span>
+      </span>
+    </li>
+    <li>
+      <span class="home-timeline-number" aria-hidden="true">7</span>
+      <span class="home-timeline-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <rect x="5" y="9" width="29" height="23" rx="3" />
+          <path d="m17 16 8 5-8 5v-10Zm17 12h8v12H23V28h8m3 0v-4m-5 10h10m-5-5v10" />
+        </svg>
+      </span>
+      <span class="home-timeline-copy">
+        <strong>7. Receive updates and Videos and ashirwad box</strong>
+        <span>Get the puja video and receive the blessed prasad at your home.</span>
+      </span>
+    </li>
+  </ol>
+</section>
+
+<section
+  class="home-section home-offerings-section"
+  id="home--popular-offerings"
+  aria-labelledby="home--popular-offerings-title"
+>
+  <div class="home-section-heading">
+    <span class="heading-flourish" aria-hidden="true"></span>
+    <div>
+      <h2 id="home--popular-offerings-title">Offer Chadhava</h2>
+      <p>
+        Make a sacred offering at revered temples and receive divine
+        blessings
+      </p>
+    </div>
+    <span class="heading-flourish" aria-hidden="true"></span>
+  </div>
+  <div class="home-offer-grid" id="home--home-offerings">
+    @for (offering of offers(); track offering.slug) {
+      <article class="home-offer-card">
+        <div class="home-offer-photo">
+          <img [src]="offering.image" [alt]="offering.name" loading="lazy" />
+        </div>
+        <div class="home-offer-info">
+          <h3>{{ offering.name }}</h3>
+          <p>
+            {{ offering.description }}
+          </p>
+          <a
+            class="home-card-button"
+            [routerLink]="['/chadhava']"
+            fragment="chadhava--chadhava-listings"
+          >
+            Offer Now
+          </a>
+        </div>
+      </article>
+    }
+  </div>
+  <div
+    class="home-offer-navigation"
+    role="group"
+    aria-label="Offer navigation"
+  >
+    <button
+      class="home-offer-nav-button"
+      type="button"
+      data-offer-direction="previous"
+      aria-label="Show previous offering first"
+      aria-controls="home--home-offerings"
+      (click)="rotateOffers('previous')"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+    </button>
+    <button
+      class="home-offer-nav-button"
+      type="button"
+      data-offer-direction="next"
+      aria-label="Show next offering first"
+      aria-controls="home--home-offerings"
+      (click)="rotateOffers('next')"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </button>
+    <span class="home-offer-navigation-status" id="home--home-offer-navigation-status" aria-live="polite">{{ offerStatus() }}</span>
+  </div>
+</section>
+
+<section
+  class="home-stats-band"
+  aria-labelledby="home--popular-offerings-title--2"
+>
+  <div class="home-section-heading">
+    <span class="heading-flourish" aria-hidden="true"></span>
+    <div>
+      <h2 id="home--popular-offerings-title--2">Trusted by Millions of Devotees</h2>
+      <p>
+        A divine platform for authentic poojas, temple services, and
+        sacred offerings.
+      </p>
+    </div>
+    <span class="heading-flourish" aria-hidden="true"></span>
+  </div>
+  <div class="home-stats-content">
+    <div class="home-stats-grid">
+      <article>
+        <span class="home-stat-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 64 64">
+            <circle cx="32" cy="21" r="9" />
+            <path d="M15 51v-4a17 17 0 0 1 34 0v4z" />
+            <path d="M13 25a7 7 0 0 0 0 14m38-14a7 7 0 0 1 0 14M8 49v-3a10 10 0 0 1 7-9m41 12v-3a10 10 0 0 0-7-9" />
+          </svg>
+        </span>
+        <h3>10 Lakh+</h3>
+        <p>Devotees</p>
+        <span class="home-stat-divider" aria-hidden="true">✥</span>
+      </article>
+      <article>
+        <span class="home-stat-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 64 64">
+            <path d="M9 27h46L32 10 9 27Z" />
+            <path d="M14 31h36M18 31v20m9-20v20m10-20v20m9-20v20M12 54h40" />
+            <path d="M6 59h52" />
+          </svg>
+        </span>
+        <h3>500+</h3>
+        <p>Partner Temples</p>
+        <span class="home-stat-divider" aria-hidden="true">✥</span>
+      </article>
+      <article>
+        <span class="home-stat-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 64 64">
+            <path d="M18 39h28l-4 9H22l-4-9Z" />
+            <path d="M32 39c-9-8-7-17 0-26 7 9 9 18 0 26Z" />
+            <path d="M32 16V9m-14 8-4-5m32 5 4-5M12 54h40" />
+          </svg>
+        </span>
+        <h3>2 Lakh+</h3>
+        <p>Poojas Performed</p>
+        <span class="home-stat-divider" aria-hidden="true">✥</span>
+      </article>
+      <article>
+        <span class="home-stat-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 64 64">
+            <path d="M32 56S15 39 15 26a17 17 0 1 1 34 0c0 13-17 30-17 30Z" />
+            <circle cx="32" cy="26" r="6" />
+          </svg>
+        </span>
+        <h3>100+</h3>
+        <p>Cities Served</p>
+        <span class="home-stat-divider" aria-hidden="true">✥</span>
+      </article>
+    </div>
+    <div class="home-trust-strip" aria-label="Our commitments">
+      <article>
+        <span class="home-trust-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 64 64">
+            <path d="M9 27h46L32 10 9 27Z" />
+            <path d="M14 31h36M18 31v20m9-20v20m10-20v20m9-20v20M12 54h40m-46 5h52" />
+          </svg>
+        </span>
+        <div>
+          <h3>Verified Temples</h3>
+          <p>Only trusted and certified temples on our platform</p>
+        </div>
+      </article>
+      <article>
+        <span class="home-trust-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 64 64">
+            <path d="M32 8 51 15v14c0 13-8 22-19 28-11-6-19-15-19-28V15l19-7Z" />
+            <path d="m23 32 6 6 13-14" />
+          </svg>
+        </span>
+        <div>
+          <h3>Secure Payments</h3>
+          <p>Safe, encrypted and hassle-free transactions</p>
+        </div>
+      </article>
+      <article>
+        <span class="home-trust-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 64 64">
+            <path d="M18 39h28l-4 9H22l-4-9Z" />
+            <path d="M32 39c-9-8-7-17 0-26 7 9 9 18 0 26Z" />
+            <path d="M32 16V9m-14 8-4-5m32 5 4-5M12 54h40" />
+          </svg>
+        </span>
+        <div>
+          <h3>Authentic Rituals</h3>
+          <p>Vedic procedures performed by expert temple priests</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section
+  class="home-section home-reviews-section"
+  aria-labelledby="home--reviews-title"
+>
+  <div class="home-section-heading">
+    <span class="heading-flourish" aria-hidden="true"></span>
+    <div>
+      <h2 id="home--reviews-title">Reviews &amp; Ratings</h2>
+      <p>Hear from our blessed devotees</p>
+    </div>
+    <span class="heading-flourish" aria-hidden="true"></span>
+  </div>
+
+  <div class="home-reviews">
+    <article>
+      <span class="review-avatar review-avatar-one" aria-hidden="true">
+        PS
+      </span>
+      <div>
+        <div class="review-stars" aria-label="5 out of 5 stars">
+          ★★★★★
+        </div>
+        <p>
+          “The Rudrabhishek pooja was performed beautifully and I received
+          the video on time. The prasad was also delivered safely. A truly
+          divine experience!”
+        </p>
+        <div class="review-meta">
+          <strong>Priya Sharma</strong>
+          <small>
+            <svg class="icon" aria-hidden="true">
+              <use href="assets/icons.svg#pin"></use>
+            </svg>
+            Delhi
+          </small>
+        </div>
+      </div>
+    </article>
+    <article>
+      <span class="review-avatar review-avatar-two" aria-hidden="true">
+        AV
+      </span>
+      <div>
+        <div class="review-stars" aria-label="5 out of 5 stars">
+          ★★★★★
+        </div>
+        <p>
+          “Very authentic and well-organized pooja service. The sankalp
+          was done with proper Vedic rituals and the whole process was
+          very smooth.”
+        </p>
+        <div class="review-meta">
+          <strong>Amit Verma</strong>
+          <small>
+            <svg class="icon" aria-hidden="true">
+              <use href="assets/icons.svg#pin"></use>
+            </svg>
+            Mumbai
+          </small>
+        </div>
+      </div>
+    </article>
+    <article>
+      <span class="review-avatar review-avatar-three" aria-hidden="true">
+        NR
+      </span>
+      <div>
+        <div class="review-stars" aria-label="5 out of 5 stars">
+          ★★★★★
+        </div>
+        <p>
+          “I offered chadhava at Tirupati through DivyaSeva and it felt so
+          blessed. The video and prasad made me feel truly connected to
+          the temple.”
+        </p>
+        <div class="review-meta">
+          <strong>Neha Rathi</strong>
+          <small>
+            <svg class="icon" aria-hidden="true">
+              <use href="assets/icons.svg#pin"></use>
+            </svg>
+            Bengaluru
+          </small>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section
+  class="home-section home-faq-section faq-experience-section"
+  id="home--faq"
+  aria-labelledby="home--faq-title"
+>
+  <div class="home-section-heading">
+    <span class="heading-flourish" aria-hidden="true"></span>
+    <div>
+      <h2 id="home--faq-title">Frequently Asked Questions</h2>
+      <p>Find answers to common questions about our services</p>
+    </div>
+    <span class="heading-flourish" aria-hidden="true"></span>
+  </div>
+
+  <div class="home-faq-list">
+    @for (faq of faqs(); track $index) {
+      <details>
+        <summary>
+          <span>{{ $index + 1 }}. &nbsp;{{ faqLabel(faq.question) }}</span>
+          <span aria-hidden="true">+</span>
+        </summary>
+        <p>{{ faq.answer }}</p>
+      </details>
+    }
+  </div>
+</section>

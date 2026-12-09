@@ -1,0 +1,341 @@
+
+    <app-site-header />
+    <section class="page-hero puja-hero">
+      <img
+        class="puja-hero-image"
+        src="assets/puja-hero-background.jpg"
+        alt=""
+        aria-hidden="true"
+        fetchpriority="high"
+      />
+      <div class="puja-hero-shade" aria-hidden="true"></div>
+      <div class="container split-page-hero">
+        <div>
+          <span class="eyebrow"
+            ><span class="eyebrow-line"></span>ONLINE PUJA &amp; PRAYERS</span
+          >
+          <h1>Bring your prayer<br />to a <em>sacred ritual.</em></h1>
+          <p>
+            Explore traditional Hindu pujas by intention. Add devotee details
+            and a personal sankalp to your booking request, then learn how a
+            ritual journey can include a video and blessings from the temple.
+          </p>
+          <a href="#puja--popular-pujas" class="btn btn-primary"
+            >Explore pujas
+            <svg class="icon" aria-hidden="true">
+              <use href="assets/icons.svg#arrow-right"></use></svg
+          ></a>
+        </div>
+        <div class="page-hero-art">
+          <div class="art-circle"></div>
+          <img
+            src="assets/ritual-diya.svg"
+            alt="Illustration of a glowing traditional diya"
+          />
+          <aside class="puja-hero-note" aria-label="Puja journey highlights">
+            <span class="puja-hero-note-icon"
+              ><svg class="icon" aria-hidden="true">
+                <use href="assets/icons.svg#heart"></use></svg
+            ></span>
+            <div>
+              <strong>A prayer made personal</strong
+              ><span>Name, gotra and sankalp</span>
+            </div>
+            <span class="puja-hero-note-mark" aria-hidden="true">✦</span>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section puja-popular-section" id="puja--popular-pujas">
+      <div class="container">
+        <div class="home-section-heading">
+          <span class="heading-flourish" aria-hidden="true"></span>
+          <div>
+            <h2 id="puja--popular-pujas-title">Book Upcoming Online Pujas</h2>
+            <p>
+              Explore the same featured rituals highlighted on our homepage.
+              Prices and dates are illustrative in this demo.
+            </p>
+          </div>
+          <span class="heading-flourish" aria-hidden="true"></span>
+        </div>
+        <div class="puja-popular-filterbar">
+          <div
+            class="puja-popular-filter-tabs"
+            id="puja--puja-filters"
+            role="group"
+            aria-label="Filter popular pujas"
+          >
+            @for (chip of categories; track chip.value) {
+              <button
+                class="puja-popular-filter"
+                type="button"
+                [class.active]="category === chip.value"
+                [attr.aria-pressed]="category === chip.value"
+                (click)="setCategory(chip.value)"
+              >
+                {{ chip.label }}
+              </button>
+            }
+          </div>
+          <form
+            class="puja-popular-search"
+            id="puja--popular-puja-search-form"
+            role="search"
+            (submit)="$event.preventDefault()"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8" />
+              <path d="m16 16 5 5" />
+            </svg>
+            <input
+              id="puja--puja-search"
+              type="search"
+              maxlength="100"
+              placeholder="Search for a pooja, temple, deity..."
+              aria-label="Search popular pujas"
+              [(ngModel)]="query"
+              [ngModelOptions]="{ standalone: true }"
+              (input)="loadPujas()"
+              name="pujaSearch"
+            />
+            <button type="submit">Search</button>
+          </form>
+        </div>
+        <p class="puja-popular-results" id="puja--puja-count" aria-live="polite">
+          Showing {{ pujas().length }} of {{ total() }} pujas
+        </p>
+        <div class="puja-popular-empty" id="puja--puja-empty" [hidden]="pujas().length > 0 || loading()">
+          <p>No pujas match this filter. Try another category or search term.</p>
+          <button type="button" class="btn btn-outline" id="puja--puja-reset" (click)="resetFilters()">
+            Clear filters
+          </button>
+        </div>
+        <div class="card-grid cols-3" id="puja--puja-grid">
+          @for (p of pujas(); track p.slug) {
+            <article class="item-card puja-card">
+              <div class="item-image">
+                <img [src]="p.detail_image || p.image" [alt]="p.name" loading="lazy" />
+                <span class="image-tag">{{ p.category }}</span>
+              </div>
+              <div class="item-body">
+                <div class="item-meta">{{ p.deity }} <span class="dot"></span> {{ p.duration }}</div>
+                <h3>{{ p.name }}</h3>
+                <p>{{ p.description }}</p>
+                <div class="item-footer">
+                  <div class="price-block">
+                    <small>From · illustrative</small>
+                    <strong>{{ p.price | rupees }}</strong>
+                  </div>
+                  <a
+                    class="btn btn-outline"
+                    [routerLink]="['/book-puja']"
+                    [queryParams]="{ puja: p.slug, package: 'individual' }"
+                    >Book now</a
+                  >
+                  <a
+                    class="link-arrow"
+                    [routerLink]="['/puja-details']"
+                    [queryParams]="{ puja: p.slug }"
+                    [attr.aria-label]="'View ' + p.name + ' details'"
+                    ><svg class="icon" aria-hidden="true"
+                      ><use href="assets/icons.svg#arrow-right"></use
+                    ></svg
+                  ></a>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="container info-banner">
+      <span class="info-banner-icon"
+        ><svg class="icon" aria-hidden="true">
+          <use href="assets/icons.svg#info"></use></svg
+      ></span>
+      <div>
+        <h3>What is a sankalp?</h3>
+        <p>
+          A sankalp is the devotee’s name, gotra and prayerful intention
+          offered before a ritual. In this demo, you can enter those details
+          in a booking request saved on this device.
+        </p>
+      </div>
+      <a routerLink="/book-puja" class="btn btn-primary info-banner-action"
+        >Create a request</a
+      >
+    </section>
+
+    <section
+      class="home-steps-section"
+      id="puja--how-it-works"
+      aria-labelledby="puja--booking-steps-title"
+    >
+      <div class="home-section-heading home-steps-heading">
+        <span class="heading-flourish" aria-hidden="true"></span>
+        <div>
+          <h2 id="puja--booking-steps-title">How to Book a Pooja</h2>
+          <p>A simple and trustworthy process to connect you with the divine</p>
+        </div>
+        <span class="heading-flourish" aria-hidden="true"></span>
+      </div>
+
+      <ol class="home-timeline" aria-label="Puja booking steps">
+        <li>
+          <span class="home-timeline-number" aria-hidden="true">1</span>
+          <span class="home-timeline-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M8 40h32M12 40V21h24v19M8 21l16-14 16 14M20 40V29h8v11M18 21v-5m12 5v-5m-6 5v-7" />
+            </svg>
+          </span>
+          <span class="home-timeline-copy">
+            <strong>1. Choose puja</strong>
+            <span>Select a puja from our curated list of sacred rituals.</span>
+          </span>
+        </li>
+        <li>
+          <span class="home-timeline-number" aria-hidden="true">2</span>
+          <span class="home-timeline-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M8 40h32M12 40V21h24v19M8 21l16-14 16 14M20 40V29h8v11M18 21v-5m12 5v-5m-6 5v-7" />
+            </svg>
+          </span>
+          <span class="home-timeline-copy">
+            <strong>2. Select Package</strong>
+            <span>Choose the package that best suits your spiritual needs.</span>
+          </span>
+        </li>
+        <li>
+          <span class="home-timeline-number" aria-hidden="true">3</span>
+          <span class="home-timeline-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M8 40h32M12 40V21h24v19M8 21l16-14 16 14M20 40V29h8v11M18 21v-5m12 5v-5m-6 5v-7" />
+            </svg>
+          </span>
+          <span class="home-timeline-copy">
+            <strong>3. Choose Additional Seva and donation</strong>
+            <span>Add additional sevas and donations to your booking.</span>
+          </span>
+        </li>
+        <li>
+          <span class="home-timeline-number" aria-hidden="true">4</span>
+          <span class="home-timeline-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M8 40h32M12 40V21h24v19M8 21l16-14 16 14M20 40V29h8v11M18 21v-5m12 5v-5m-6 5v-7" />
+            </svg>
+          </span>
+          <span class="home-timeline-copy">
+            <strong>4. Fill Required Details</strong>
+            <span>Share your name, gotra and prayer intentions (sankalp).</span>
+          </span>
+        </li>
+        <li>
+          <span class="home-timeline-number" aria-hidden="true">5</span>
+          <span class="home-timeline-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <rect x="7" y="8" width="29" height="31" rx="3" />
+              <path d="M13 16h16M13 22h12M13 28h7m8 11 3-8 9-9 5 5-9 9-8 3Zm10-14 5 5" />
+            </svg>
+          </span>
+          <span class="home-timeline-copy">
+            <strong>5. Review all details</strong>
+            <span>Review your selection and confirm your booking details..</span>
+          </span>
+        </li>
+        <li>
+          <span class="home-timeline-number" aria-hidden="true">6</span>
+          <span class="home-timeline-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M8 37h32M12 33h24l-4 5H16l-4-5Zm12-28c1 7-6 9-2 15 1-3 4-4 5-7 6 6 8 12 3 17H17c-6-5-3-11 0-15 0 5 3 6 4 7 3-5-2-9 3-17Z" />
+              <path d="M24 24c3 3 3 6 0 9-3-3-3-6 0-9Z" />
+            </svg>
+          </span>
+          <span class="home-timeline-copy">
+            <strong>6. Confirm  booking</strong>
+            <span>Our trusted temple priests perform the puja on your behalf.</span>
+          </span>
+        </li>
+        <li>
+          <span class="home-timeline-number" aria-hidden="true">7</span>
+          <span class="home-timeline-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <rect x="5" y="9" width="29" height="23" rx="3" />
+              <path d="m17 16 8 5-8 5v-10Zm17 12h8v12H23V28h8m3 0v-4m-5 10h10m-5-5v10" />
+            </svg>
+          </span>
+          <span class="home-timeline-copy">
+            <strong>7. Receive updates and Videos and ashirwad box</strong>
+            <span>Get the puja video and receive the blessed prasad at your home.</span>
+          </span>
+        </li>
+      </ol>
+    </section>
+
+    <section
+      class="home-section home-reviews-section review-experience-section"
+      aria-labelledby="puja--reviews-title"
+    >
+      <div class="home-section-heading">
+        <span class="heading-flourish" aria-hidden="true"></span>
+        <div>
+          <h2 id="puja--reviews-title">Reviews &amp; Ratings</h2>
+          <p>Sample reviews · demonstration only, not verified</p>
+        </div>
+        <span class="heading-flourish" aria-hidden="true"></span>
+      </div>
+      <div class="home-reviews">
+        @for (review of reviews(); track $index) {
+          <article>
+            <span
+              class="review-avatar"
+              [class]="'review-avatar review-avatar-' + avatarName($index)"
+              aria-hidden="true"
+            >
+              {{ initials(review.author_name) }}
+            </span>
+            <div>
+              <div class="review-stars" [attr.aria-label]="review.rating + ' out of 5 stars'">
+                ★★★★★
+              </div>
+              <p>{{ review.comment }}</p>
+              <div class="review-meta">
+                <strong>{{ review.author_name }}</strong>
+                <small>
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pin" /></svg>
+                  {{ review.author_city }}
+                </small>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section
+      class="home-section home-faq-section puja-faq-section faq-experience-section"
+      id="puja--faq"
+      aria-labelledby="puja--faq-title"
+    >
+      <div class="home-section-heading">
+        <span class="heading-flourish" aria-hidden="true"></span>
+        <div>
+          <h2 id="puja--faq-title">Frequently Asked Questions</h2>
+          <p>Find answers to common questions about puja requests</p>
+        </div>
+        <span class="heading-flourish" aria-hidden="true"></span>
+      </div>
+      <div class="home-faq-list">
+        @for (faq of faqs(); track $index) {
+          <details>
+            <summary>
+              <span>{{ $index + 1 }}. &nbsp;{{ faqText(faq.question) }}</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>{{ faq.answer }}</p>
+          </details>
+        }
+      </div>
+    </section>

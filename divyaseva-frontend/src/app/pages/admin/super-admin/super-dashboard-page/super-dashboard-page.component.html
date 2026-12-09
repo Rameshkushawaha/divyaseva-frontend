@@ -1,0 +1,55 @@
+<header class="page-head">
+  <div>
+    <h1>Platform Overview</h1>
+    <p>
+      Whole-network view of DivyaSeva — every organization, temple and devotee on the
+      platform, plus the money moved this month.
+    </p>
+  </div>
+</header>
+
+@if (loading()) {
+  <div class="admin-card state-card">
+    <p class="state-note">Loading platform numbers…</p>
+  </div>
+} @else if (!overview()) {
+  <div class="admin-card state-card">
+    <p class="state-note">The platform overview could not be loaded.</p>
+    <button class="btn btn-outline btn-small" type="button" (click)="load()">Try again</button>
+  </div>
+} @else {
+  <div class="stat-grid">
+    @for (stat of stats(); track stat.label) {
+      <div class="stat-card">
+        <span class="stat-label">{{ stat.label }}</span>
+        <strong class="stat-value">{{ stat.value }}</strong>
+      </div>
+    }
+  </div>
+
+  <div class="quick-grid">
+    <a class="quick-tile" routerLink="/super-admin/temples">
+      <span class="quick-body">
+        <strong>Temple onboarding queue</strong>
+        <span>Review KYC documents, verify payment QRs and flip ready temples live.</span>
+      </span>
+      <span class="quick-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="quick-tile" routerLink="/super-admin/logs">
+      <span class="quick-body">
+        <strong>Audit logs</strong>
+        <span>Every staff action on the platform, with actor, entity and change payload.</span>
+      </span>
+      <span class="quick-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <section class="admin-card flow-card">
+    <h2 class="section-title">Go-live flow</h2>
+    <p class="section-sub">How a temple travels from signup to being visible on the site.</p>
+    <p class="flow-note">
+      Temple created → KYC submitted → KYC reviewed &amp; approved → Payment QR verified →
+      temple READY → Super admin flips LIVE.
+    </p>
+  </section>
+}

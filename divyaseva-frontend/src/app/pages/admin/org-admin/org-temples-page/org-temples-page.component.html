@@ -1,0 +1,123 @@
+<section class="page-head">
+  <div>
+    <h1>Our Temples</h1>
+    <p class="page-sub">Add temples and follow each one through onboarding to go-live.</p>
+  </div>
+  <div class="head-actions">
+    <button class="btn btn-primary btn-small" type="button" (click)="toggleForm()">
+      {{ showForm() ? "Close form" : "Add temple" }}
+    </button>
+  </div>
+</section>
+
+<p class="legend">
+  <span class="legend-title">Onboarding flow</span>
+  @for (step of steps; track step; let last = $last) {
+    <span class="legend-step">{{ step }}</span>
+    @if (!last) {
+      <span class="legend-arrow" aria-hidden="true">&#8594;</span>
+    }
+  }
+</p>
+
+@if (showForm()) {
+  <section class="admin-card form-card">
+    <h2>Add a temple</h2>
+    <p class="form-note">
+      The temple starts in <strong>draft</strong>. Fill the profile here, then open the temple to
+      submit KYC documents and a payment account.
+    </p>
+    <div class="form-grid">
+      <label class="field">
+        Name <span class="required">*</span>
+        <input type="text" [(ngModel)]="form.name" (ngModelChange)="onNameInput()" placeholder="Shri Mahakaleshwar Temple" />
+      </label>
+      <label class="field">
+        Slug <span class="required">*</span>
+        <input type="text" [(ngModel)]="form.slug" (ngModelChange)="slugTouched.set(true)" placeholder="shri-mahakaleshwar-ujain" />
+      </label>
+      <label class="field">
+        City <span class="required">*</span>
+        <input type="text" [(ngModel)]="form.city" placeholder="Ujjain" />
+      </label>
+      <label class="field">
+        State <span class="required">*</span>
+        <input type="text" [(ngModel)]="form.state" placeholder="Madhya Pradesh" />
+      </label>
+      <label class="field">
+        Region <span class="required">*</span>
+        <select [(ngModel)]="form.region">
+          @for (region of regions; track region) {
+            <option [value]="region">{{ region }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        Deity <span class="required">*</span>
+        <input type="text" [(ngModel)]="form.deity" placeholder="Mahakaleshwar (Shiva)" />
+      </label>
+      <label class="field">
+        Image path
+        <input type="text" [(ngModel)]="form.image" />
+      </label>
+      <label class="field field-wide">
+        Description <span class="required">*</span>
+        <textarea rows="3" [(ngModel)]="form.description" placeholder="Short public description shown on the temple card."></textarea>
+      </label>
+      <label class="field field-wide">
+        Detail
+        <textarea rows="4" [(ngModel)]="form.detail" placeholder="Longer temple story for the temple detail page."></textarea>
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="button" [disabled]="busy()" (click)="create()">
+        {{ busy() ? "Creating…" : "Create temple" }}
+      </button>
+    </div>
+  </section>
+}
+
+<section class="admin-card">
+  <h2>Temple list</h2>
+  @if (loading()) {
+    <p class="loading">Loading temples&#8230;</p>
+  } @else if (temples().length === 0) {
+    <p class="empty">No temples yet. Use &#8220;Add temple&#8221; to onboard your first temple.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Temple</th>
+            <th>Location</th>
+            <th>Region</th>
+            <th>Status</th>
+            <th>KYC</th>
+            <th>Step</th>
+            <th>Featured</th>
+            <th><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of temples(); track t.id) {
+            <tr>
+              <td>
+                <strong>{{ t.name }}</strong>
+                <span class="sub-line mono">{{ t.slug }}</span>
+              </td>
+              <td>{{ t.city }}, {{ t.state }}</td>
+              <td>{{ t.region }}</td>
+              <td><app-status-chip [status]="t.status" /></td>
+              <td><app-status-chip [status]="t.kycStatus" /></td>
+              <td>{{ t.onboardingStep }}</td>
+              <td>{{ t.isFeatured ? "Yes" : "&#8212;" }}</td>
+              <td>
+                <a class="btn btn-outline btn-small" [routerLink]="['/org-admin/temples', t.id]">Manage</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

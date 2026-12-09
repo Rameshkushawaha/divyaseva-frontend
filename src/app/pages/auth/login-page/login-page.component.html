@@ -1,0 +1,80 @@
+<app-site-header></app-site-header>
+<section class="section">
+  <div class="container narrow">
+    <div class="puja-login-dialog page-login-card">
+      <span class="eyebrow"><span class="eyebrow-line"></span>CONTINUE TO YOUR PROFILE</span>
+      <h2>Login to continue</h2>
+
+      @if (step() === "details") {
+        <p class="puja-login-selection">
+          Enter your name and mobile number to access your profile. New here?
+          Your account is created automatically — no separate signup needed.
+        </p>
+        <form (ngSubmit)="submitDetails()" #detailsForm="ngForm">
+          <label class="field" for="page-login-name"
+            >Your name <span class="required">*</span>
+            <input
+              id="page-login-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              maxlength="80"
+              required
+              [(ngModel)]="name"
+              placeholder="Enter your full name"
+          /></label>
+          <label class="field" for="page-login-phone"
+            >Mobile number <span class="required">*</span>
+            <input
+              id="page-login-phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              title="Enter a 10-digit mobile number"
+              required
+              [(ngModel)]="phone"
+              placeholder="10-digit mobile number"
+          /></label>
+          <p class="puja-login-notice" role="status" aria-live="polite">
+            Demo only: no SMS is sent. A sample OTP will appear in the next step.
+          </p>
+          <button class="btn btn-primary btn-block" type="submit">Request OTP</button>
+        </form>
+        <p class="puja-login-notice">
+          Temple staff member? <a routerLink="/staff-login">Use the staff login</a>.
+        </p>
+      } @else {
+        <p class="puja-login-selection">
+          A real SMS cannot be sent in this demo. Use the demo code below to continue.
+        </p>
+        <p class="puja-otp-demo-code">Demo OTP <strong>{{ demoOtp() }}</strong></p>
+        <form (ngSubmit)="submitOtp()" #otpForm="ngForm">
+          <label class="field" for="page-login-otp"
+            >Enter 6-digit OTP
+            <input
+              id="page-login-otp"
+              name="otp"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              required
+              [(ngModel)]="otp"
+              placeholder="Enter demo OTP"
+          /></label>
+          <p class="puja-login-notice" role="status" aria-live="polite">{{ otpNotice() }}</p>
+          <button class="btn btn-primary btn-block" type="submit">
+            Verify &amp; Continue
+          </button>
+          <button class="puja-login-back" type="button" (click)="backToDetails()">
+            Back to details
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+</section>

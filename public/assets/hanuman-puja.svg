@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title">
+<title id="title">Hanuman illuminated by the golden light of a temple puja</title>
+<defs>
+  <linearGradient id="background" x2="0" y2="1"><stop stop-color="#38100d"/><stop offset=".58" stop-color="#a43a12"/><stop offset="1" stop-color="#38120b"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#ffe89a"/><stop offset=".34" stop-color="#ffad2e"/><stop offset="1" stop-color="#ed5914" stop-opacity="0"/></radialGradient>
+  <linearGradient id="skin" x2="1" y2="1"><stop stop-color="#ffca63"/><stop offset=".48" stop-color="#d94a18"/><stop offset="1" stop-color="#8f1b11"/></linearGradient>
+  <linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#ffdb58"/><stop offset="1" stop-color="#d9490b"/></linearGradient>
+  <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0a1"/><stop offset=".5" stop-color="#e89a22"/><stop offset="1" stop-color="#9d4713"/></linearGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="19"/></filter>
+  <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="960" height="420" fill="url(#background)"/>
+<ellipse cx="486" cy="188" rx="310" ry="276" fill="url(#halo)"/>
+<g fill="#ffc34c" opacity=".8" filter="url(#soft)"><circle cx="105" cy="102" r="24"/><circle cx="226" cy="252" r="19"/><circle cx="770" cy="119" r="24"/><circle cx="852" cy="255" r="20"/></g>
+<g fill="#eab84d" opacity=".55"><circle cx="78" cy="322" r="4"/><circle cx="192" cy="80" r="3"/><circle cx="301" cy="141" r="4"/><circle cx="713" cy="82" r="3"/><circle cx="818" cy="190" r="4"/><circle cx="875" cy="330" r="3"/></g>
+<path d="M0 0h90l48 48-38 21 43 31-53 34 31 36-39 38 40 32-48 38 30 37-29 30 18 105H0Zm960 0h-80l-45 42 39 29-34 40 42 31-34 41 42 32-37 45 34 36-38 39 32 41-15 84h94Z" fill="#48180e" opacity=".65"/>
+<g fill="none" stroke="#e6a544" opacity=".55">
+  <path d="M79 0v92m-18-20h36m-36 24 18 17 18-17M878 0v92m-18-20h36m-36 24 18 17 18-17" stroke-width="4"/>
+  <path d="M42 279q45-49 90 0m695-12q46-55 94 0" stroke-width="7"/>
+</g>
+<g filter="url(#shadow)">
+  <path d="M334 311q-49-69-30-156 13-65 76-76l-24-54q55 14 84 54 57-3 100 44 43 49 25 134l-29 74-82 57-94-12Z" fill="url(#skin)" stroke="#ffca69" stroke-width="6"/>
+  <path d="M354 127q36-73 111-80 68 18 96 81-43-28-102-24-62-4-105 23Z" fill="url(#gold)" stroke="#9e4d14" stroke-width="7"/>
+  <path d="m408 115 56-46 58 47m-98-17 42-49 45 50" fill="none" stroke="#fff1a0" stroke-width="7"/>
+  <circle cx="421" cy="178" r="9" fill="#29110d"/><circle cx="541" cy="178" r="9" fill="#29110d"/>
+  <path d="M448 224q37 28 72 0" fill="none" stroke="#642015" stroke-linecap="round" stroke-width="9"/>
+  <path d="M469 194q13 13 27 0" fill="none" stroke="#ffc767" stroke-width="8"/>
+  <path d="M359 249q89 35 191 0l44 104q-67 43-141 37-76 6-135-38Z" fill="url(#cloth)" stroke="#ffdc72" stroke-width="7"/>
+  <path d="M385 276q79 27 152 0m-137 36q70 24 126 0m-111 34q55 19 96 0" fill="none" stroke="#ffe59a" stroke-width="8" opacity=".9"/>
+  <path d="M368 251q-80 32-100 112 46 27 108 3m202-111q84 23 123 104-46 34-124 9" fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-width="23"/>
+  <path d="M276 332q-41-47-51-103-6-41 22-62 28-19 48 10 16 24-1 48-10 14-27 4m-13-41q-19-26-44-13-23 13-13 39 8 22 30 21" fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-width="14"/>
+  <path d="M641 361q88-50 150-3l-33 42H620Z" fill="#ffcb56" stroke="#8a3512" stroke-width="8"/>
+</g>
+<g fill="url(#gold)" stroke="#8e3b13" stroke-width="4">
+  <circle cx="393" cy="247" r="12"/><circle cx="418" cy="258" r="10"/><circle cx="445" cy="265" r="11"/>
+  <circle cx="559" cy="254" r="11"/><circle cx="584" cy="245" r="12"/>
+</g>
+<path d="M480 35V9m-17 16h34m-29-8 12-11 12 11" fill="none" stroke="#ffdf72" stroke-width="5"/>
+<g>
+  <path d="M90 364h82l-12 17h-59Z" fill="url(#gold)"/><path d="M130 360v-53" stroke="#da9c39" stroke-width="6"/><path d="M130 309q-17-23 0-48 18 25 0 48Z" fill="#ffca54"/><path d="M130 304q-8-12 0-24 8 12 0 24Z" fill="#fff3ba"/>
+  <path d="M790 364h82l-12 17h-59Z" fill="url(#gold)"/><path d="M830 360v-53" stroke="#da9c39" stroke-width="6"/><path d="M830 309q-17-23 0-48 18 25 0 48Z" fill="#ffca54"/><path d="M830 304q-8-12 0-24 8 12 0 24Z" fill="#fff3ba"/>
+</g>
+<rect y="398" width="960" height="22" fill="#240e0b" opacity=".52"/>
+</svg>

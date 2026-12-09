@@ -1,0 +1,135 @@
+
+    <app-site-header />
+    <section class="booking-top">
+      <div class="container">
+        <span class="eyebrow">YOUR SACRED INTENTION</span>
+        <h1>Review your <em>puja request.</em></h1>
+        <p>
+          Check your selection and participant details before continuing to
+          the payment-method demo.
+        </p>
+        <div class="booking-progress" aria-label="Booking steps">
+          <span><b>1</b> Additional services</span><i></i>
+          <span><b>2</b> Fill details</span><i></i>
+          <span class="active" aria-current="step"><b>3</b> Final review</span
+          ><i></i>
+          <span><b>4</b> Payment</span>
+        </div>
+      </div>
+    </section>
+    <section class="section review-booking-section">
+      <div class="container payment-method-grid">
+        <section
+          class="form-card review-booking-card"
+          aria-labelledby="review-card-title"
+        >
+          <div class="form-section-title">
+            <span class="form-step">03</span>
+            <div>
+              <span class="eyebrow">FINAL REVIEW</span>
+              <h2 id="review-card-title">Booking <em>details.</em></h2>
+            </div>
+          </div>
+          <div class="review-booking-details" id="review-booking-details">
+            @for (row of reviewRows(); track row.label) {
+              <div class="review-booking-row">
+                <span>{{ row.label }}</span>
+                <strong>{{ row.value }}</strong>
+              </div>
+            }
+          </div>
+          <div
+            class="summary-additional"
+            id="review-booking-offerings"
+            [hidden]="selectedAddons().length === 0"
+          >
+            <h4>Additional Services</h4>
+            <div
+              class="summary-additional-items"
+              id="review-booking-offerings-list"
+            >
+              @for (entry of selectedAddons(); track entry.offer.slug) {
+                <div>
+                  <span>{{ entry.offer.name }} × {{ entry.quantity }}</span
+                  ><strong>{{ entry.offer.price * entry.quantity | rupees }}</strong>
+                </div>
+              }
+            </div>
+            <div class="summary-additional-total">
+              <span>Offerings total</span
+              ><strong id="review-booking-offerings-total">{{ offeringsTotal() | rupees }}</strong>
+            </div>
+          </div>
+          <p class="review-booking-disclaimer">
+            Review only. This demo does not confirm a temple service or
+            process a payment.
+          </p>
+          <div class="review-booking-actions">
+            <a
+              class="fill-details-back"
+              id="review-booking-back"
+              [routerLink]="['/fill-details']"
+              [queryParams]="flowQueryParams()"
+              >← Back to details</a
+            >
+            <button
+              class="btn btn-primary"
+              id="review-continue-payment"
+              type="button"
+              [disabled]="submitting()"
+              (click)="submitBooking()"
+            >
+              Continue to payment
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons.svg#arrow-right"></use></svg
+            ></button>
+          </div>
+        </section>
+        <aside
+          class="booking-summary payment-summary review-booking-summary"
+          aria-label="Booking total"
+        >
+          <div class="summary-art">
+            <img
+              id="review-booking-image"
+              [src]="puja()?.detail_image || puja()?.image || 'assets/ritual-diya.svg'"
+              [alt]="puja()?.name || 'Selected puja illustration'"
+            />
+          </div>
+          <div class="summary-content">
+            <span class="eyebrow">YOUR SELECTION</span>
+            <h3 id="review-booking-title">{{ puja()?.name || "Selected puja" }}</h3>
+            <p id="review-booking-description">{{ puja()?.description }}</p>
+            <div class="summary-lines">
+              <div>
+                <span>Temple</span
+                ><strong id="review-booking-temple">{{ templeName() }}</strong>
+              </div>
+              <div>
+                <span>Preferred date</span
+                ><strong id="review-booking-date">{{ preferredDateText() }}</strong>
+              </div>
+              <div>
+                <span>Time</span
+                ><strong id="review-booking-time">{{ timeName() }}</strong>
+              </div>
+              <div>
+                <span>Package</span
+                ><strong id="review-booking-package">{{ packageName() }}</strong>
+              </div>
+              <div>
+                <span>Participants</span
+                ><strong id="review-booking-devotees">{{ checkout()?.devotees || 1 }}</strong>
+              </div>
+            </div>
+            <div class="summary-additional-total review-booking-total">
+              <span>Total Dakshina</span
+              ><strong id="review-booking-grand-total">{{ grandTotal() | rupees }}</strong>
+            </div>
+            <p class="summary-disclaimer">
+              Illustrative estimate only. No payment is collected.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>

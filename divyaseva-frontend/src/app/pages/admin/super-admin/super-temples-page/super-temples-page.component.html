@@ -1,0 +1,80 @@
+<header class="page-head">
+  <div>
+    <h1>Temples &amp; KYC</h1>
+    <p>
+      The platform onboarding queue. Every temple from every organization, with its KYC state
+      and onboarding step — open "Review" for documents, payment accounts and go-live actions.
+    </p>
+  </div>
+  <label class="field filter-field">Status
+    <select [ngModel]="statusFilter" (ngModelChange)="setStatus($event)">
+      <option value="all">All statuses</option>
+      @for (status of statuses; track status) {
+        <option [value]="status">{{ status }}</option>
+      }
+    </select>
+  </label>
+</header>
+
+<section class="admin-card">
+  @if (loading()) {
+    <p class="state-note">Loading temples…</p>
+  } @else if (!temples().length) {
+    <p class="state-note">No temples match this status filter.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Temple</th>
+            <th>Organization</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>KYC</th>
+            <th>Step</th>
+            <th>Go-live date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (temple of temples(); track temple.id) {
+            <tr>
+              <td>
+                <span class="cell-main">{{ temple.name }}</span>
+                <span class="cell-sub"><code class="id-code">{{ temple.slug }}</code></span>
+              </td>
+              <td>{{ temple.orgName || "—" }}</td>
+              <td>
+                {{ temple.city }}
+                <span class="cell-sub">{{ temple.state }}</span>
+              </td>
+              <td><app-status-chip [status]="temple.status" /></td>
+              <td><app-status-chip [status]="temple.kycStatus" /></td>
+              <td><span class="step-badge">Step {{ temple.onboardingStep }}</span></td>
+              <td>{{ prettyDate(temple.goLiveAt) }}</td>
+              <td class="actions">
+                <a class="btn btn-outline btn-small btn-quiet" [routerLink]="['/super-admin/temples', temple.id]">
+                  Review
+                </a>
+                @if (temple.status === "ready") {
+                  <button class="btn btn-primary btn-small" type="button" [disabled]="busy()" (click)="goLive(temple)">
+                    Go Live
+                  </button>
+                }
+                @if (temple.status === "live") {
+                  <button class="btn btn-danger btn-small" type="button" [disabled]="busy()" (click)="suspend(temple)">
+                    Suspend
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">
+      "Mark ready" is automatic: once KYC is approved and a payment account is verified, the
+      temple becomes ready and can be flipped live here.
+    </p>
+  }
+</section>

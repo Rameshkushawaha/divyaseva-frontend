@@ -1,0 +1,112 @@
+<section class="page-head">
+  <div>
+    <h1>Organization Overview</h1>
+    <p class="page-sub">Temple onboarding, order queues and collections for your organization.</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn btn-outline btn-small" routerLink="/org-admin/temples">Manage temples</a>
+    <a class="btn btn-primary btn-small" routerLink="/org-admin/orders">Orders</a>
+  </div>
+</section>
+
+@if (loading()) {
+  <div class="admin-card state-card">
+    <p class="loading">Loading organization overview&#8230;</p>
+  </div>
+} @else if (overview(); as data) {
+  <section class="admin-card">
+    <h2>Temples</h2>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-label">Live</span>
+        <span class="stat-value">{{ data.temples.live }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Ready</span>
+        <span class="stat-value">{{ data.temples.ready }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">KYC Pending</span>
+        <span class="stat-value">{{ data.temples.kycPending }}</span>
+      </div>
+      <div class="stat-card stat-gold">
+        <span class="stat-label">Total</span>
+        <span class="stat-value">{{ data.temples.total }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-card">
+    <h2>Orders</h2>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-label">Bookings pending</span>
+        <span class="stat-value">{{ data.orders.bookingsPending }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Bookings total</span>
+        <span class="stat-value">{{ data.orders.bookingsTotal }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Chadhava pending</span>
+        <span class="stat-value">{{ data.orders.chadhavaPending }}</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Donations confirmed</span>
+        <span class="stat-value">{{ data.orders.donationsConfirmed }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-card">
+    <h2>Revenue</h2>
+    <div class="stat-grid stat-grid-two">
+      <div class="stat-card stat-gold">
+        <span class="stat-label">This month</span>
+        <span class="stat-value">{{ money(data.revenue.month) }}</span>
+      </div>
+      <div class="stat-card stat-gold">
+        <span class="stat-label">Total collected</span>
+        <span class="stat-value">{{ money(data.revenue.total) }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-card">
+    <h2>Recent activity</h2>
+    @if (data.recent.length === 0) {
+      <p class="empty">No activity recorded yet. Bookings, chadhava and donations will appear here.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kind</th>
+              <th>Description</th>
+              <th>Reference</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>When</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of data.recent; track row.reference_no) {
+              <tr>
+                <td><span class="kind-tag">{{ titleCase(row.kind) }}</span></td>
+                <td>{{ row.label }}</td>
+                <td class="mono">{{ row.reference_no }}</td>
+                <td class="nowrap">{{ money(row.amount) }}</td>
+                <td><app-status-chip [status]="row.status" /></td>
+                <td class="nowrap muted">{{ date(row.created_at) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+} @else {
+  <div class="admin-card state-card">
+    <p class="empty">Overview is unavailable right now. Please refresh the page.</p>
+  </div>
+}

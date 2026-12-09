@@ -1,0 +1,615 @@
+<app-site-header />
+    <section class="donation-hero" aria-labelledby="donation--donation-title">
+      <img
+        class="donation-hero-image"
+        src="assets/home-temple.jpg"
+        alt=""
+        aria-hidden="true"
+      />
+      <div class="donation-hero-shade" aria-hidden="true"></div>
+      <div class="donation-hero-content">
+        <span class="donation-eyebrow">A MOMENT FOR WHAT MATTERS</span>
+        <h1 id="donation--donation-title">Give with a <em>generous heart.</em></h1>
+        <p>Explore devotional offerings and learn about each seva.</p>
+      </div>
+    </section>
+
+    <section
+      class="donation-category-section"
+      aria-labelledby="donation--donation-categories-title"
+    >
+      <div class="home-section-heading">
+        <span class="heading-flourish" aria-hidden="true"></span>
+        <div>
+          <h2 id="home--popular-pujas-title">EXPLORE BY CATEGORY</h2>
+          <p>Seek divine blessings with our most booked and revered pujas</p>
+        </div>
+        <span class="heading-flourish" aria-hidden="true"></span>
+      </div>
+
+      <div class="donation-category-grid">
+        <article class="donation-category-card donation-cause-card">
+          <div class="donation-cause-image">
+            <img src="assets/Anna-Daan.jpg" alt="" loading="lazy" />
+            <span class="donation-cause-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+                />
+              </svg>
+              Sacred seva
+            </span>
+          </div>
+          <div class="donation-cause-body">
+            <span class="donation-cause-category">ANNA DAAN</span>
+            <h3>Anna Daan</h3>
+            <div class="donation-cause-meta">
+              <span>Prasad and meal offering</span>
+              <span>Suggested contribution ₹501</span>
+            </div>
+            <a
+              class="donation-cause-select"
+              routerLink="/donation-details"
+              [queryParams]="{ cause: 'anna-daan' }"
+            >
+              Choose This Seva
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+        <article class="donation-category-card donation-cause-card">
+          <div class="donation-cause-image">
+            <img src="assets/Gau-Seva.jpg" alt="" loading="lazy" />
+            <span class="donation-cause-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+                />
+              </svg>
+              Sacred seva
+            </span>
+          </div>
+          <div class="donation-cause-body">
+            <span class="donation-cause-category">GAU SEVA</span>
+            <h3>Gau Seva</h3>
+            <div class="donation-cause-meta">
+              <span>Care and nourishment offering</span>
+              <span>Suggested contribution ₹501</span>
+            </div>
+            <a
+              class="donation-cause-select"
+              routerLink="/donation-details"
+              [queryParams]="{ cause: 'gau-seva' }"
+            >
+              Choose This Seva
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+        <article class="donation-category-card donation-cause-card">
+          <div class="donation-cause-image">
+            <img src="assets/Vastra-Daan.jpg" alt="" loading="lazy" />
+            <span class="donation-cause-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+                />
+              </svg>
+              Sacred seva
+            </span>
+          </div>
+          <div class="donation-cause-body">
+            <span class="donation-cause-category">VASTRA DAAN</span>
+            <h3>Vastra Daan</h3>
+            <div class="donation-cause-meta">
+              <span>Clothing seva offering</span>
+              <span>Suggested contribution ₹501</span>
+            </div>
+            <a
+              class="donation-cause-select"
+              routerLink="/donation-details"
+              [queryParams]="{ cause: 'vastra-daan' }"
+            >
+              Choose This Seva
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+        <article class="donation-category-card donation-cause-card">
+          <div class="donation-cause-image">
+            <img src="assets/Vidya-Daan.jpg" alt="" loading="lazy" />
+            <span class="donation-cause-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+                />
+              </svg>
+              Sacred seva
+            </span>
+          </div>
+          <div class="donation-cause-body">
+            <span class="donation-cause-category">VIDYA DAAN</span>
+            <h3>Vidya Daan</h3>
+            <div class="donation-cause-meta">
+              <span>Learning materials offering</span>
+              <span>Suggested contribution ₹501</span>
+            </div>
+            <a
+              class="donation-cause-select"
+              routerLink="/donation-details"
+              [queryParams]="{ cause: 'vidya-daan' }"
+            >
+              Choose This Seva
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+        <article class="donation-category-card donation-cause-card">
+          <div class="donation-cause-image">
+            <img src="assets/Mandir-Seva.jpg" alt="" loading="lazy" />
+            <span class="donation-cause-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+                />
+              </svg>
+              Sacred seva
+            </span>
+          </div>
+          <div class="donation-cause-body">
+            <span class="donation-cause-category">MANDIR SEVA</span>
+            <h3>Mandir Seva</h3>
+            <div class="donation-cause-meta">
+              <span>Care for sacred spaces</span>
+              <span>Suggested contribution ₹1,101</span>
+            </div>
+            <a
+              class="donation-cause-select"
+              routerLink="/donation-details"
+              [queryParams]="{ cause: 'mandir-seva' }"
+            >
+              Choose This Seva
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+        <article class="donation-category-card donation-cause-card">
+          <div class="donation-cause-image">
+            <img src="assets/Daily-Puja-Seva.jpg" alt="" loading="lazy" />
+            <span class="donation-cause-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+                />
+              </svg>
+              Sacred seva
+            </span>
+          </div>
+          <div class="donation-cause-body">
+            <span class="donation-cause-category">DAILY PUJA SEVA</span>
+            <h3>Daily Puja Seva</h3>
+            <div class="donation-cause-meta">
+              <span>Daily devotional puja offering</span>
+              <span>Suggested contribution ₹501</span>
+            </div>
+            <a
+              class="donation-cause-select"
+              routerLink="/donation-details"
+              [queryParams]="{ cause: 'daily-puja-seva' }"
+            >
+              Choose This Seva
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+        <article class="donation-category-card donation-cause-card">
+          <div class="donation-cause-image">
+            <img src="assets/Prasad-Seva.jpg" alt="" loading="lazy" />
+            <span class="donation-cause-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+                />
+              </svg>
+              Sacred seva
+            </span>
+          </div>
+          <div class="donation-cause-body">
+            <span class="donation-cause-category">PRASAD SEVA</span>
+            <h3>Prasad Seva</h3>
+            <div class="donation-cause-meta">
+              <span>Prasad offering</span>
+              <span>Suggested contribution ₹251</span>
+            </div>
+            <a
+              class="donation-cause-select"
+              routerLink="/donation-details"
+              [queryParams]="{ cause: 'prasad-seva' }"
+            >
+              Choose This Seva
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+        <article class="donation-category-card donation-cause-card">
+          <div class="donation-cause-image">
+            <img src="assets/Deep-Daan.jpg" alt="" loading="lazy" />
+            <span class="donation-cause-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+                />
+              </svg>
+              Sacred seva
+            </span>
+          </div>
+          <div class="donation-cause-body">
+            <span class="donation-cause-category">DEEP DAAN</span>
+            <h3>Deep Daan</h3>
+            <div class="donation-cause-meta">
+              <span>Temple diya offering</span>
+              <span>Suggested contribution ₹251</span>
+            </div>
+            <a
+              class="donation-cause-select"
+              routerLink="/donation-details"
+              [queryParams]="{ cause: 'deep-daan' }"
+            >
+              Choose This Seva
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+        <article class="donation-category-card donation-cause-card">
+          <div class="donation-cause-image">
+            <img src="assets/Pushpa-Daan.jpg" alt="" loading="lazy" />
+            <span class="donation-cause-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+                />
+              </svg>
+              Sacred seva
+            </span>
+          </div>
+          <div class="donation-cause-body">
+            <span class="donation-cause-category">PUSHPA DAAN</span>
+            <h3>Pushpa Daan</h3>
+            <div class="donation-cause-meta">
+              <span>Fresh flower offering</span>
+              <span>Suggested contribution ₹251</span>
+            </div>
+            <a
+              class="donation-cause-select"
+              routerLink="/donation-details"
+              [queryParams]="{ cause: 'pushpa-daan' }"
+            >
+              Choose This Seva
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+        <article class="donation-category-card donation-cause-card">
+          <div class="donation-cause-image">
+            <img src="assets/Jal-Daan.jpg" alt="" loading="lazy" />
+            <span class="donation-cause-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+                />
+              </svg>
+              Sacred seva
+            </span>
+          </div>
+          <div class="donation-cause-body">
+            <span class="donation-cause-category">JAL DAAN</span>
+            <h3>Jal Daan</h3>
+            <div class="donation-cause-meta">
+              <span>Water offering</span>
+              <span>Suggested contribution ₹251</span>
+            </div>
+            <a
+              class="donation-cause-select"
+              routerLink="/donation-details"
+              [queryParams]="{ cause: 'jal-daan' }"
+            >
+              Choose This Seva
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+        <article class="donation-category-card donation-cause-card">
+          <div class="donation-cause-image">
+            <img src="assets/Aushadhi-Daan.jpg" alt="" loading="lazy" />
+            <span class="donation-cause-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+                />
+              </svg>
+              Sacred seva
+            </span>
+          </div>
+          <div class="donation-cause-body">
+            <span class="donation-cause-category">AUSHADHI DAAN</span>
+            <h3>Aushadhi Daan</h3>
+            <div class="donation-cause-meta">
+              <span>Wellness and care offering</span>
+              <span>Suggested contribution ₹501</span>
+            </div>
+            <a
+              class="donation-cause-select"
+              routerLink="/donation-details"
+              [queryParams]="{ cause: 'aushadhi-daan' }"
+            >
+              Choose This Seva
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+        <article class="donation-category-card donation-cause-card">
+          <div class="donation-cause-image">
+            <img src="assets/Sadhu-Seva.jpg" alt="" loading="lazy" />
+            <span class="donation-cause-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+                />
+              </svg>
+              Sacred seva
+            </span>
+          </div>
+          <div class="donation-cause-body">
+            <span class="donation-cause-category">SADHU SEVA</span>
+            <h3>Sadhu Seva</h3>
+            <div class="donation-cause-meta">
+              <span>Devotional service offering</span>
+              <span>Suggested contribution ₹501</span>
+            </div>
+            <a
+              class="donation-cause-select"
+              routerLink="/donation-details"
+              [queryParams]="{ cause: 'sadhu-seva' }"
+            >
+              Choose This Seva
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+        <article class="donation-category-card donation-cause-card">
+          <div class="donation-cause-image">
+            <img src="assets/Puja-Samagri-Daan.jpg" alt="" loading="lazy" />
+            <span class="donation-cause-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+                />
+              </svg>
+              Sacred seva
+            </span>
+          </div>
+          <div class="donation-cause-body">
+            <span class="donation-cause-category">PUJA SAMAGRI DAAN</span>
+            <h3>Puja Samagri Daan</h3>
+            <div class="donation-cause-meta">
+              <span>Puja materials offering</span>
+              <span>Suggested contribution ₹251</span>
+            </div>
+            <a
+              class="donation-cause-select"
+              routerLink="/donation-details"
+              [queryParams]="{ cause: 'puja-samagri-daan' }"
+            >
+              Choose This Seva
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+        <article class="donation-category-card donation-cause-card">
+          <div class="donation-cause-image">
+            <img src="assets/Festival-Seva.jpg" alt="" loading="lazy" />
+            <span class="donation-cause-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"
+                />
+              </svg>
+              Sacred seva
+            </span>
+          </div>
+          <div class="donation-cause-body">
+            <span class="donation-cause-category">FESTIVAL SEVA</span>
+            <h3>Festival Seva</h3>
+            <div class="donation-cause-meta">
+              <span>Seasonal devotional offering</span>
+              <span>Suggested contribution ₹501</span>
+            </div>
+            <a
+              class="donation-cause-select"
+              routerLink="/donation-details"
+              [queryParams]="{ cause: 'festival-seva' }"
+            >
+              Choose This Seva
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section
+      class="donation-section"
+      aria-labelledby="donation--popular-pujas-title"
+    >
+      <div class="home-section-heading">
+        <span class="heading-flourish" aria-hidden="true"></span>
+        <div>
+          <h2 id="donation--popular-pujas-title">OFFER WITH INTENTION</h2>
+          <p>Choose a form of Seva.</p>
+        </div>
+        <span class="heading-flourish" aria-hidden="true"></span>
+      </div>
+
+      <div class="donation-layout">
+        <div
+          class="donation-cause-grid"
+          id="donation--donation-causes"
+          aria-label="Donation options"
+        >
+          @for (cause of causes(); track cause.slug) {
+            <article class="donation-cause-card">
+              <div class="donation-cause-image">
+                <img
+                  [src]="cause.image"
+                  [alt]="cause.alt_text ?? cause.name"
+                  loading="lazy"
+                />
+                @if ($first) {
+                  <span class="donation-cause-badge">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M20.8 8.4c0 5.1-8.8 11.2-8.8 11.2S3.2 13.5 3.2 8.4a4.9 4.9 0 0 1 8.8-2.8 4.9 4.9 0 0 1 8.8 2.8Z"
+                      />
+                    </svg>
+                    Most chosen
+                  </span>
+                }
+              </div>
+              <div class="donation-cause-body">
+                <span class="donation-cause-category">{{ cause.category }}</span>
+                <h3>{{ cause.name }}</h3>
+                <div class="donation-cause-meta">
+                  <span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M3 20h18M5 20v-9h14v9M3 11l9-8 9 8M9 20v-5h6v5"
+                      />
+                    </svg>
+                    {{ cause.intention }}
+                  </span>
+                  <span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v10m3-7c0-2-6-2-6 0s6 2 6 4-6 2-6 0" />
+                    </svg>
+                    Suggested contribution {{ cause.suggested_amount | rupees }}
+                  </span>
+                </div>
+                @if (cause.description) {
+                  <p>{{ cause.description }}</p>
+                }
+                <a
+                  class="donation-cause-select"
+                  [attr.href]="'/donation-checkout?cause=' + cause.slug"
+                  (click)="guardCause($event, cause)"
+                >
+                  Choose This Seva
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-7-7 7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+    <section
+      class="home-section home-reviews-section review-experience-section"
+      aria-labelledby="donation--donation-reviews-title"
+    >
+      <div class="home-section-heading">
+        <span class="heading-flourish" aria-hidden="true"></span>
+        <div>
+          <h2 id="donation--donation-reviews-title">Reviews &amp; Ratings</h2>
+          <p>Sample reviews · demonstration only, not verified</p>
+        </div>
+        <span class="heading-flourish" aria-hidden="true"></span>
+      </div>
+      <div class="home-reviews">
+        @for (review of reviews(); track $index) {
+          <article>
+            <span
+              class="review-avatar"
+              [class]="'review-avatar review-avatar-' + avatarName($index)"
+              aria-hidden="true"
+            >
+              {{ initials(review.author_name) }}
+            </span>
+            <div>
+              <div
+                class="review-stars"
+                [attr.aria-label]="review.rating + ' out of 5 stars'"
+              >
+                ★★★★★
+              </div>
+              <p>{{ review.comment }}</p>
+              <div class="review-meta">
+                <strong>{{ review.author_name }}</strong>
+                @if (review.author_city) {
+                  <small>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="assets/icons.svg#pin" />
+                    </svg>
+                    {{ review.author_city }}
+                  </small>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+    <section
+      class="home-section home-faq-section faq-experience-section"
+      id="donation--faq"
+      aria-labelledby="donation--faq-title"
+    >
+      <div class="home-section-heading">
+        <span class="heading-flourish" aria-hidden="true"></span>
+        <div>
+          <h2 id="donation--faq-title">Frequently Asked Questions</h2>
+          <p>Answers about seva listings and this donation demo</p>
+        </div>
+        <span class="heading-flourish" aria-hidden="true"></span>
+      </div>
+      <div class="home-faq-list">
+        @for (faq of faqs(); track $index) {
+          <details>
+            <summary>
+              <span>{{ $index + 1 }}. &nbsp;{{ faq.question }}</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>{{ faq.answer }}</p>
+          </details>
+        }
+      </div>
+    </section>

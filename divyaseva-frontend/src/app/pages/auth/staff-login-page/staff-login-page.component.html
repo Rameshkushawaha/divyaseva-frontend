@@ -1,0 +1,58 @@
+<app-site-header></app-site-header>
+<section class="section">
+  <div class="container narrow">
+    <div class="puja-login-dialog page-login-card">
+      <span class="eyebrow"><span class="eyebrow-line"></span>STAFF AREA</span>
+      <h2>Staff login</h2>
+      <p class="puja-login-selection">
+        For super admin, organization admin, temple manager and pujari
+        accounts. Devotees: <a routerLink="/login">use the OTP login</a>.
+      </p>
+      <form (ngSubmit)="submit()" #staffForm="ngForm">
+        <label class="field" for="staff-phone"
+          >Mobile number <span class="required">*</span>
+          <input
+            id="staff-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            inputmode="numeric"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required
+            [(ngModel)]="phone"
+            placeholder="10-digit staff mobile number"
+        /></label>
+        <label class="field" for="staff-password"
+          >Password <span class="required">*</span>
+          <input
+            id="staff-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            [(ngModel)]="password"
+            placeholder="Staff password"
+        /></label>
+        <p class="puja-login-notice error" role="alert">{{ error() }}</p>
+        <button class="btn btn-primary btn-block" type="submit" [disabled]="busy()">
+          {{ busy() ? "Signing in…" : "Sign in" }}
+        </button>
+      </form>
+
+      <div class="staff-demo-accounts">
+        <h3>Demo accounts</h3>
+        <ul>
+          @for (account of demoAccounts; track account.phone) {
+            <li>
+              <button type="button" class="staff-demo-fill" (click)="fill(account)">
+                <strong>{{ account.label }}</strong>
+                <span>{{ account.phone }} / {{ account.password }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

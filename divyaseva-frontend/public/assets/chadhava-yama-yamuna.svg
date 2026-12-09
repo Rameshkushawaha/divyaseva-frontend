@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#45234B"/>
+      <stop offset=".58" stop-color="#C45B55"/>
+      <stop offset="1" stop-color="#F4B66F"/>
+    </linearGradient>
+    <linearGradient id="river" x2="0" y2="1">
+      <stop stop-color="#653C60"/>
+      <stop offset="1" stop-color="#182E48"/>
+    </linearGradient>
+    <linearGradient id="lamp" x2="0" y2="1">
+      <stop stop-color="#FFE7A0"/>
+      <stop offset="1" stop-color="#E77A36"/>
+    </linearGradient>
+    <pattern id="ripples" width="100" height="32" patternUnits="userSpaceOnUse">
+      <path d="M5 17c15-7 30-7 45 0s30 7 45 0" stroke="#EAB17E" stroke-opacity=".35" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v330H0z"/>
+  <circle cx="744" cy="142" r="61" fill="#FFD98B" fill-opacity=".92"/>
+  <circle cx="744" cy="142" r="88" stroke="#FFD98B" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M0 267h960v273H0z" fill="url(#river)"/>
+  <path d="M0 300h960v240H0z" fill="url(#ripples)"/>
+  <path d="M0 246h258v294H0z" fill="#472F49"/>
+  <path d="M0 227h278v28H0zM0 293h225v23H0zM0 361h174v22H0zM0 429h119v22H0z" fill="#765068"/>
+  <path d="M43 227v-57l45-37 45 37v57m-70 0v-47h50v47m-30-1v-26h12v26" fill="#35283F" stroke="#F0B77C" stroke-width="5"/>
+  <path d="M0 494c150-22 274-22 392 0s247 22 568-5" stroke="#EAB17E" stroke-opacity=".36" stroke-width="3"/>
+  <g fill="#F8B84D" stroke="#FFE4A0" stroke-width="3">
+    <path d="M387 413c-2-26 13-38 25-64 12 26 27 38 25 64-2 23-48 23-50 0Z"/>
+    <path d="M604 463c-2-23 11-35 22-57 11 22 24 34 22 57-2 20-42 20-44 0Z"/>
+    <path d="M794 382c-2-20 10-30 19-49 10 19 21 29 20 49-2 18-37 18-39 0Z"/>
+  </g>
+  <g fill="url(#lamp)" opacity=".55">
+    <ellipse cx="412" cy="463" rx="68" ry="10"/>
+    <ellipse cx="626" cy="500" rx="53" ry="8"/>
+    <ellipse cx="813" cy="421" rx="43" ry="7"/>
+  </g>
+  <path d="M376 427q36 17 73 0M594 476q32 14 65 0M785 394q28 12 56 0" stroke="#F4C987" stroke-width="5" stroke-linecap="round"/>
+</svg>

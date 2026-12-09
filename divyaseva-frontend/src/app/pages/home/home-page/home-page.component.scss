@@ -1,0 +1,35 @@
+/* Glue: the shell wraps page sections in the component host, so the
+   body[data-page] "main > section" rules are re-applied here. */
+:host {
+  display: block;
+}
+:host > section {
+  padding: clamp(56px, 1vw, 80px) clamp(24px, 6vw, 88px) !important;
+}
+:host > section > .home-section-heading,
+:host > section > .home-puja-grid,
+:host > section > .home-offer-grid,
+:host > section > .home-reviews,
+:host > section > .home-steps {
+  width: 100%;
+  max-width: 1200px;
+  margin-right: auto;
+  margin-left: auto;
+}
+:host > section > .panchang-card {
+  width: 100%;
+  max-width: 1000px;
+  margin-right: auto;
+  margin-left: auto;
+}
+:host > section > .home-offer-grid {
+  width: min(1200px, 100%);
+  max-width: 1200px;
+}
+:host > section.panchang-wrap:not(.home-banner) {
+  padding-top: 32px !important;
+  padding-bottom: 0 !important;
+}
+:host > section.home-pujas-section:not(.home-banner) {
+  padding-top: 64px !important;
+}

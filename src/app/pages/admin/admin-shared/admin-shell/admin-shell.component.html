@@ -1,0 +1,33 @@
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-brand">
+      <span class="admin-brand-mark" aria-hidden="true">&#x0950;</span>
+      <div>
+        <strong>DivyaSeva</strong>
+        <span>{{ roleLabel() }}</span>
+      </div>
+    </div>
+    <nav class="admin-menu" aria-label="Admin navigation">
+      @for (link of menu(); track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: link.path === '/workspace' || link.path === '/org-admin' || link.path === '/super-admin' }"
+          >{{ link.label }}</a
+        >
+      }
+    </nav>
+    <div class="admin-sidebar-footer">
+      <p>
+        {{ user()?.fullName }}
+        <span>{{ user()?.phone }}</span>
+      </p>
+      <a routerLink="/" class="admin-back-link">Back to site</a>
+      <a href="logout" (click)="logout($event)" class="admin-logout-link">Logout</a>
+    </div>
+  </aside>
+  <main class="admin-content" id="main-content">
+    <router-outlet></router-outlet>
+    <app-toast-region></app-toast-region>
+  </main>
+</div>

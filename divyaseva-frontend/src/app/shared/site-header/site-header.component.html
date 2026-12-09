@@ -1,0 +1,79 @@
+<div class="home-nav">
+  <a class="home-brand" routerLink="/" aria-label="DivyaSeva, home">
+    <span class="home-brand-mark" aria-hidden="true">&#x0950;</span>
+    <span>DivyaSeva</span>
+  </a>
+  <nav class="home-main-nav" aria-label="Main navigation">
+    @for (link of navLinks; track link.route) {
+      <a
+        [routerLink]="link.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: link.exact }"
+        >{{ t(link.label) }}</a
+      >
+    }
+  </nav>
+  <div class="home-nav-actions">
+    <a class="home-nav-icon" routerLink="/search" aria-label="Search">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.8" cy="10.8" r="6.8" />
+        <path d="m16 16 5 5" />
+      </svg>
+    </a>
+    @if (staffLink(); as staff) {
+      <a class="home-nav-staff" [routerLink]="staff.route" aria-label="Staff area">{{
+        staff.label
+      }}</a>
+    }
+    <a
+      class="home-nav-icon"
+      href="profile"
+      (click)="openProfile($event)"
+      aria-label="Your profile"
+    >
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21c.5-5 3-7 8-7s7.5 2 8 7" />
+      </svg>
+    </a>
+    <a class="home-nav-donate" routerLink="/donation" aria-label="Donate">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M20.8 8.4c0 5.1-8.8 11.2-8.8 11.2S3.2 13.5 3.2 8.4a4.9 4.9 0 0 1 8.8-2.8 4.9 4.9 0 0 1 8.8 2.8Z"
+        />
+      </svg>
+      <span>{{ t("Donate") }}</span>
+    </a>
+    <button
+      class="home-mobile-toggle"
+      type="button"
+      (click)="toggleMenu()"
+      aria-controls="mobile-drawer"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="Open navigation"
+    >
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+  </div>
+</div>
+<div class="home-mobile-drawer" id="mobile-drawer" [hidden]="!menuOpen">
+  <nav aria-label="Mobile navigation">
+    @for (link of navLinks; track link.route) {
+      <a [routerLink]="link.route" (click)="closeMenu()">{{ t(link.label) }}</a>
+    }
+    <a routerLink="/donation" (click)="closeMenu()">{{ t("Donate") }}</a>
+    <a routerLink="/search" (click)="closeMenu()">{{ t("Search") }}</a>
+    @if (staffLink(); as staff) {
+      <a [routerLink]="staff.route" (click)="closeMenu()">{{ staff.label }}</a>
+    }
+    @if (auth.isLoggedIn()) {
+      <a href="profile" (click)="openProfile($event)">{{ t("My Profile") }}</a>
+      <a href="logout" (click)="logout($event)">Logout</a>
+    } @else {
+      <a routerLink="/login" (click)="closeMenu()">Devotee Login</a>
+      <a routerLink="/staff-login" (click)="closeMenu()">Staff Login</a>
+    }
+  </nav>
+</div>

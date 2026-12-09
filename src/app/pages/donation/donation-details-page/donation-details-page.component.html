@@ -1,0 +1,398 @@
+<app-site-header />
+    @if (cause(); as cause) {
+      <section class="donation-detail-hero" id="donation-details--donation-detail">
+        <div class="donation-detail-container">
+          <a class="donation-detail-back" routerLink="/donation">
+            <svg class="icon" aria-hidden="true">
+              <use href="assets/icons.svg#arrow-right"></use>
+            </svg>
+            All Sevas
+          </a>
+          <div class="donation-detail-grid">
+            <div class="donation-detail-image">
+              <img
+                id="donation-details--donation-detail-image"
+                [src]="cause.image"
+                [alt]="cause.alt_text ?? cause.name"
+              />
+            </div>
+            <div class="donation-detail-copy">
+              <span
+                class="donation-eyebrow"
+                id="donation-details--donation-detail-category"
+                >{{ cause.category }}</span
+              >
+              <h1 id="donation-details--donation-detail-title">{{ cause.name }}</h1>
+              <p
+                class="donation-detail-intention"
+                id="donation-details--donation-detail-intention"
+              >
+                {{ cause.intention }}
+              </p>
+              <p
+                class="donation-detail-description"
+                id="donation-details--donation-detail-description"
+              >
+                {{ cause.description }}
+              </p>
+              <div class="donation-detail-suggested">
+                <span>Suggested contribution</span>
+                <strong id="donation-details--donation-detail-amount">{{
+                  cause.suggested_amount | rupees
+                }}</strong>
+              </div>
+              <button
+                class="donation-detail-cta"
+                id="donation-details--donation-detail-cta"
+                type="button"
+                (click)="donateNow()"
+              >
+                Donate Now
+              </button>
+              <p
+                class="donation-detail-note"
+                id="donation-details--donation-detail-note"
+                aria-live="polite"
+              >
+                Illustrative demo only. No donation is collected and no temple
+                service is arranged.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="donation-detail-about">
+        <div class="donation-detail-container">
+          <span class="donation-section-kicker">ABOUT THIS SEVA</span>
+          <h2 id="donation-details--donation-detail-about-title">
+            About {{ cause.name }}
+          </h2>
+          <p id="donation-details--donation-detail-full-description">
+            {{ cause.detail }}
+          </p>
+          <div class="donation-detail-about-cards">
+            <article class="donation-detail-about-card">
+              <span class="donation-detail-about-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M3 10h18M5 10l1 10h12l1-10M7 10a5 5 0 0 1 10 0M9 5c.5-1 1-1.5 2-2m4 2c-.5-1-1-1.5-2-2"
+                  />
+                </svg>
+              </span>
+              <span class="donation-detail-about-card-copy">
+                <h3>A Meaningful Intention</h3>
+                <p>Choose an offering that reflects what matters to you.</p>
+              </span>
+            </article>
+            <article class="donation-detail-about-card">
+              <span class="donation-detail-about-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3 3 10h2v10h14V10h2L12 3Z" />
+                  <path d="M9 20v-6h6v6M8 10h.01M16 10h.01" />
+                </svg>
+              </span>
+              <span class="donation-detail-about-card-copy">
+                <h3>Rooted in Tradition</h3>
+                <p>Explore the devotional practices behind each seva.</p>
+              </span>
+            </article>
+            <article class="donation-detail-about-card">
+              <span class="donation-detail-about-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.9A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z"
+                  />
+                  <path d="M8 12h8m-4-4v8" />
+                </svg>
+              </span>
+              <span class="donation-detail-about-card-copy">
+                <h3>Giving with Care</h3>
+                <p>Learn about your selected seva before making a decision.</p>
+              </span>
+            </article>
+          </div>
+          <a class="donation-detail-text-link" routerLink="/donation">
+            Explore all Sevas
+          </a>
+        </div>
+      </section>
+      <section
+        class="donation-detail-impact"
+        aria-labelledby="donation-details--donation-detail-impact-title"
+      >
+        <div class="donation-detail-container">
+          <div class="donation-detail-impact-panel">
+            <div class="donation-detail-impact-heading">
+              <span class="donation-detail-impact-lotus" aria-hidden="true">
+                <svg viewBox="0 0 32 32">
+                  <path d="M16 23c-7 0-12-4-13-10 6 0 11 3 13 10Z" />
+                  <path d="M16 23c-5-7-4-14 0-19 4 5 5 12 0 19Z" />
+                  <path d="M16 23c2-7 7-10 13-10-1 6-6 10-13 10Z" />
+                  <path d="M5 25h22" />
+                </svg>
+              </span>
+              <h2 id="donation-details--donation-detail-impact-title">
+                How Your Donation Helps
+              </h2>
+            </div>
+            <div class="donation-detail-impact-grid">
+              <div class="donation-detail-impact-image">
+                <img
+                  id="donation-details--donation-detail-impact-image"
+                  [src]="cause.image"
+                  [alt]="cause.alt_text ?? cause.name"
+                  loading="lazy"
+                />
+              </div>
+              <div class="donation-detail-impact-list">
+                <article class="donation-detail-impact-item">
+                  <span class="donation-detail-impact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M3 11h18M5 11l1 9h12l1-9M7 11a5 5 0 0 1 10 0" />
+                      <path d="M8 7c1-2 2-3 4-4 2 1 3 2 4 4" />
+                    </svg>
+                  </span>
+                  <span>
+                    <h3>Food &amp; Nourishment</h3>
+                    <p>Reflects the spirit of care, sharing, and nourishment.</p>
+                  </span>
+                </article>
+                <article class="donation-detail-impact-item">
+                  <span class="donation-detail-impact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 3s7 8 7 12a7 7 0 0 1-14 0c0-4 7-12 7-12Z" />
+                      <path d="M9 16a3 3 0 0 0 3 3" />
+                    </svg>
+                  </span>
+                  <span>
+                    <h3>Water &amp; Daily Care</h3>
+                    <p>Honors the importance of wellbeing and everyday care.</p>
+                  </span>
+                </article>
+                <article class="donation-detail-impact-item">
+                  <span class="donation-detail-impact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="4" y="7" width="16" height="14" rx="2" />
+                      <path d="M9 7V5a3 3 0 0 1 6 0v2m-3 4v6m-3-3h6" />
+                    </svg>
+                  </span>
+                  <span>
+                    <h3>Wellbeing &amp; Support</h3>
+                    <p>Represents compassion and support for those in need.</p>
+                  </span>
+                </article>
+                <article class="donation-detail-impact-item">
+                  <span class="donation-detail-impact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-6h6v6" />
+                    </svg>
+                  </span>
+                  <span>
+                    <h3>Community &amp; Tradition</h3>
+                    <p>
+                      Keeps the values of service, devotion, and community in
+                      focus.
+                    </p>
+                  </span>
+                </article>
+              </div>
+            </div>
+            <p class="donation-detail-impact-note">
+              Illustrative information only. This demo does not collect
+              donations or arrange services.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        class="donation-detail-why"
+        aria-labelledby="donation-details--donation-detail-why-title"
+      >
+        <div class="donation-detail-container">
+          <span class="donation-section-kicker">WHY CONTRIBUTE</span>
+          <h2 id="donation-details--donation-detail-why-title">
+            Make your intention meaningful
+          </h2>
+          <p class="donation-detail-why-intro">
+            Explore a seva that reflects what matters to you and learn about the
+            traditions behind each offering.
+          </p>
+          <div class="donation-detail-why-grid">
+            <article class="donation-detail-why-card">
+              <span class="donation-detail-why-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.9A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z"
+                  />
+                </svg>
+              </span>
+              <h3>Choose with intention</h3>
+              <p>
+                Find a seva that resonates with your personal values and
+                devotional intentions.
+              </p>
+            </article>
+            <article class="donation-detail-why-card">
+              <span class="donation-detail-why-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path
+                    d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"
+                  />
+                  <path d="M8 7h8m-8 4h8" />
+                </svg>
+              </span>
+              <h3>Discover traditions</h3>
+              <p>
+                Learn about the cultural and devotional meaning behind different
+                forms of seva.
+              </p>
+            </article>
+            <article class="donation-detail-why-card">
+              <span class="donation-detail-why-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3v18m9-9H3" />
+                  <circle cx="12" cy="12" r="9" />
+                </svg>
+              </span>
+              <h3>Explore at your pace</h3>
+              <p>
+                Take time to compare seva details and choose what feels right
+                for you.
+              </p>
+            </article>
+          </div>
+          <p class="donation-detail-why-note">
+            This website is a demonstration. No donations are collected and no
+            services are arranged.
+          </p>
+        </div>
+      </section>
+      <section
+        class="home-section home-reviews-section review-experience-section"
+        aria-labelledby="donation-details--donation-detail-reviews-title"
+      >
+        <div class="home-section-heading">
+          <span class="heading-flourish" aria-hidden="true"></span>
+          <div>
+            <h2 id="donation-details--donation-detail-reviews-title">
+              Reviews &amp; Ratings
+            </h2>
+            <p>Sample reviews · demonstration only, not verified</p>
+          </div>
+          <span class="heading-flourish" aria-hidden="true"></span>
+        </div>
+        <div class="home-reviews">
+          <article>
+            <span class="review-avatar review-avatar-one" aria-hidden="true"
+              >PS</span
+            >
+            <div>
+              <div class="review-stars" aria-label="Sample 5 out of 5 stars">
+                ★★★★★
+              </div>
+              <p>
+                “The seva details helped me understand the intention and
+                traditions associated with this offering.”
+              </p>
+              <div class="review-meta">
+                <strong>Sample donor</strong>
+                <small>Demo review</small>
+              </div>
+            </div>
+          </article>
+          <article>
+            <span class="review-avatar review-avatar-two" aria-hidden="true"
+              >AV</span
+            >
+            <div>
+              <div class="review-stars" aria-label="Sample 5 out of 5 stars">
+                ★★★★★
+              </div>
+              <p>
+                “The page clearly describes the symbolic contribution and
+                provides helpful context before I decide.”
+              </p>
+              <div class="review-meta">
+                <strong>Sample donor</strong>
+                <small>Demo review</small>
+              </div>
+            </div>
+          </article>
+          <article>
+            <span class="review-avatar review-avatar-three" aria-hidden="true"
+              >NR</span
+            >
+            <div>
+              <div class="review-stars" aria-label="Sample 5 out of 5 stars">
+                ★★★★★
+              </div>
+              <p>
+                “I appreciate the clear note that this demonstration does not
+                collect donations or arrange services.”
+              </p>
+              <div class="review-meta">
+                <strong>Sample donor</strong>
+                <small>Demo review</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section
+        class="home-section home-faq-section faq-experience-section"
+        id="donation-details--faq"
+        aria-labelledby="donation-details--faq-title"
+      >
+        <div class="home-section-heading">
+          <span class="heading-flourish" aria-hidden="true"></span>
+          <div>
+            <h2 id="donation-details--faq-title">Frequently Asked Questions</h2>
+            <p>Answers about this seva and the demo request</p>
+          </div>
+          <span class="heading-flourish" aria-hidden="true"></span>
+        </div>
+        <div class="home-faq-list">
+          <details>
+            <summary>
+              <span>1. &nbsp;Is this seva request confirmed?</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              No. This page is a front-end demo and does not arrange temple
+              services or confirm a seva.
+            </p>
+          </details>
+          <details>
+            <summary>
+              <span>2. &nbsp;Are the displayed amounts final?</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              No. Amounts are illustrative demo values and are not a request
+              for payment.
+            </p>
+          </details>
+          <details>
+            <summary>
+              <span>3. &nbsp;Does continuing collect my details?</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              The demo flow may save entered details locally in your browser;
+              it does not send them to a temple or service provider.
+            </p>
+          </details>
+          <details>
+            <summary>
+              <span>4. &nbsp;Is a payment processed?</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              No. There is no live payment processing and no donation is
+              collected.
+            </p>
+          </details>
+        </div>
+      </section>
+    }

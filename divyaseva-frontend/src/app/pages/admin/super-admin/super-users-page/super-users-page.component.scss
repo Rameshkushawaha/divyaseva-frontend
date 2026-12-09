@@ -1,0 +1,238 @@
+/* Super admin — Users & Roles. */
+
+:host {
+  display: block;
+  color: #2d1a12;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+
+  h1 {
+    margin: 0 0 5px;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    max-width: 720px;
+    font-size: 13.5px;
+    color: rgba(45, 26, 18, 0.62);
+  }
+}
+
+/* Local card + section primitives (consistent with the admin palette). */
+.admin-card {
+  background: #fffdf9;
+  border: 1px solid #e8dcd2;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 12px 32px rgba(66, 37, 18, 0.05);
+}
+
+.admin-card + .admin-card {
+  margin-top: 18px;
+}
+
+.admin-section {
+  padding: 18px 20px;
+}
+
+.section-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.section-sub {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  color: rgba(45, 26, 18, 0.6);
+}
+
+.state-note {
+  margin: 4px 0;
+  font-size: 13.5px;
+  color: rgba(45, 26, 18, 0.6);
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: rgba(45, 26, 18, 0.55);
+}
+
+.toolbar-card {
+  margin-bottom: 18px;
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+
+    .field {
+      margin-bottom: 0;
+    }
+
+    .grow {
+      flex: 1 1 240px;
+    }
+  }
+}
+
+.form-card {
+  margin-bottom: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 18px;
+
+  .form-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e8dcd2;
+  border-radius: 12px;
+  background: #fffefb;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 900px;
+  }
+
+  th {
+    text-align: left;
+    padding: 11px 14px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: rgba(45, 26, 18, 0.55);
+    background: #f7efe4;
+    border-bottom: 1px solid #e8dcd2;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #f1e7db;
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+.cell-main {
+  display: block;
+  font-weight: 600;
+}
+
+.scopes-cell {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: rgba(45, 26, 18, 0.75);
+}
+
+.actions {
+  white-space: nowrap;
+
+  .btn + .btn {
+    margin-left: 8px;
+  }
+}
+
+.btn-quiet {
+  color: #2d1a12;
+  border-color: #d8c9ba;
+}
+
+/* Inline grant panel — spans the full table width. */
+.grant-row td {
+  background: #fbf4e9;
+  padding: 16px 18px;
+}
+
+.grant-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+
+  h3 {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #7a1f2b;
+  }
+}
+
+.grant-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 14px;
+  align-items: end;
+
+  .field {
+    margin-bottom: 12px;
+  }
+
+  .btn {
+    margin-bottom: 12px;
+  }
+}
+
+.scope-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fffdf9;
+  border: 1px solid #e8dcd2;
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-bottom: 8px;
+
+  .scope-name {
+    font-size: 12.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    strong {
+      color: #7a1f2b;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .grant-grid {
+    grid-template-columns: 1fr;
+  }
+}

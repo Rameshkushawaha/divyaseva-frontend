@@ -1,0 +1,524 @@
+<app-site-header />
+    @if (campaign(); as campaign) {
+      <section class="booking-top">
+        <div class="container">
+          <span class="eyebrow">YOUR SACRED INTENTION</span>
+          <h1>Offer Chadhava with <em>purpose.</em></h1>
+          <p>
+            Add optional seva to your selected Chadhava and review your request
+            details.
+          </p>
+          <div
+            class="booking-progress booking-progress-four"
+            aria-label="Chadhava request steps"
+          >
+            <span
+              data-chadhava-progress="1"
+              [class.active]="step() === 1"
+              [attr.aria-current]="step() === 1 ? 'step' : null"
+              ><b>1</b> Additional services</span
+            ><i></i>
+            <span
+              data-chadhava-progress="2"
+              [class.active]="step() === 2"
+              [attr.aria-current]="step() === 2 ? 'step' : null"
+              ><b>2</b> Fill details</span
+            ><i></i>
+            <span
+              data-chadhava-progress="3"
+              [class.active]="step() === 3"
+              [attr.aria-current]="step() === 3 ? 'step' : null"
+              ><b>3</b> Final review</span
+            ><i></i>
+            <span
+              data-chadhava-progress="4"
+              [class.active]="step() === 4"
+              [attr.aria-current]="step() === 4 ? 'step' : null"
+              ><b>4</b> Payment</span
+            >
+          </div>
+        </div>
+      </section>
+      <section class="section booking-section">
+        <div class="container booking-grid">
+          <div class="booking-form" id="chadhava-booking--chadhava-booking-wizard">
+            <!-- Step 1: additional services -->
+            <section
+              class="form-card booking-offerings chadhava-booking-step"
+              id="chadhava-booking--chadhava-booking-step-1"
+              aria-labelledby="chadhava-booking--chadhava-services-title"
+              [hidden]="step() !== 1"
+            >
+              <div class="form-section-title">
+                <span class="form-step" aria-hidden="true">+</span>
+                <div>
+                  <span class="eyebrow">PERSONALIZE YOUR OFFERING</span>
+                  <h2 id="chadhava-booking--chadhava-services-title">
+                    Additional <em>services.</em>
+                  </h2>
+                </div>
+              </div>
+              <p
+                class="booking-offerings-intro"
+                id="chadhava-booking--chadhava-offerings-intro"
+              >
+                Choose optional services related to {{ campaign.name }}. Amounts
+                are illustrative demo values only.
+              </p>
+              <div
+                class="booking-offerings-list"
+                id="chadhava-booking--chadhava-booking-offerings"
+                aria-live="polite"
+              >
+                @for (offer of offerings(); track offer.slug) {
+                  <article class="booking-offer-card">
+                    <img [src]="offer.image" alt="" loading="lazy" />
+                    <div class="booking-offer-content">
+                      <span class="booking-offer-category">{{
+                        offer.category
+                      }}</span>
+                      <h3>{{ offer.name }}</h3>
+                      <p>{{ offer.description }}</p>
+                      <strong class="booking-offer-price"
+                        >{{ offer.price | rupees }} · illustrative</strong
+                      >
+                    </div>
+                    @if (quantity(offer.slug) > 0) {
+                      <div class="booking-offer-quantity">
+                        <button
+                          type="button"
+                          data-chadhava-service="decrease"
+                          [attr.data-service-id]="offer.slug"
+                          [attr.aria-label]="'Remove one ' + offer.name"
+                          (click)="changeService(offer.slug, -1)"
+                        >
+                          −
+                        </button>
+                        <span aria-live="polite">{{ quantity(offer.slug) }}</span>
+                        <button
+                          type="button"
+                          data-chadhava-service="increase"
+                          [attr.data-service-id]="offer.slug"
+                          [attr.aria-label]="'Add one ' + offer.name"
+                          (click)="changeService(offer.slug, 1)"
+                        >
+                          +
+                        </button>
+                      </div>
+                    } @else {
+                      <button
+                        class="booking-offer-add"
+                        type="button"
+                        data-chadhava-service="add"
+                        [attr.data-service-id]="offer.slug"
+                        (click)="changeService(offer.slug, 1)"
+                      >
+                        + Add
+                      </button>
+                    }
+                  </article>
+                }
+              </div>
+              <p class="booking-offerings-note">
+                No temple service or payment is confirmed by this demo.
+              </p>
+              <button
+                class="btn btn-primary btn-block booking-proceed"
+                id="chadhava-booking--chadhava-services-next"
+                type="button"
+                (click)="setStep(2)"
+              >
+                Proceed
+                <svg class="icon" aria-hidden="true">
+                  <use href="assets/icons.svg#arrow-right"></use>
+                </svg>
+              </button>
+            </section>
+
+            <!-- Step 2: Sankalp details -->
+            <form
+              class="form-card chadhava-booking-step"
+              id="chadhava-booking--chadhava-details-form"
+              aria-labelledby="chadhava-booking--chadhava-details-title"
+              [hidden]="step() !== 2"
+              (ngSubmit)="submitDetails()"
+            >
+              <div class="form-section-title">
+                <span class="form-step">02</span>
+                <div>
+                  <span class="eyebrow">YOUR PERSONAL INTENTION</span>
+                  <h2 id="chadhava-booking--chadhava-details-title">
+                    Sankalp <em>details.</em>
+                  </h2>
+                </div>
+              </div>
+              <label class="field"
+                >Name for the Sankalp <span class="required">*</span>
+                <input
+                  id="chadhava-booking--chadhava-devotee-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="100"
+                  required
+                  [(ngModel)]="devoteeName"
+                  [ngModelOptions]="{ standalone: true }"
+              />
+              </label>
+              <label class="field"
+                >Mobile number <span class="required">*</span>
+                <input
+                  id="chadhava-booking--chadhava-devotee-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  inputmode="numeric"
+                  pattern="[0-9]{10}"
+                  maxlength="10"
+                  title="Enter a 10-digit mobile number"
+                  required
+                  [(ngModel)]="devoteePhone"
+                  [ngModelOptions]="{ standalone: true }"
+              />
+              </label>
+              <label class="field"
+                >Gotra <span class="optional">(optional)</span>
+                <input
+                  name="gotra"
+                  type="text"
+                  maxlength="100"
+                  placeholder="Enter gotra, if known"
+                  [(ngModel)]="gotra"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+              </label>
+              <label class="field"
+                >Prayer intention <span class="optional">(optional)</span>
+                <textarea
+                  name="intention"
+                  rows="3"
+                  maxlength="300"
+                  placeholder="Add a personal prayer note"
+                  [(ngModel)]="intention"
+                  [ngModelOptions]="{ standalone: true }"
+                ></textarea>
+              </label>
+              <p class="fill-details-disclaimer">
+                Demo only. Details stay in this browser; no temple request is
+                sent.
+              </p>
+              <div class="chadhava-step-actions">
+                <button
+                  class="btn btn-outline"
+                  id="chadhava-booking--chadhava-details-back"
+                  type="button"
+                  (click)="setStep(1)"
+                >
+                  Back
+                </button>
+                <button class="btn btn-primary" type="submit">
+                  Continue to review
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#arrow-right"></use>
+                  </svg>
+                </button>
+              </div>
+            </form>
+
+            <!-- Step 3: final review -->
+            <section
+              class="form-card chadhava-booking-step"
+              id="chadhava-booking--chadhava-review-step"
+              aria-labelledby="chadhava-booking--chadhava-review-title"
+              [hidden]="step() !== 3"
+            >
+              <div class="form-section-title">
+                <span class="form-step">03</span>
+                <div>
+                  <span class="eyebrow">FINAL REVIEW</span>
+                  <h2 id="chadhava-booking--chadhava-review-title">
+                    Review your <em>Chadhava.</em>
+                  </h2>
+                </div>
+              </div>
+              <div
+                class="chadhava-review-details"
+                id="chadhava-booking--chadhava-review-details"
+              >
+                <div class="chadhava-review-row">
+                  <span>Primary Chadhava</span>
+                  <strong>{{ campaign.name }}</strong>
+                </div>
+                <div class="chadhava-review-row">
+                  <span>Occasion</span>
+                  <strong>{{ campaign.event_date_label }}</strong>
+                </div>
+                <div class="chadhava-review-row">
+                  <span>Temple or site</span>
+                  <strong>{{ campaign.temple }}</strong>
+                </div>
+                <div class="chadhava-review-row">
+                  <span>Campaign amount · illustrative</span>
+                  <strong>{{ campaign.amount | rupees }}</strong>
+                </div>
+                <div class="chadhava-review-row">
+                  <span>Sankalp name</span>
+                  <strong>{{ savedDetails()?.name || devoteeName }}</strong>
+                </div>
+                <div class="chadhava-review-row">
+                  <span>Mobile number</span>
+                  <strong>{{ savedDetails()?.phone || devoteePhone }}</strong>
+                </div>
+                @if (savedDetails()?.gotra) {
+                  <div class="chadhava-review-row">
+                    <span>Gotra</span>
+                    <strong>{{ savedDetails()?.gotra }}</strong>
+                  </div>
+                }
+                @for (entry of selectedServices(); track entry.offer.slug) {
+                  <div class="chadhava-review-row">
+                    <span>{{ entry.offer.name }} × {{ entry.quantity }}</span>
+                    <strong>{{
+                      entry.offer.price * entry.quantity | rupees
+                    }}</strong>
+                  </div>
+                }
+                <div class="chadhava-review-row">
+                  <span>Additional services total</span>
+                  <strong>{{ addonsTotal() | rupees }}</strong>
+                </div>
+                <div class="chadhava-review-row chadhava-review-total">
+                  <span>Illustrative total</span>
+                  <strong>{{ grandTotal() | rupees }}</strong>
+                </div>
+                @if (savedDetails()?.intention) {
+                  <div class="chadhava-review-intention">
+                    <span>Prayer intention</span>
+                    <p>{{ savedDetails()?.intention }}</p>
+                  </div>
+                }
+              </div>
+              <p class="fill-details-disclaimer">
+                Review your Chadhava details and illustrative amounts before
+                continuing.
+              </p>
+              <div class="chadhava-step-actions">
+                <button
+                  class="btn btn-outline"
+                  id="chadhava-booking--chadhava-review-back"
+                  type="button"
+                  (click)="setStep(2)"
+                >
+                  Back
+                </button>
+                <button
+                  class="btn btn-primary"
+                  id="chadhava-booking--chadhava-payment-next"
+                  type="button"
+                  (click)="setStep(4)"
+                >
+                  Continue to payment
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#arrow-right"></use>
+                  </svg>
+                </button>
+              </div>
+            </section>
+
+            <!-- Step 4: payment -->
+            <section
+              class="form-card chadhava-booking-step"
+              id="chadhava-booking--chadhava-payment-step"
+              aria-labelledby="chadhava-booking--chadhava-payment-title"
+              [hidden]="step() !== 4"
+            >
+              <div class="form-section-title">
+                <span class="form-step">04</span>
+                <div>
+                  <span class="eyebrow">DEMO PAYMENT STEP</span>
+                  <h2 id="chadhava-booking--chadhava-payment-title">
+                    Payment <em>method.</em>
+                  </h2>
+                </div>
+              </div>
+              <fieldset class="chadhava-payment-options" tabindex="-1">
+                <legend>
+                  Choose a payment method
+                  <span class="optional">(demo only)</span>
+                </legend>
+                <label
+                  ><input
+                    type="radio"
+                    name="chadhavaPaymentMethod"
+                    value="upi"
+                    required
+                    [(ngModel)]="paymentMethod"
+                    [ngModelOptions]="{ standalone: true }"
+                    (change)="updatePaymentMethod()"
+                  /><span
+                    ><strong>UPI</strong
+                    ><small
+                      >Method selection only; no app will open.</small
+                    ></span
+                  ></label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="chadhavaPaymentMethod"
+                    value="card"
+                    required
+                    [(ngModel)]="paymentMethod"
+                    [ngModelOptions]="{ standalone: true }"
+                    (change)="updatePaymentMethod()"
+                  /><span
+                    ><strong>Card</strong
+                    ><small
+                      >No card information is requested or stored.</small
+                    ></span
+                  ></label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="chadhavaPaymentMethod"
+                    value="netbanking"
+                    required
+                    [(ngModel)]="paymentMethod"
+                    [ngModelOptions]="{ standalone: true }"
+                    (change)="updatePaymentMethod()"
+                  /><span
+                    ><strong>Net Banking</strong
+                    ><small>No bank connection will be made.</small></span
+                  ></label
+                >
+              </fieldset>
+              <p class="fill-details-disclaimer">
+                This is a local demo request. No temple service or payment is
+                confirmed.
+              </p>
+              <div class="chadhava-step-actions">
+                <button
+                  class="btn btn-outline"
+                  id="chadhava-booking--chadhava-payment-back"
+                  type="button"
+                  (click)="setStep(3)"
+                >
+                  Back
+                </button>
+                <button
+                  class="btn btn-primary"
+                  id="chadhava-booking--chadhava-save-request"
+                  type="button"
+                  [disabled]="saved() || saving()"
+                  (click)="saveRequest()"
+                >
+                  Save request (no payment)
+                  <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#check"></use>
+                  </svg>
+                </button>
+              </div>
+              <p
+                class="chadhava-booking-success"
+                id="chadhava-booking--chadhava-booking-success"
+                role="status"
+                [hidden]="!successMessage()"
+              >
+                {{ successMessage() }}
+              </p>
+              <a
+                class="text-link chadhava-profile-link"
+                id="chadhava-booking--chadhava-profile-link"
+                routerLink="/profile"
+                fragment="profile--requests"
+                [hidden]="!successMessage()"
+                >View saved request <span>↗</span></a
+              >
+            </section>
+          </div>
+
+          <aside
+            class="booking-summary chadhava-booking-summary"
+            aria-labelledby="chadhava-booking--chadhava-summary-title"
+          >
+            <div class="summary-art">
+              <img
+                id="chadhava-booking--chadhava-summary-image"
+                [src]="campaign.image || 'assets/ritual-diya.svg'"
+                [alt]="campaign.alt_text || 'Selected Chadhava illustration'"
+              />
+            </div>
+            <div class="summary-content">
+              <span class="eyebrow">YOUR SELECTION</span>
+              <h3 id="chadhava-booking--chadhava-summary-title">
+                {{ campaign.name }}
+              </h3>
+              <p id="chadhava-booking--chadhava-summary-description">
+                {{ campaign.description }}
+              </p>
+              <div class="summary-lines">
+                <div>
+                  <span>Chadhava amount</span
+                  ><strong>{{ campaign.amount | rupees }}</strong>
+                </div>
+                <div>
+                  <span>Devotees</span
+                  ><strong id="chadhava-booking--chadhava-summary-devotees">1</strong>
+                </div>
+                <div>
+                  <span>Package</span
+                  ><strong id="chadhava-booking--chadhava-summary-package"
+                    >Individual Chadhava</strong
+                  >
+                </div>
+                <div>
+                  <span>Timing</span
+                  ><strong>Not applicable</strong>
+                </div>
+                <div>
+                  <span>Temple or site</span
+                  ><strong>{{ campaign.temple }}</strong>
+                </div>
+                <div>
+                  <span>Preferred date</span
+                  ><strong>{{ campaign.event_date_label || "Not selected" }}</strong>
+                </div>
+              </div>
+              @if (selectedServices().length > 0) {
+                <div
+                  class="summary-additional"
+                  id="chadhava-booking--chadhava-summary-additional"
+                >
+                  <h4>Additional Services</h4>
+                  <div
+                    class="summary-additional-items"
+                    id="chadhava-booking--chadhava-summary-additional-items"
+                  >
+                    @for (entry of selectedServices(); track entry.offer.slug) {
+                      <div>
+                        <span>{{ entry.offer.name }} × {{ entry.quantity }}</span>
+                        <strong>{{
+                          entry.offer.price * entry.quantity | rupees
+                        }}</strong>
+                      </div>
+                    }
+                  </div>
+                  <div class="summary-additional-total">
+                    <span>Illustrative total</span
+                    ><strong>{{ addonsTotal() | rupees }}</strong>
+                  </div>
+                </div>
+              }
+              <div class="summary-total">
+                <span>Illustrative total</span
+                ><strong>{{ grandTotal() | rupees }}</strong>
+              </div>
+              <p class="summary-disclaimer">
+                No payment is collected. Amounts are illustrative.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    }

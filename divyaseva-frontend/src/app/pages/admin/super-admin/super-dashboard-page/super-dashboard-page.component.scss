@@ -1,0 +1,167 @@
+/* Super admin — Platform Overview. */
+
+:host {
+  display: block;
+  color: #2d1a12;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+
+  h1 {
+    margin: 0 0 5px;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  p {
+    margin: 0;
+    max-width: 640px;
+    font-size: 13.5px;
+    color: rgba(45, 26, 18, 0.62);
+  }
+}
+
+/* Local card + section primitives (consistent with the admin palette). */
+.admin-card {
+  background: #fffdf9;
+  border: 1px solid #e8dcd2;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 12px 32px rgba(66, 37, 18, 0.05);
+}
+
+.admin-card + .admin-card {
+  margin-top: 18px;
+}
+
+.admin-section {
+  padding: 18px 20px;
+}
+
+.section-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.section-sub {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  color: rgba(45, 26, 18, 0.6);
+}
+
+.state-card {
+  padding: 26px 22px;
+}
+
+.state-note {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  color: rgba(45, 26, 18, 0.6);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  display: grid;
+  gap: 6px;
+  background: #fffdf9;
+  border: 1px solid #e8dcd2;
+  border-radius: 14px;
+  padding: 16px 18px 14px;
+  box-shadow: 0 12px 32px rgba(66, 37, 18, 0.05);
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: rgba(45, 26, 18, 0.55);
+}
+
+.stat-value {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.1;
+  color: #2d1a12;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.quick-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #2d1a12;
+  color: #f7efe6;
+  border-radius: 14px;
+  padding: 18px 20px;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(45, 26, 18, 0.28);
+  }
+
+  .quick-body {
+    display: grid;
+    gap: 4px;
+
+    strong {
+      font-size: 14.5px;
+      color: #e9b949;
+    }
+
+    span {
+      font-size: 12.5px;
+      color: rgba(247, 239, 230, 0.75);
+    }
+  }
+
+  .quick-arrow {
+    font-size: 20px;
+    color: #e9b949;
+  }
+}
+
+.flow-card {
+  border-left: 4px solid #e9b949;
+
+  .flow-note {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.8;
+    background: #fdf6ea;
+    border: 1px dashed #e3c98f;
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #2d1a12;
+  }
+}
+
+@media (max-width: 640px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

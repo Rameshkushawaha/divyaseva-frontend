@@ -1,0 +1,185 @@
+<header class="page-head">
+  <div>
+    <h1>Audit &amp; Login Logs</h1>
+    <p>
+      The platform's immutable trails: every staff action on any tenant, and every login attempt
+      with its outcome. Rows expand to reveal recorded change payloads.
+    </p>
+  </div>
+</header>
+
+<div class="tab-bar" role="tablist" aria-label="Log types">
+  <button
+    class="tab"
+    type="button"
+    role="tab"
+    [class.active]="tab() === 'audit'"
+    [attr.aria-selected]="tab() === 'audit'"
+    (click)="setTab('audit')"
+  >
+    Audit logs
+  </button>
+  <button
+    class="tab"
+    type="button"
+    role="tab"
+    [class.active]="tab() === 'login'"
+    [attr.aria-selected]="tab() === 'login'"
+    (click)="setTab('login')"
+  >
+    Login logs
+  </button>
+</div>
+
+@if (tab() === "audit") {
+  <section class="admin-card">
+    <div class="toolbar">
+      <label class="field">Organization
+        <select [ngModel]="auditOrgId" (ngModelChange)="auditOrgId = $event">
+          <option value="">All organizations</option>
+          @for (org of orgs(); track org.id) {
+            <option [value]="org.id">{{ org.name }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">Action contains
+        <input type="text" placeholder="e.g. kyc, temple.status" [ngModel]="auditAction" (ngModelChange)="auditAction = $event" (keyup.enter)="loadAudit()" />
+      </label>
+      <label class="field">Limit
+        <select [ngModel]="auditLimit" (ngModelChange)="auditLimit = $event">
+          @for (limit of limits; track limit) {
+            <option [value]="limit">{{ limit }} rows</option>
+          }
+        </select>
+      </label>
+      <button class="btn btn-primary btn-small" type="button" (click)="loadAudit()" [disabled]="auditLoading()">
+        Apply
+      </button>
+      <button class="btn btn-outline btn-small" type="button" (click)="resetAuditFilters()">Reset</button>
+    </div>
+
+    @if (auditLoading()) {
+      <p class="state-note">Loading audit trail…</p>
+    } @else if (!auditRows().length) {
+      <p class="state-note">No audit entries match these filters.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>When</th>
+              <th>Actor</th>
+              <th>Roles</th>
+              <th>Action</th>
+              <th>Entity</th>
+              <th>Scope</th>
+              <th>IP</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (log of auditRows(); track log.id) {
+              <tr class="log-row" (click)="toggleExpand(log.id)">
+                <td>{{ prettyDate(log.createdAt) }}</td>
+                <td>
+                  <span class="cell-main">{{ log.actorPhone || "—" }}</span>
+                </td>
+                <td class="roles-cell">{{ log.actorRoles || "—" }}</td>
+                <td><code class="action-code">{{ log.action }}</code></td>
+                <td>
+                  <span class="cell-main">{{ log.entityType }}</span>
+                  @if (log.entityId) {
+                    <span class="cell-sub" [title]="log.entityId">{{ truncate(log.entityId) }}</span>
+                  }
+                </td>
+                <td class="scope-cell">
+                  @if (log.orgId) {
+                    <span class="cell-sub" [title]="log.orgId">org {{ truncate(log.orgId) }}</span>
+                  }
+                  @if (log.templeId) {
+                    <span class="cell-sub" [title]="log.templeId">temple {{ truncate(log.templeId) }}</span>
+                  }
+                  @if (!log.orgId && !log.templeId) {
+                    <span>—</span>
+                  }
+                </td>
+                <td>{{ log.ip || "—" }}</td>
+                <td class="expand-cell">
+                  <span class="chevron" [class.open]="expandedId() === log.id" aria-hidden="true">▸</span>
+                </td>
+              </tr>
+              @if (expandedId() === log.id) {
+                <tr class="detail-row">
+                  <td colspan="8">
+                    <pre class="changes-pre">{{ changesJson(log) }}</pre>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">Click any row to expand the recorded before/after changes.</p>
+    }
+  </section>
+} @else {
+  <section class="admin-card">
+    <div class="toolbar">
+      <label class="field">Phone
+        <input type="search" placeholder="9876543210" [ngModel]="loginPhone" (ngModelChange)="loginPhone = $event" (keyup.enter)="loadLogin()" />
+      </label>
+      <label class="field">Limit
+        <select [ngModel]="loginLimit" (ngModelChange)="loginLimit = $event">
+          @for (limit of limits; track limit) {
+            <option [value]="limit">{{ limit }} rows</option>
+          }
+        </select>
+      </label>
+      <button class="btn btn-primary btn-small" type="button" (click)="loadLogin()" [disabled]="loginLoading()">
+        Apply
+      </button>
+      <button class="btn btn-outline btn-small" type="button" (click)="resetLoginFilters()">Reset</button>
+    </div>
+
+    @if (loginLoading()) {
+      <p class="state-note">Loading login trail…</p>
+    } @else if (!loginRows().length) {
+      <p class="state-note">No login attempts match these filters.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>When</th>
+              <th>Phone</th>
+              <th>Role attempted</th>
+              <th>Method</th>
+              <th>Result</th>
+              <th>Failure reason</th>
+              <th>IP</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (log of loginRows(); track log.id) {
+              <tr>
+                <td>{{ prettyDate(log.createdAt) }}</td>
+                <td>{{ log.phone || "—" }}</td>
+                <td>{{ log.roleAttempted || "—" }}</td>
+                <td>{{ log.method }}</td>
+                <td>
+                  @if (log.success) {
+                    <app-status-chip status="success" tone="good" />
+                  } @else {
+                    <app-status-chip status="failed" tone="bad" />
+                  }
+                </td>
+                <td>{{ log.failureReason || "—" }}</td>
+                <td>{{ log.ip || "—" }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+}

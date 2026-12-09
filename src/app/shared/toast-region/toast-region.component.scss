@@ -1,0 +1,24 @@
+.toast-region {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: grid;
+      gap: 8px;
+      z-index: 300;
+      justify-items: center;
+      pointer-events: none;
+    }
+    .toast {
+      background: #27221e;
+      color: #fff;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      box-shadow: 0 14px 34px rgba(30, 15, 8, 0.28);
+      max-width: min(92vw, 560px);
+      text-align: center;
+    }
+    .toast.error {
+      background: #86131f;
+    }

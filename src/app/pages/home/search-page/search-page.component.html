@@ -1,0 +1,110 @@
+<app-site-header />
+<section class="search-page-top">
+  <div class="container narrow">
+    <span class="eyebrow">FIND WHAT SPEAKS TO YOU</span>
+    <h1>What are you <em>looking for?</em></h1>
+    <p>
+      Search pujas, symbolic offerings, and sacred temples in one peaceful
+      place.
+    </p>
+    <form
+      id="search--global-search-form"
+      class="global-search-box"
+      role="search"
+      (ngSubmit)="onSubmit()"
+    >
+      <svg class="icon" aria-hidden="true">
+        <use href="assets/icons.svg#search"></use>
+      </svg>
+      <input
+        type="search"
+        id="search--global-search"
+        name="q"
+        #searchInput
+        placeholder="Try “Shiva”, “Lakshmi”, “Varanasi”..."
+        autocomplete="off"
+        autofocus
+        aria-label="Search all content"
+        [ngModel]="query"
+        [ngModelOptions]="{ standalone: true }"
+        (ngModelChange)="onQueryChange($event)"
+      />
+      <button class="btn btn-primary" type="submit">
+        Search
+        <svg class="icon" aria-hidden="true">
+          <use href="assets/icons.svg#arrow-right"></use>
+        </svg>
+      </button>
+    </form>
+    <div class="trending">
+      <span>Popular searches:</span>
+      @for (term of trendingTerms; track term.term) {
+        <button type="button" (click)="setTerm(term.term)">
+          {{ term.label }}
+        </button>
+      }
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div
+      class="search-tabs"
+      role="group"
+      aria-label="Filter search results"
+    >
+      @for (tab of tabs; track tab.value) {
+        <button
+          class="search-tab"
+          type="button"
+          [class.active]="activeTab === tab.value"
+          [attr.aria-pressed]="activeTab === tab.value"
+          (click)="setTab(tab.value)"
+        >
+          {{ tab.label }}
+          @if (tab.value === "All") {
+            <span id="search--all-total">({{ total() }})</span>
+          }
+        </button>
+      }
+    </div>
+    <div class="results-meta" id="search--global-count" aria-live="polite">
+      {{ countLine() }}
+    </div>
+    <div id="search--global-results" class="search-results">
+      @for (item of visibleResults(); track item.key) {
+        <article class="search-result">
+          <img
+            [src]="item.image"
+            [alt]="item.name"
+            loading="lazy"
+            [attr.data-fallback]="item.fallback"
+            (error)="imageFallback($event)"
+          />
+          <div>
+            <span class="eyebrow">{{ item.type }}</span>
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+            <a
+              [routerLink]="item.link"
+              [queryParams]="item.queryParams"
+              [fragment]="item.fragment"
+              >{{ item.action }} ↗</a
+            >
+          </div>
+        </article>
+      }
+    </div>
+    @if (visibleResults().length === 0) {
+      <div class="empty-state" id="search--global-empty">
+        <h3>Nothing found just yet.</h3>
+        <p>Try a different keyword or explore our collections.</p>
+        <a class="btn btn-primary" routerLink="/puja"
+          >Explore all pujas
+          <svg class="icon" aria-hidden="true">
+            <use href="assets/icons.svg#arrow-right"></use></svg
+        ></a>
+      </div>
+    }
+  </div>
+</section>

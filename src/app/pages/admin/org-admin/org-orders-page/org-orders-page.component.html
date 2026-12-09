@@ -1,0 +1,223 @@
+<section class="page-head">
+  <div>
+    <h1>Orders</h1>
+    <p class="page-sub">Puja bookings, chadhava requests and donations across your temples.</p>
+  </div>
+</section>
+
+<div class="tabs" role="tablist">
+  <button type="button" role="tab" [class.active]="tab() === 'bookings'" [attr.aria-selected]="tab() === 'bookings'" (click)="setTab('bookings')">
+    Puja Bookings
+  </button>
+  <button type="button" role="tab" [class.active]="tab() === 'chadhava'" [attr.aria-selected]="tab() === 'chadhava'" (click)="setTab('chadhava')">
+    Chadhava Requests
+  </button>
+  <button type="button" role="tab" [class.active]="tab() === 'donations'" [attr.aria-selected]="tab() === 'donations'" (click)="setTab('donations')">
+    Donations
+  </button>
+</div>
+
+@if (loading()) {
+  <div class="admin-card state-card">
+    <p class="loading">Loading orders&#8230;</p>
+  </div>
+} @else {
+  @if (tab() === "bookings") {
+    <section class="admin-card">
+      <h2>Puja bookings</h2>
+      @if (bookings().length === 0) {
+        <p class="empty">No puja bookings yet.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Puja</th>
+                <th>Temple</th>
+                <th>Date</th>
+                <th>Devotees</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Ritual</th>
+                <th>Pujari</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (b of bookings(); track b.id) {
+                <tr>
+                  <td class="mono">{{ b.reference_no }}</td>
+                  <td>
+                    <strong>{{ b.puja_name }}</strong>
+                    <span class="sub-line">{{ b.package_name }}</span>
+                  </td>
+                  <td>{{ b.temple_name }}</td>
+                  <td class="nowrap">{{ date(b.preferred_date) }}</td>
+                  <td>{{ b.devotees }}</td>
+                  <td class="nowrap">{{ money(b.total_amount) }}</td>
+                  <td><app-status-chip [status]="b.status" /></td>
+                  <td><app-status-chip [status]="b.performed_status" /></td>
+                  <td>{{ b.assigned_pujari_name || "—" }}</td>
+                  <td>
+                    <div class="row-actions">
+                      @if (b.status === "pending") {
+                        <button class="btn btn-primary btn-small" type="button" [disabled]="busy()" (click)="setBookingStatus(b, 'confirmed')">
+                          Confirm
+                        </button>
+                        <button class="btn btn-outline btn-small danger" type="button" [disabled]="busy()" (click)="setBookingStatus(b, 'cancelled')">
+                          Cancel
+                        </button>
+                      }
+                      @if (!b.assigned_pujari_name && b.status !== "cancelled") {
+                        <select class="inline-select" [(ngModel)]="assignPick[b.id]" [disabled]="busy()" aria-label="Assign pujari">
+                          <option value="" disabled hidden>Assign pujari…</option>
+                          @for (p of pujarisFor(b.temple_name); track p.userId) {
+                            <option [value]="p.userId">{{ p.fullName }}</option>
+                          }
+                        </select>
+                        <button class="btn btn-primary btn-small" type="button" [disabled]="busy()" (click)="assignBookingPujari(b)">
+                          Assign
+                        </button>
+                      }
+                      @if (b.status !== "pending" && b.status !== "cancelled") {
+                        <select
+                          class="inline-select"
+                          [ngModel]="b.performed_status"
+                          (ngModelChange)="advanceBookingPerformance(b, $event)"
+                          [disabled]="busy()"
+                          aria-label="Ritual status"
+                        >
+                          @for (opt of performanceOptions; track opt) {
+                            <option [value]="opt">{{ performanceLabel(opt) }}</option>
+                          }
+                        </select>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+
+  @if (tab() === "chadhava") {
+    <section class="admin-card">
+      <h2>Chadhava requests</h2>
+      @if (chadhava().length === 0) {
+        <p class="empty">No chadhava requests yet.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Devotee</th>
+                <th>Campaign</th>
+                <th>Temple</th>
+                <th>Requested</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Ritual</th>
+                <th>Pujari</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of chadhava(); track c.id) {
+                <tr>
+                  <td class="mono">{{ c.reference_no }}</td>
+                  <td>
+                    <strong>{{ c.devotee_name }}</strong>
+                    <span class="sub-line">{{ c.phone }}</span>
+                  </td>
+                  <td>{{ c.campaign_name }}</td>
+                  <td>{{ c.temple_name }}</td>
+                  <td class="nowrap">{{ date(c.created_at) }}</td>
+                  <td class="nowrap">{{ money(c.total_amount) }}</td>
+                  <td><app-status-chip [status]="c.status" /></td>
+                  <td><app-status-chip [status]="c.performed_status" /></td>
+                  <td>{{ c.assigned_pujari_name || "—" }}</td>
+                  <td>
+                    <div class="row-actions">
+                      @if (c.status === "pending") {
+                        <button class="btn btn-primary btn-small" type="button" [disabled]="busy()" (click)="setChadhavaStatus(c, 'confirmed')">
+                          Confirm
+                        </button>
+                        <button class="btn btn-outline btn-small danger" type="button" [disabled]="busy()" (click)="setChadhavaStatus(c, 'cancelled')">
+                          Cancel
+                        </button>
+                      }
+                      @if (!c.assigned_pujari_name && c.status !== "cancelled") {
+                        <select class="inline-select" [(ngModel)]="assignPick[c.id]" [disabled]="busy()" aria-label="Assign pujari">
+                          <option value="" disabled hidden>Assign pujari…</option>
+                          @for (p of pujarisFor(c.temple_name); track p.userId) {
+                            <option [value]="p.userId">{{ p.fullName }}</option>
+                          }
+                        </select>
+                        <button class="btn btn-primary btn-small" type="button" [disabled]="busy()" (click)="assignChadhavaPujari(c)">
+                          Assign
+                        </button>
+                      }
+                      @if (c.status !== "pending" && c.status !== "cancelled") {
+                        <select
+                          class="inline-select"
+                          [ngModel]="c.performed_status"
+                          (ngModelChange)="advanceChadhavaPerformance(c, $event)"
+                          [disabled]="busy()"
+                          aria-label="Ritual status"
+                        >
+                          @for (opt of performanceOptions; track opt) {
+                            <option [value]="opt">{{ performanceLabel(opt) }}</option>
+                          }
+                        </select>
+                      }
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+
+  @if (tab() === "donations") {
+    <section class="admin-card">
+      <h2>Donations</h2>
+      <p class="form-note">Full donation ledger lives in payments &amp; audit logs (super admin).</p>
+      @if (donations().length === 0) {
+        <p class="empty">No donations recorded yet.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Reference</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>When</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of donations(); track row.reference_no) {
+                <tr>
+                  <td>{{ row.label }}</td>
+                  <td class="mono">{{ row.reference_no }}</td>
+                  <td class="nowrap">{{ money(row.amount) }}</td>
+                  <td><app-status-chip [status]="row.status" /></td>
+                  <td class="nowrap muted">{{ date(row.created_at) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+}

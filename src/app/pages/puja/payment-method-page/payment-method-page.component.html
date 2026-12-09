@@ -1,0 +1,340 @@
+
+    <app-site-header />
+    <section class="booking-top">
+      <div class="container">
+        <span class="eyebrow">YOUR SACRED INTENTION</span>
+        <h1>Choose a <em>payment method.</em></h1>
+        <p>Select how you would like to pay for your puja request.</p>
+        <div
+          class="booking-progress booking-progress-four"
+          aria-label="Booking steps"
+        >
+          <span><b>1</b> Additional services</span><i></i
+          ><span><b>2</b> Fill details</span><i></i
+          ><span><b>3</b> Final review</span><i></i
+          ><span class="active" aria-current="step"><b>4</b> Payment</span>
+        </div>
+      </div>
+    </section>
+    <section class="section payment-method-section">
+      <div class="container payment-method-grid">
+        <form
+          class="form-card payment-method-form"
+          id="payment-method-form"
+          (ngSubmit)="submitPayment()"
+        >
+          <div class="form-section-title">
+            <span class="form-step">04</span>
+            <div>
+              <span class="eyebrow">PAYMENT DETAILS</span>
+              <h2>Payment <em>method.</em></h2>
+            </div>
+          </div>
+          <fieldset class="payment-options">
+            <legend class="payment-legend">
+              Choose one of the payment options
+            </legend>
+            <label
+              class="payment-option"
+              data-payment-option="upi"
+              [class.selected]="paymentMethod === 'upi'"
+            >
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="upi"
+                required
+                [(ngModel)]="paymentMethod"
+                [ngModelOptions]="{ standalone: true }"
+              />
+              <span class="payment-option-copy">
+                <strong
+                  >Recommended UPI
+                  <span class="payment-recommended">RECOMMENDED</span></strong
+                >
+                <small
+                  >Pay using UPI apps such as Google Pay, PhonePe, and
+                  Paytm.</small
+                >
+              </span>
+              <span class="payment-radio" aria-hidden="true"></span>
+            </label>
+            <fieldset
+              class="payment-details"
+              id="upi-details"
+              [hidden]="paymentMethod !== 'upi'"
+              [disabled]="paymentMethod !== 'upi'"
+            >
+              <legend>Select a UPI app</legend>
+              <label class="field"
+                >UPI app <span class="required">*</span>
+                <select
+                  name="upiApp"
+                  id="payment-upi-app"
+                  [(ngModel)]="upiApp"
+                  [ngModelOptions]="{ standalone: true }"
+                >
+                  <option value="">Select a UPI app</option>
+                  <option value="GPay">Google Pay</option>
+                  <option value="PhonePe">PhonePe</option>
+                  <option value="Paytm">Paytm</option>
+                  <option value="BHIM">BHIM</option>
+                </select>
+              </label>
+              <p class="payment-hint">
+                This demo does not open a UPI app or initiate a payment.
+              </p>
+              @if (upiInfo(); as upi) {
+                <div class="payment-upi-details" aria-live="polite">
+                  @if (upi.qrImageUrl) {
+                    <img
+                      class="payment-upi-qr"
+                      [src]="upi.qrImageUrl"
+                      alt="UPI QR code for the puja payment"
+                    />
+                  }
+                  @if (upi.vpa) {
+                    <p class="payment-upi-vpa"><strong>UPI ID:</strong> {{ upi.vpa }}</p>
+                  }
+                  @if (upi.note) {
+                    <p class="payment-hint">{{ upi.note }}</p>
+                  }
+                </div>
+                <button
+                  class="btn btn-outline payment-upi-confirm"
+                  type="button"
+                  [disabled]="submitting()"
+                  (click)="confirmDemoPayment(checkout()?.referenceNo || '')"
+                >
+                  I have paid — confirm demo payment
+                </button>
+              }
+            </fieldset>
+
+            <label
+              class="payment-option"
+              data-payment-option="card"
+              [class.selected]="paymentMethod === 'card'"
+            >
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="card"
+                required
+                [(ngModel)]="paymentMethod"
+                [ngModelOptions]="{ standalone: true }"
+              />
+              <span class="payment-option-copy">
+                <strong>Pay Using Card</strong>
+                <small>Use a Debit or Credit Card.</small>
+              </span>
+              <span class="payment-radio" aria-hidden="true"></span>
+            </label>
+            <fieldset
+              class="payment-details payment-card-fields"
+              id="card-details"
+              [hidden]="paymentMethod !== 'card'"
+              [disabled]="paymentMethod !== 'card'"
+            >
+              <legend>Card details</legend>
+              <label class="field"
+                >Name on card <span class="required">*</span>
+                <input
+                  name="cardName"
+                  id="payment-card-name"
+                  type="text"
+                  autocomplete="cc-name"
+                  maxlength="100"
+                  required
+                  placeholder="Name as shown on card"
+                  [(ngModel)]="cardName"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+              </label>
+              <label class="field"
+                >Card number <span class="required">*</span>
+                <input
+                  name="cardNumber"
+                  id="payment-card-number"
+                  type="text"
+                  autocomplete="cc-number"
+                  inputmode="numeric"
+                  maxlength="19"
+                  pattern="[0-9 ]{12,19}"
+                  title="Enter a 16-digit demo card number"
+                  required
+                  placeholder="0000 0000 0000 0000"
+                  [(ngModel)]="cardNumber"
+                  [ngModelOptions]="{ standalone: true }"
+                  (input)="onCardNumberInput()"
+                />
+              </label>
+              <div class="form-two">
+                <label class="field"
+                  >Expiry date <span class="required">*</span>
+                  <input
+                    name="cardExpiry"
+                    id="payment-card-expiry"
+                    type="text"
+                    autocomplete="cc-exp"
+                    inputmode="numeric"
+                    maxlength="5"
+                    pattern="(0[1-9]|1[0-2])\/[0-9]{2}"
+                    title="Use MM/YY format"
+                    required
+                    placeholder="MM/YY"
+                    [(ngModel)]="cardExpiry"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                </label>
+                <label class="field"
+                  >CVV <span class="required">*</span>
+                  <input
+                    name="cardCvv"
+                    id="payment-card-cvv"
+                    type="password"
+                    autocomplete="cc-csc"
+                    inputmode="numeric"
+                    maxlength="4"
+                    pattern="[0-9]{3,4}"
+                    title="Enter a 3 or 4 digit CVV"
+                    required
+                    placeholder="CVV"
+                    [(ngModel)]="cardCvv"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                </label>
+              </div>
+              <p class="payment-hint">
+                Demo only: card information is not transmitted or saved.
+              </p>
+            </fieldset>
+
+            <label
+              class="payment-option"
+              data-payment-option="netbanking"
+              [class.selected]="paymentMethod === 'netbanking'"
+            >
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="netbanking"
+                required
+                [(ngModel)]="paymentMethod"
+                [ngModelOptions]="{ standalone: true }"
+              />
+              <span class="payment-option-copy">
+                <strong>Net Banking</strong>
+                <small>Select your bank to continue.</small>
+              </span>
+              <span class="payment-radio" aria-hidden="true"></span>
+            </label>
+            <fieldset
+              class="payment-details"
+              id="netbanking-details"
+              [hidden]="paymentMethod !== 'netbanking'"
+              [disabled]="paymentMethod !== 'netbanking'"
+            >
+              <legend>Choose your bank</legend>
+              <label class="field"
+                >Bank <span class="required">*</span>
+                <select
+                  name="bank"
+                  id="payment-bank"
+                  required
+                  [(ngModel)]="bank"
+                  [ngModelOptions]="{ standalone: true }"
+                >
+                  <option value="">Select a bank</option>
+                  <option value="SBI">State Bank of India</option>
+                  <option value="HDFC">HDFC Bank</option>
+                  <option value="ICICI">ICICI Bank</option>
+                  <option value="Axis">Axis Bank</option>
+                </select>
+              </label>
+              <p class="payment-hint">
+                This demo does not redirect to a bank or initiate a payment.
+              </p>
+            </fieldset>
+          </fieldset>
+          <p class="payment-disclaimer" id="payment-method-note">
+            Front-end demo only. No payment will be processed, and no booking
+            is confirmed.
+          </p>
+          <button
+            class="btn btn-primary btn-large btn-block payment-submit"
+            id="payment-method-submit"
+            type="submit"
+            [disabled]="submitting()"
+          >
+            Continue securely<svg class="icon" aria-hidden="true">
+              <use href="assets/icons.svg#arrow-right"></use>
+            </svg>
+          </button>
+          <p
+            class="payment-status"
+            id="payment-method-status"
+            role="status"
+            aria-live="polite"
+          >
+            {{ status() }}
+          </p>
+        </form>
+        <aside class="booking-summary payment-summary" aria-label="Puja bill details">
+          <div class="summary-content">
+            <span class="eyebrow">YOUR SELECTION</span>
+            <h3 id="payment-title">{{ puja()?.name || "Selected puja" }}</h3>
+            <p id="payment-description">{{ puja()?.description }}</p>
+            <div class="summary-lines">
+              <div>
+                <span>Puja Dakshina</span
+                ><strong id="payment-puja-total">{{ pujaTotal() | rupees }}</strong>
+              </div>
+              <div>
+                <span>Devotees</span><strong id="payment-devotees">{{ checkout()?.devotees || 1 }}</strong>
+              </div>
+              <div>
+                <span>Package</span
+                ><strong id="payment-package">{{ packageName() }}</strong>
+              </div>
+            </div>
+            <div
+              class="summary-additional"
+              id="payment-offerings"
+              [hidden]="selectedAddons().length === 0"
+            >
+              <h4>Additional Services</h4>
+              <div
+                class="summary-additional-items"
+                id="payment-offerings-list"
+              >
+                @for (entry of selectedAddons(); track entry.offer.slug) {
+                  <div>
+                    <span>{{ entry.offer.name }} × {{ entry.quantity }}</span
+                    ><strong>{{ entry.offer.price * entry.quantity | rupees }}</strong>
+                  </div>
+                }
+              </div>
+              <div class="summary-additional-total">
+                <span>Offerings total</span
+                ><strong id="payment-offerings-total">{{ offeringsTotal() | rupees }}</strong>
+              </div>
+            </div>
+            <div class="summary-total">
+              <span>Total Dakshina</span
+              ><strong id="payment-grand-total">{{ grandTotal() | rupees }}</strong>
+            </div>
+            <p class="summary-disclaimer">
+              Amounts are illustrative estimates for this demo only.
+            </p>
+            <a
+              class="payment-back"
+              id="payment-back"
+              [routerLink]="['/review-booking']"
+              [queryParams]="flowQueryParams()"
+              >← Back to final review</a
+            >
+          </div>
+        </aside>
+      </div>
+    </section>

@@ -1,0 +1,229 @@
+<header class="page-head">
+  <div>
+    <p class="crumb"><a routerLink="/super-admin/temples">← Back to Temples &amp; KYC</a></p>
+    <h1>Temple Review</h1>
+  </div>
+</header>
+
+@if (loading()) {
+  <div class="admin-card">
+    <p class="state-note">Loading temple…</p>
+  </div>
+} @else {
+  @if (detail(); as d) {
+    <section class="admin-card head-card">
+      <div class="head-main">
+        <h2 class="section-title">{{ d.temple.name }}</h2>
+        <p class="section-sub">
+          {{ d.temple.orgName || "—" }} · {{ d.temple.city }}, {{ d.temple.state }} · deity
+          {{ d.temple.deity }} · slug <code class="id-code">{{ d.temple.slug }}</code> ·
+          temple {{ truncate(d.temple.id) }}
+        </p>
+        <div class="chip-row">
+          <app-status-chip [status]="d.temple.status" />
+          <app-status-chip [status]="d.temple.kycStatus" />
+          <span class="go-live-flag" [class.ok]="d.goLive.canGoLive">
+            {{ d.goLive.canGoLive ? "All go-live checks passed" : "Go-live blocked — see checklist" }}
+          </span>
+        </div>
+      </div>
+      <div class="checklist" aria-label="Go-live checklist">
+        @for (step of d.goLive.steps; track step.key) {
+          <span class="check-step" [class.done]="step.done">
+            <span class="tick" aria-hidden="true">{{ step.done ? "✓" : "•" }}</span>
+            {{ step.label }}
+          </span>
+        }
+      </div>
+    </section>
+
+    <section class="admin-card admin-section">
+      <h2 class="section-title">KYC documents</h2>
+      <p class="section-sub">
+        Approve or reject each submitted document; the temple's KYC state follows these decisions.
+      </p>
+      @if (!d.kycDocuments.length) {
+        <p class="state-note">No documents submitted yet.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>Number</th>
+                <th>Status</th>
+                <th>Remarks</th>
+                <th>File</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (doc of d.kycDocuments; track doc.id) {
+                <tr>
+                  <td><span class="cell-main">{{ doc.docType }}</span></td>
+                  <td>{{ doc.docNumber || "—" }}</td>
+                  <td><app-status-chip [status]="doc.status" /></td>
+                  <td class="remarks-cell">{{ doc.remarks || "—" }}</td>
+                  <td>
+                    <a class="file-link" [href]="doc.fileUrl" target="_blank" rel="noopener">View file</a>
+                  </td>
+                  <td class="decision-cell">
+                    @if (doc.status === "pending") {
+                      <input
+                        class="remarks-input"
+                        type="text"
+                        [ngModel]="kycRemarks[doc.id]"
+                        (ngModelChange)="kycRemarks[doc.id] = $event"
+                        [disabled]="busy()"
+                        [attr.aria-label]="'Remarks for ' + doc.docType"
+                        placeholder="Remarks (optional)"
+                      />
+                      <button class="btn btn-primary btn-small" type="button" [disabled]="busy()" (click)="reviewKyc(doc, true)">
+                        Approve
+                      </button>
+                      <button class="btn btn-outline btn-small btn-quiet" type="button" [disabled]="busy()" (click)="reviewKyc(doc, false)">
+                        Reject
+                      </button>
+                    } @else {
+                      <span class="hint">Reviewed</span>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+
+    <section class="admin-card admin-section">
+      <h2 class="section-title">Payment accounts</h2>
+      <p class="section-sub">
+        Verifying a UPI QR or gateway account is what moves a payment_pending temple to ready.
+      </p>
+      @if (!d.paymentAccounts.length) {
+        <p class="state-note">No payment accounts added yet.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Provider</th>
+                <th>UPI VPA</th>
+                <th>Account</th>
+                <th>Verified</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (account of d.paymentAccounts; track account.id) {
+                <tr>
+                  <td><span class="cell-main">{{ methodLabel(account.method) }}</span></td>
+                  <td>{{ account.provider }}</td>
+                  <td>{{ account.upiVpa || "—" }}</td>
+                  <td>
+                    {{ account.accountNumberMasked || "—" }}
+                    @if (account.ifscMasked) {
+                      <span class="cell-sub">IFSC {{ account.ifscMasked }}</span>
+                    }
+                  </td>
+                  <td>
+                    <app-status-chip
+                      [status]="account.isVerified ? 'verified' : 'unverified'"
+                      [tone]="account.isVerified ? 'good' : 'warn'"
+                    />
+                  </td>
+                  <td class="decision-cell">
+                    @if (!account.isVerified) {
+                      <button class="btn btn-primary btn-small" type="button" [disabled]="busy()" (click)="verifyAccount(account, true)">
+                        Verify
+                      </button>
+                      <button class="btn btn-outline btn-small btn-quiet" type="button" [disabled]="busy()" (click)="verifyAccount(account, false)">
+                        Reject
+                      </button>
+                    } @else {
+                      <span class="hint">Verified</span>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+
+    <section class="admin-card admin-section">
+      <h2 class="section-title">Staff</h2>
+      <p class="section-sub">Read-only roster of everyone scoped to this temple.</p>
+      @if (!d.staff.length) {
+        <p class="state-note">No staff assigned yet.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Temple</th>
+                <th>Designation</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (member of d.staff; track member.userId) {
+                <tr>
+                  <td><span class="cell-main">{{ member.fullName }}</span></td>
+                  <td>{{ member.phone }}</td>
+                  <td>{{ member.email || "—" }}</td>
+                  <td>{{ member.role }}</td>
+                  <td>{{ member.templeName || "—" }}</td>
+                  <td>{{ member.designation || "—" }}</td>
+                  <td><app-status-chip [status]="member.isActive ? 'active' : 'inactive'" /></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+
+    <section class="admin-card admin-section lifecycle-card">
+      <h2 class="section-title">Lifecycle actions</h2>
+      <p class="section-sub">Manual platform decisions for this temple.</p>
+      <div class="lifecycle-actions">
+        @if (d.temple.status === "ready") {
+          <button class="btn btn-primary" type="button" [disabled]="busy()" (click)="goLive()">
+            Flip temple LIVE
+          </button>
+        }
+        @if (d.temple.status === "live") {
+          <button class="btn btn-danger" type="button" [disabled]="busy()" (click)="suspend()">
+            Suspend temple
+          </button>
+        }
+        @if (d.temple.status === "suspended") {
+          <button class="btn btn-primary" type="button" [disabled]="busy()" (click)="restore()">
+            Restore to ready
+          </button>
+        }
+        @if (d.temple.status !== "ready" && d.temple.status !== "live" && d.temple.status !== "suspended") {
+          <span class="hint">No manual action available at this stage — finish KYC and payment verification first.</span>
+        }
+        <p class="hint">
+          "Mark ready" is not a manual step — the temple flips to ready automatically once KYC is
+          approved and a payment account is verified.
+        </p>
+        <p class="hint audit-note">Every action here is recorded in audit logs.</p>
+      </div>
+    </section>
+  } @else {
+    <div class="admin-card">
+      <p class="state-note">This temple could not be loaded.</p>
+      <button class="btn btn-outline btn-small" type="button" (click)="load()">Try again</button>
+    </div>
+  }
+}

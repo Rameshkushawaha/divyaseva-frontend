@@ -1,0 +1,282 @@
+
+    <app-site-header />
+    <section class="booking-top">
+      <div class="container">
+        <span class="eyebrow">YOUR SACRED INTENTION</span>
+        <h1>Book a puja with <em>purpose.</em></h1>
+        <p>Add optional Bhet and offerings to your selected puja.</p>
+        <div
+          class="booking-progress booking-progress-four"
+          aria-label="Booking steps"
+        >
+          <span class="active" aria-current="step"
+            ><b>1</b> Additional services</span
+          ><i></i><span><b>2</b> Fill details</span><i></i
+          ><span><b>3</b> Final review</span><i></i
+          ><span><b>4</b> Payment</span>
+        </div>
+      </div>
+    </section>
+    <section class="section booking-section">
+      <div class="container booking-grid">
+        <form id="booking-form" class="booking-form" (ngSubmit)="proceed()">
+          <input type="hidden" name="language" id="booking-language" value="Hindi" />
+          <section
+            class="form-card booking-puja-details"
+            aria-labelledby="booking-puja-details-title"
+          >
+            <div class="form-section-title">
+              <span class="form-step">01</span>
+              <div>
+                <span class="eyebrow">YOUR PUJA SELECTION</span>
+                <h2 id="booking-puja-details-title">Puja <em>details.</em></h2>
+              </div>
+            </div>
+            <label class="field"
+              >Puja
+              <select
+                id="booking-puja"
+                name="bookingPuja"
+                disabled
+                [(ngModel)]="pujaSlug"
+                [ngModelOptions]="{ standalone: true }"
+              >
+                <option value="">Select a puja</option>
+                @for (option of pujaOptions(); track option.slug) {
+                  <option [value]="option.slug">
+                    {{ option.name }} — {{ option.price | rupees }}
+                  </option>
+                }
+              </select>
+            </label>
+            <div class="form-two">
+              <label class="field"
+                >Preferred date
+                <input
+                  id="booking-date"
+                  name="bookingDate"
+                  type="date"
+                  [min]="todayIso()"
+                  [(ngModel)]="date"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+              </label>
+              <label class="field"
+                >Preferred time
+                <select
+                  id="booking-time"
+                  name="bookingTime"
+                  [(ngModel)]="time"
+                  [ngModelOptions]="{ standalone: true }"
+                >
+                  <option value="">Not selected</option>
+                  @for (slot of slots(); track slot.id) {
+                    <option [value]="slot.id">{{ slot.label }}</option>
+                  }
+                </select>
+              </label>
+            </div>
+            <div class="form-two">
+              <label class="field"
+                >Temple
+                <select
+                  id="booking-temple"
+                  name="bookingTemple"
+                  [(ngModel)]="temple"
+                  [ngModelOptions]="{ standalone: true }"
+                >
+                  <option value="">Choose a temple</option>
+                  @for (t of temples(); track t.slug) {
+                    <option [value]="t.slug">{{ t.name }}</option>
+                  }
+                </select>
+              </label>
+              <label class="field"
+                >Package
+                <select
+                  id="booking-package"
+                  name="bookingPackage"
+                  [(ngModel)]="package"
+                  [ngModelOptions]="{ standalone: true }"
+                  (change)="onPackageChange()"
+                >
+                  @for (option of packageOptions; track option.code) {
+                    <option [value]="option.code">{{ option.name }}</option>
+                  }
+                </select>
+              </label>
+            </div>
+            <label class="field"
+              >Devotees
+              <input
+                id="booking-devotees"
+                name="bookingDevotees"
+                type="number"
+                min="1"
+                max="99"
+                [(ngModel)]="devotees"
+                [ngModelOptions]="{ standalone: true }"
+                (change)="onDevoteesChange()"
+              />
+            </label>
+          </section>
+
+          <section
+            class="form-card booking-offerings"
+            aria-labelledby="booking-offerings-title"
+          >
+            <div class="form-section-title">
+              <span class="form-step" aria-hidden="true">+</span>
+              <div>
+                <span class="eyebrow">PERSONALIZE YOUR OFFERING</span>
+                <h2 id="booking-offerings-title">
+                  Additional <em>services.</em>
+                </h2>
+              </div>
+            </div>
+            <p class="booking-offerings-intro">
+              Add optional Bhet and offerings to your puja. Your Dakshina
+              total updates as you make your selections.
+            </p>
+            <div
+              class="booking-offerings-list"
+              id="booking-offerings-list"
+              aria-live="polite"
+            >
+              @for (offer of offerings(); track offer.slug) {
+                <article class="booking-offer-card">
+                  <img [src]="offer.image" alt="" loading="lazy" />
+                  <div class="booking-offer-content">
+                    <span class="booking-offer-category">{{ offer.category }}</span>
+                    <h3>{{ offer.name }}</h3>
+                    <p>{{ offer.description }}</p>
+                    <strong class="booking-offer-price">{{ offer.price | rupees }}</strong>
+                  </div>
+                  @if (addonQuantity(offer.slug) > 0) {
+                    <div class="booking-offer-quantity">
+                      <button
+                        type="button"
+                        data-booking-offer-action="decrease"
+                        [attr.data-offer-id]="offer.slug"
+                        [attr.aria-label]="'Remove one ' + offer.name"
+                        (click)="addonStep(offer, -1)"
+                      >
+                        −
+                      </button>
+                      <span aria-live="polite">{{ addonQuantity(offer.slug) }}</span>
+                      <button
+                        type="button"
+                        data-booking-offer-action="increase"
+                        [attr.data-offer-id]="offer.slug"
+                        [attr.aria-label]="'Add one ' + offer.name"
+                        (click)="addonStep(offer, 1)"
+                      >
+                        +
+                      </button>
+                    </div>
+                  } @else {
+                    <button
+                      class="booking-offer-add"
+                      type="button"
+                      data-booking-offer-action="add"
+                      [attr.data-offer-id]="offer.slug"
+                      (click)="addonStep(offer, 1)"
+                    >
+                      + Add
+                    </button>
+                  }
+                </article>
+              }
+            </div>
+            <p class="booking-offerings-note">
+              Offerings and amounts are illustrative demo options only. No
+              temple service or payment is confirmed.
+            </p>
+          </section>
+        </form>
+        <aside class="booking-summary">
+          <div class="summary-art">
+            <img
+              id="summary-image"
+              [src]="summaryImage()"
+              [alt]="puja()?.name || 'Selected ritual illustration'"
+            />
+          </div>
+          <div class="summary-content">
+            <span class="eyebrow">YOUR SELECTION</span>
+            <h3 id="summary-title">{{ puja()?.name || "Choose a puja" }}</h3>
+            <p id="summary-description">
+              {{ puja()?.description || "Select a puja to see its details." }}
+            </p>
+            <div class="summary-lines">
+              <div>
+                <span>Puja Dakshina</span
+                ><strong id="summary-price">{{ summaryPujaTotal() | rupees }}</strong>
+              </div>
+              <div>
+                <span>Devotees</span><strong id="summary-devotees">{{ devoteesCount() }}</strong>
+              </div>
+              <div>
+                <span>Package</span
+                ><strong id="summary-package">{{ packageName() }}</strong>
+              </div>
+              <div>
+                <span>Timing</span
+                ><strong id="summary-time">{{ timeName() }}</strong>
+              </div>
+              <div>
+                <span>Temple</span
+                ><strong id="summary-temple">{{ templeName() }}</strong>
+              </div>
+              <div>
+                <span>Preferred date</span
+                ><strong id="summary-date">{{
+                  date ? (date | prettyDate) : "Not selected"
+                }}</strong>
+              </div>
+            </div>
+            <div
+              class="summary-additional"
+              id="summary-additional"
+              [hidden]="selectedAddons().length === 0"
+            >
+              <h4>Additional Services</h4>
+              <div
+                class="summary-additional-items"
+                id="summary-additional-items"
+              >
+                @for (entry of selectedAddons(); track entry.offer.slug) {
+                  <div>
+                    <span>{{ entry.offer.name }} × {{ entry.quantity }}</span
+                    ><strong>{{ entry.offer.price * entry.quantity | rupees }}</strong>
+                  </div>
+                }
+              </div>
+              <div class="summary-additional-total">
+                <span>Offerings total</span
+                ><strong id="summary-additional-total">{{ addonsTotal() | rupees }}</strong>
+              </div>
+            </div>
+            <div class="summary-total">
+              <span>Total Dakshina</span
+              ><strong id="summary-total">{{ summaryTotal() | rupees }}</strong>
+            </div>
+            <p class="summary-disclaimer">
+              This is not a payment checkout. Amounts are placeholders to
+              demonstrate the layout.
+            </p>
+            <button
+              class="btn btn-primary btn-block booking-proceed"
+              id="booking-proceed"
+              type="button"
+              (click)="proceed()"
+            >
+              Proceed
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons.svg#arrow-right"></use>
+              </svg>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>

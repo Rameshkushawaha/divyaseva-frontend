@@ -1,0 +1,400 @@
+<section class="page-head">
+  <div>
+    <h1>Catalog Management</h1>
+    <p class="page-sub">Pujas, chadhava campaigns and donation causes offered by your temples.</p>
+  </div>
+</section>
+
+<div class="tabs" role="tablist">
+  <button type="button" role="tab" [class.active]="tab() === 'pujas'" [attr.aria-selected]="tab() === 'pujas'" (click)="setTab('pujas')">
+    Pujas
+  </button>
+  <button type="button" role="tab" [class.active]="tab() === 'campaigns'" [attr.aria-selected]="tab() === 'campaigns'" (click)="setTab('campaigns')">
+    Chadhava Campaigns
+  </button>
+  <button type="button" role="tab" [class.active]="tab() === 'causes'" [attr.aria-selected]="tab() === 'causes'" (click)="setTab('causes')">
+    Donation Causes
+  </button>
+</div>
+
+@if (loading()) {
+  <div class="admin-card state-card">
+    <p class="loading">Loading catalog&#8230;</p>
+  </div>
+} @else {
+  <!-- ================= toggle form ================= -->
+  <section class="admin-card form-card" [hidden]="!showForm()">
+    @if (tab() === "pujas") {
+      <div class="card-head">
+        <h2>{{ editingId() ? "Edit puja" : "Add a puja" }}</h2>
+        <button class="btn btn-outline btn-small" type="button" (click)="closeForm()">Close</button>
+      </div>
+      <div class="form-grid">
+        <label class="field">
+          Temple <span class="required">*</span>
+          <select [(ngModel)]="pujaForm.templeId">
+            <option value="" disabled hidden>Select temple</option>
+            @for (t of temples(); track t.id) {
+              <option [value]="t.id">{{ t.name }}</option>
+            }
+          </select>
+        </label>
+        <label class="field">
+          Name <span class="required">*</span>
+          <input type="text" [(ngModel)]="pujaForm.name" (ngModelChange)="onNameInput()" />
+        </label>
+        <label class="field">
+          Slug <span class="required">*</span>
+          <input type="text" [(ngModel)]="pujaForm.slug" (ngModelChange)="slugTouched.set(true)" />
+        </label>
+        <label class="field">
+          Category
+          <select [(ngModel)]="pujaForm.category">
+            @for (category of pujaCategories; track category) {
+              <option [value]="category">{{ category }}</option>
+            }
+          </select>
+        </label>
+        <label class="field">
+          Deity
+          <input type="text" [(ngModel)]="pujaForm.deity" />
+        </label>
+        <label class="field">
+          Price <span class="required">*</span>
+          <input type="number" min="0" [(ngModel)]="pujaForm.price" />
+        </label>
+        <label class="field">
+          Duration
+          <input type="text" [(ngModel)]="pujaForm.duration" placeholder="e.g. 2 hours" />
+        </label>
+        <label class="field">
+          Image path
+          <input type="text" [(ngModel)]="pujaForm.image" placeholder="/assets/shiva-puja.svg" />
+        </label>
+        <label class="field">
+          Temple display name
+          <input type="text" [(ngModel)]="pujaForm.templeName" />
+        </label>
+        <label class="field field-wide">
+          Description
+          <textarea rows="3" [(ngModel)]="pujaForm.description"></textarea>
+        </label>
+        <label class="field field-wide">
+          Full description
+          <textarea rows="4" [(ngModel)]="pujaForm.fullDescription"></textarea>
+        </label>
+        <label class="check">
+          <input type="checkbox" [(ngModel)]="pujaForm.isPopular" />
+          Mark as popular
+        </label>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="button" [disabled]="busy()" (click)="save()">
+          {{ busy() ? "Saving…" : editingId() ? "Save changes" : "Create puja" }}
+        </button>
+      </div>
+    }
+
+    @if (tab() === "campaigns") {
+      <div class="card-head">
+        <h2>{{ editingId() ? "Edit campaign" : "Add a chadhava campaign" }}</h2>
+        <button class="btn btn-outline btn-small" type="button" (click)="closeForm()">Close</button>
+      </div>
+      <div class="form-grid">
+        <label class="field">
+          Temple <span class="required">*</span>
+          <select [(ngModel)]="campaignForm.templeId">
+            <option value="" disabled hidden>Select temple</option>
+            @for (t of temples(); track t.id) {
+              <option [value]="t.id">{{ t.name }}</option>
+            }
+          </select>
+        </label>
+        <label class="field">
+          Name <span class="required">*</span>
+          <input type="text" [(ngModel)]="campaignForm.name" (ngModelChange)="onNameInput()" />
+        </label>
+        <label class="field">
+          Slug <span class="required">*</span>
+          <input type="text" [(ngModel)]="campaignForm.slug" (ngModelChange)="slugTouched.set(true)" />
+        </label>
+        <label class="field">
+          Label <span class="required">*</span>
+          <input type="text" [(ngModel)]="campaignForm.label" placeholder="Chadhava · ₹1,101" />
+        </label>
+        <label class="field">
+          Event date
+          <input type="date" [(ngModel)]="campaignForm.eventDate" />
+        </label>
+        <label class="field">
+          Event date label
+          <input type="text" [(ngModel)]="campaignForm.eventDateLabel" placeholder="Holika Dahan · 14 Mar" />
+        </label>
+        <label class="field">
+          Deity
+          <input type="text" [(ngModel)]="campaignForm.deity" />
+        </label>
+        <label class="field">
+          Type
+          <input type="text" [(ngModel)]="campaignForm.type" />
+        </label>
+        <label class="field">
+          Occasion
+          <input type="text" [(ngModel)]="campaignForm.occasion" />
+        </label>
+        <label class="field">
+          Location
+          <input type="text" [(ngModel)]="campaignForm.location" />
+        </label>
+        <label class="field">
+          Amount <span class="required">*</span>
+          <input type="number" min="0" [(ngModel)]="campaignForm.amount" />
+        </label>
+        <label class="field">
+          Image path
+          <input type="text" [(ngModel)]="campaignForm.image" />
+        </label>
+        <label class="field">
+          Alt text
+          <input type="text" [(ngModel)]="campaignForm.altText" />
+        </label>
+        <label class="field field-wide">
+          Description
+          <textarea rows="3" [(ngModel)]="campaignForm.description"></textarea>
+        </label>
+        <div class="field field-wide checks">
+          Categories
+          @for (category of campaignCategories; track category) {
+            <label class="check">
+              <input type="checkbox" [(ngModel)]="campaignCats[category]" />
+              {{ titleCase(category) }}
+            </label>
+          }
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="button" [disabled]="busy()" (click)="save()">
+          {{ busy() ? "Saving…" : editingId() ? "Save changes" : "Create campaign" }}
+        </button>
+      </div>
+    }
+
+    @if (tab() === "causes") {
+      <div class="card-head">
+        <h2>{{ editingId() ? "Edit cause" : "Add a donation cause" }}</h2>
+        <button class="btn btn-outline btn-small" type="button" (click)="closeForm()">Close</button>
+      </div>
+      <div class="form-grid">
+        <label class="field">
+          Temple <span class="required">*</span>
+          <select [(ngModel)]="causeForm.templeId">
+            <option value="" disabled hidden>Select temple</option>
+            @for (t of temples(); track t.id) {
+              <option [value]="t.id">{{ t.name }}</option>
+            }
+          </select>
+        </label>
+        <label class="field">
+          Name <span class="required">*</span>
+          <input type="text" [(ngModel)]="causeForm.name" (ngModelChange)="onNameInput()" />
+        </label>
+        <label class="field">
+          Slug <span class="required">*</span>
+          <input type="text" [(ngModel)]="causeForm.slug" (ngModelChange)="slugTouched.set(true)" />
+        </label>
+        <label class="field">
+          Category
+          <input type="text" [(ngModel)]="causeForm.category" placeholder="e.g. Anna Daan" />
+        </label>
+        <label class="field">
+          Intention <span class="required">*</span>
+          <input type="text" [(ngModel)]="causeForm.intention" />
+        </label>
+        <label class="field">
+          Suggested amount <span class="required">*</span>
+          <input type="number" min="0" [(ngModel)]="causeForm.suggestedAmount" />
+        </label>
+        <label class="field">
+          Image path
+          <input type="text" [(ngModel)]="causeForm.image" />
+        </label>
+        <label class="field">
+          Alt text
+          <input type="text" [(ngModel)]="causeForm.altText" />
+        </label>
+        <label class="field field-wide">
+          Description
+          <textarea rows="3" [(ngModel)]="causeForm.description"></textarea>
+        </label>
+        <label class="field field-wide">
+          Detail
+          <textarea rows="4" [(ngModel)]="causeForm.detail"></textarea>
+        </label>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="button" [disabled]="busy()" (click)="save()">
+          {{ busy() ? "Saving…" : editingId() ? "Save changes" : "Create cause" }}
+        </button>
+      </div>
+    }
+  </section>
+
+  <!-- ================= pujas table ================= -->
+  @if (tab() === "pujas") {
+    <section class="admin-card">
+      <div class="card-head">
+        <h2>Pujas</h2>
+        <button class="btn btn-primary btn-small" type="button" [disabled]="showForm()" (click)="startAdd()">Add</button>
+      </div>
+      @if (pujas().length === 0) {
+        <p class="empty">No pujas yet. Use &#8220;Add&#8221; to create the first one.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Temple</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Active</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of pujas(); track p.id) {
+                <tr>
+                  <td>
+                    <strong>{{ p.name }}</strong>
+                    <span class="sub-line mono">{{ p.slug }}</span>
+                  </td>
+                  <td>{{ p.temple_name }}</td>
+                  <td>{{ p.category }}</td>
+                  <td class="nowrap">{{ money(p.price) }}</td>
+                  <td><app-status-chip [status]="p.isActive ? 'active' : 'inactive'" /></td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="btn btn-outline btn-small" type="button" [disabled]="busy()" (click)="editPuja(p)">Edit</button>
+                      <button class="btn btn-cream btn-small" type="button" [disabled]="busy()" (click)="toggleActive(p)">
+                        {{ p.isActive ? "Deactivate" : "Activate" }}
+                      </button>
+                      <button class="btn btn-outline btn-small danger" type="button" [disabled]="busy()" (click)="remove(p)">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- ================= campaigns table ================= -->
+  @if (tab() === "campaigns") {
+    <section class="admin-card">
+      <div class="card-head">
+        <h2>Chadhava campaigns</h2>
+        <button class="btn btn-primary btn-small" type="button" [disabled]="showForm()" (click)="startAdd()">Add</button>
+      </div>
+      @if (campaigns().length === 0) {
+        <p class="empty">No campaigns yet. Use &#8220;Add&#8221; to create the first one.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Temple</th>
+                <th>Label</th>
+                <th>Event</th>
+                <th>Amount</th>
+                <th>Categories</th>
+                <th>Active</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of campaigns(); track c.id) {
+                <tr>
+                  <td>
+                    <strong>{{ c.name }}</strong>
+                    <span class="sub-line mono">{{ c.slug }}</span>
+                  </td>
+                  <td>{{ c.temple }}</td>
+                  <td>{{ c.label }}</td>
+                  <td>{{ c.event_date_label || date(c.event_date) || "—" }}</td>
+                  <td class="nowrap">{{ money(c.amount) }}</td>
+                  <td>{{ categoriesOf(c) }}</td>
+                  <td><app-status-chip [status]="c.isActive ? 'active' : 'inactive'" /></td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="btn btn-outline btn-small" type="button" [disabled]="busy()" (click)="editCampaign(c)">Edit</button>
+                      <button class="btn btn-cream btn-small" type="button" [disabled]="busy()" (click)="toggleActive(c)">
+                        {{ c.isActive ? "Deactivate" : "Activate" }}
+                      </button>
+                      <button class="btn btn-outline btn-small danger" type="button" [disabled]="busy()" (click)="remove(c)">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- ================= causes table ================= -->
+  @if (tab() === "causes") {
+    <section class="admin-card">
+      <div class="card-head">
+        <h2>Donation causes</h2>
+        <button class="btn btn-primary btn-small" type="button" [disabled]="showForm()" (click)="startAdd()">Add</button>
+      </div>
+      @if (causes().length === 0) {
+        <p class="empty">No causes yet. Use &#8220;Add&#8221; to create the first one.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Temple</th>
+                <th>Category</th>
+                <th>Intention</th>
+                <th>Suggested amount</th>
+                <th>Active</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of causes(); track c.id) {
+                <tr>
+                  <td>
+                    <strong>{{ c.name }}</strong>
+                    <span class="sub-line mono">{{ c.slug }}</span>
+                  </td>
+                  <td>{{ templeNameById(c.templeId) }}</td>
+                  <td>{{ c.category || "—" }}</td>
+                  <td>{{ c.intention }}</td>
+                  <td class="nowrap">{{ money(c.suggested_amount) }}</td>
+                  <td><app-status-chip [status]="c.isActive ? 'active' : 'inactive'" /></td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="btn btn-outline btn-small" type="button" [disabled]="busy()" (click)="editCause(c)">Edit</button>
+                      <button class="btn btn-cream btn-small" type="button" [disabled]="busy()" (click)="toggleActive(c)">
+                        {{ c.isActive ? "Deactivate" : "Activate" }}
+                      </button>
+                      <button class="btn btn-outline btn-small danger" type="button" [disabled]="busy()" (click)="remove(c)">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+}

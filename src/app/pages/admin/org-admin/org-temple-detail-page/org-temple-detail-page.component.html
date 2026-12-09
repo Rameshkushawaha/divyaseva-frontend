@@ -1,0 +1,316 @@
+<section class="page-head">
+  <div>
+    <h1>Temple Management</h1>
+    <p class="page-sub">Profile, KYC, payment accounts and staff for this temple.</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn btn-outline btn-small" routerLink="/org-admin/temples">Back to temples</a>
+  </div>
+</section>
+
+@if (loading()) {
+  <div class="admin-card state-card">
+    <p class="loading">Loading temple&#8230;</p>
+  </div>
+} @else if (!id) {
+  <div class="admin-card state-card">
+    <p class="empty">No temple id in the URL. Open a temple from the temples list.</p>
+  </div>
+} @else if (temple(); as t) {
+  <!-- a) Header card -->
+  <section class="admin-card head-card">
+    <div class="head-info">
+      <h2 class="temple-name">{{ t.name }}</h2>
+      <p class="page-sub">{{ t.city }}, {{ t.state }} &#183; {{ t.deity }} &#183; {{ t.region }} region</p>
+      <div class="chip-row">
+        <app-status-chip [status]="t.status" />
+        <app-status-chip [status]="t.kycStatus" />
+        <span class="mini-note">Onboarding step {{ t.onboardingStep }} &#8212; {{ stepLabel(t.onboardingStep) }}</span>
+      </div>
+    </div>
+    <div class="head-meta">
+      <span>Go-live at</span>
+      <strong>{{ t.goLiveAt ? date(t.goLiveAt) : "Not live yet" }}</strong>
+    </div>
+  </section>
+
+  <!-- b) Go-live checklist -->
+  <section class="admin-card">
+    <h2>Go-live checklist</h2>
+    @if (goLive(); as go) {
+      <ul class="checklist">
+        @for (step of go.steps; track step.key) {
+          <li [class.done]="step.done">
+            <span class="tick" aria-hidden="true">{{ step.done ? "&#10003;" : "&#8226;" }}</span>
+            <span>{{ step.label }}</span>
+          </li>
+        }
+      </ul>
+      <div class="checklist-foot">
+        @if (go.canGoLive) {
+          <app-status-chip status="ready" tone="good" />
+        }
+        <p class="form-note">
+          Super admin performs the final Go-Live flip after your QR is verified.
+        </p>
+      </div>
+    }
+  </section>
+
+  <!-- c) Profile -->
+  <section class="admin-card">
+    <h2>Profile</h2>
+    <div class="form-grid">
+      <label class="field">
+        Name <span class="required">*</span>
+        <input type="text" [(ngModel)]="profile.name" />
+      </label>
+      <label class="field">
+        Slug <span class="required">*</span>
+        <input type="text" [(ngModel)]="profile.slug" />
+      </label>
+      <label class="field">
+        City <span class="required">*</span>
+        <input type="text" [(ngModel)]="profile.city" />
+      </label>
+      <label class="field">
+        State <span class="required">*</span>
+        <input type="text" [(ngModel)]="profile.state" />
+      </label>
+      <label class="field">
+        Region <span class="required">*</span>
+        <select [(ngModel)]="profile.region">
+          @for (region of regions; track region) {
+            <option [value]="region">{{ region }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        Deity <span class="required">*</span>
+        <input type="text" [(ngModel)]="profile.deity" />
+      </label>
+      <label class="field">
+        Image path
+        <input type="text" [(ngModel)]="profile.image" />
+      </label>
+      <label class="field field-wide">
+        Description
+        <textarea rows="3" [(ngModel)]="profile.description"></textarea>
+      </label>
+      <label class="field field-wide">
+        Detail
+        <textarea rows="4" [(ngModel)]="profile.detail"></textarea>
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="button" [disabled]="busy()" (click)="saveProfile()">
+        {{ busy() ? "Saving…" : "Save profile" }}
+      </button>
+    </div>
+  </section>
+
+  <!-- d) KYC documents -->
+  <section class="admin-card">
+    <h2>KYC documents</h2>
+    @if (detail()!.kycDocuments.length === 0) {
+      <p class="empty">No documents submitted yet. Add rows below and submit for review.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Number</th>
+              <th>Status</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (doc of detail()!.kycDocuments; track doc.id) {
+              <tr>
+                <td>{{ titleCase(doc.docType) }}</td>
+                <td>{{ doc.docNumber || "—" }}</td>
+                <td><app-status-chip [status]="doc.status" /></td>
+                <td>{{ doc.remarks || "—" }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <h3>Submit KYC</h3>
+    @for (row of kycRows(); track $index; let i = $index) {
+      <div class="kyc-row">
+        <label class="field">
+          Document type <span class="required">*</span>
+          <select [(ngModel)]="row.docType">
+            @for (docType of docTypes; track docType) {
+              <option [value]="docType">{{ titleCase(docType) }}</option>
+            }
+          </select>
+        </label>
+        <label class="field">
+          Document number
+          <input type="text" [(ngModel)]="row.docNumber" placeholder="Registration / PAN number" />
+        </label>
+        <label class="field">
+          File URL <span class="required">*</span>
+          <input type="text" [(ngModel)]="row.fileUrl" placeholder="https://…" />
+        </label>
+        <button
+          class="btn btn-outline btn-small kyc-remove"
+          type="button"
+          [disabled]="busy() || kycRows().length === 1"
+          (click)="removeKycRow(i)"
+        >
+          Remove
+        </button>
+      </div>
+    }
+    <div class="form-actions row">
+      <button class="btn btn-cream btn-small" type="button" [disabled]="busy()" (click)="addKycRow()">
+        + Add another document
+      </button>
+      <button class="btn btn-primary" type="button" [disabled]="busy()" (click)="submitKyc()">
+        {{ busy() ? "Submitting…" : "Submit KYC" }}
+      </button>
+    </div>
+  </section>
+
+  <!-- e) Payment accounts -->
+  <section class="admin-card">
+    <h2>Payment accounts</h2>
+    @if (detail()!.paymentAccounts.length === 0) {
+      <p class="empty">No payment account yet. Add the UPI QR / bank account that receives offerings.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Provider</th>
+              <th>UPI ID</th>
+              <th>Account</th>
+              <th>Verified</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (account of detail()!.paymentAccounts; track account.id) {
+              <tr>
+                <td>{{ titleCase(account.method) }}</td>
+                <td>{{ account.provider ? titleCase(account.provider) : "—" }}</td>
+                <td>{{ account.upiVpa || "—" }}</td>
+                <td>
+                  @if (account.accountNumberMasked) {
+                    {{ account.accountHolder || "—" }} &#183; {{ account.accountNumberMasked }}
+                    @if (account.ifscMasked) {
+                      <span class="muted">IFSC {{ account.ifscMasked }}</span>
+                    }
+                  } @else {
+                    —
+                  }
+                </td>
+                <td>
+                  <app-status-chip
+                    [status]="account.isVerified ? 'verified' : 'unverified'"
+                    [tone]="account.isVerified ? 'good' : 'warn'"
+                  />
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <h3>Add payment account</h3>
+    <div class="form-grid">
+      <label class="field">
+        Method <span class="required">*</span>
+        <select [(ngModel)]="payment.method">
+          @for (method of payMethods; track method) {
+            <option [value]="method">{{ titleCase(method) }}</option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        Provider
+        <select [(ngModel)]="payment.provider">
+          @for (provider of payProviders; track provider) {
+            <option [value]="provider">{{ titleCase(provider) }}</option>
+          }
+        </select>
+      </label>
+      @if (payment.method === "upi_qr") {
+        <label class="field">
+          UPI ID <span class="required">*</span>
+          <input type="text" [(ngModel)]="payment.upiVpa" placeholder="temple@upi" />
+        </label>
+        <label class="field">
+          QR image URL
+          <input type="text" [(ngModel)]="payment.qrImageUrl" placeholder="https://…" />
+        </label>
+      }
+      @if (payment.method === "bank_transfer") {
+        <label class="field">
+          Account holder <span class="required">*</span>
+          <input type="text" [(ngModel)]="payment.accountHolder" />
+        </label>
+        <label class="field">
+          Account number (masked) <span class="required">*</span>
+          <input type="text" [(ngModel)]="payment.accountNumberMasked" placeholder="XXXXXX1234" />
+        </label>
+        <label class="field">
+          IFSC (masked)
+          <input type="text" [(ngModel)]="payment.ifscMasked" placeholder="XXXX0001234" />
+        </label>
+      }
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="button" [disabled]="busy()" (click)="savePaymentAccount()">
+        {{ busy() ? "Submitting…" : "Add payment account" }}
+      </button>
+    </div>
+  </section>
+
+  <!-- f) Staff (read-only here; invites happen on the Staff page) -->
+  <section class="admin-card">
+    <h2>Staff</h2>
+    @if (detail()!.staff.length === 0) {
+      <p class="empty">No staff is attached to this temple yet. Invite them from the Staff page.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Role</th>
+              <th>Temple</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (member of detail()!.staff; track member.userId) {
+              <tr>
+                <td><strong>{{ member.fullName }}</strong></td>
+                <td>{{ member.phone }}</td>
+                <td><app-status-chip [status]="member.role" tone="neutral" /></td>
+                <td>{{ member.templeName || "—" }}</td>
+                <td>
+                  <app-status-chip [status]="member.isActive ? 'active' : 'inactive'" />
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+    <p class="form-note">Staff invitations and activation are handled on the Staff page.</p>
+  </section>
+} @else {
+  <div class="admin-card state-card">
+    <p class="empty">Temple not found. It may have been removed or belongs to another organization.</p>
+  </div>
+}

@@ -1,0 +1,760 @@
+<app-site-header />
+    @if (cause(); as cause) {
+      <section class="donation-checkout-heading">
+        <div class="donation-checkout-container">
+          <a class="donation-detail-back" routerLink="/donation">
+            <svg class="icon" aria-hidden="true">
+              <use href="assets/icons.svg#arrow-right"></use>
+            </svg>
+            All Sevas
+          </a>
+          <h1 id="donation-checkout--donation-checkout-title">
+            <span id="donation-checkout--donation-checkout-title-prefix">{{
+              heading().prefix
+            }}</span>
+            <em id="donation-checkout--donation-checkout-title-emphasis">{{
+              heading().emphasis
+            }}</em>
+          </h1>
+          <p id="donation-checkout--donation-checkout-description">
+            {{ heading().description }}
+          </p>
+          <div
+            class="booking-progress booking-progress-four donation-checkout-progress"
+            aria-label="Donation steps"
+          >
+            <span
+              [class.active]="step() === 0"
+              [attr.aria-current]="step() === 0 ? 'step' : null"
+              ><b>1</b> Select seva</span
+            ><i aria-hidden="true"></i>
+            <span
+              [class.active]="step() === 1"
+              [attr.aria-current]="step() === 1 ? 'step' : null"
+              ><b>2</b> Fill details</span
+            ><i aria-hidden="true"></i>
+            <span
+              [class.active]="step() === 2"
+              [attr.aria-current]="step() === 2 ? 'step' : null"
+              ><b>3</b> Final review</span
+            ><i aria-hidden="true"></i>
+            <span
+              [class.active]="step() === 3"
+              [attr.aria-current]="step() === 3 ? 'step' : null"
+              ><b>4</b> Payment</span
+            >
+          </div>
+        </div>
+      </section>
+      <section class="donation-checkout-content">
+        <div class="donation-checkout-container donation-checkout-layout">
+          <div class="donation-checkout-options">
+            <!-- Step 1: select seva + amount -->
+            <div
+              id="donation-checkout--donation-selection-step"
+              [hidden]="step() !== 0"
+            >
+              <section
+                class="donation-checkout-section"
+                aria-labelledby="donation-checkout--donation-seva-type-title"
+              >
+                <div class="donation-checkout-section-heading">
+                  <span class="donation-checkout-step" aria-hidden="true">01</span>
+                  <div>
+                    <span class="donation-section-kicker">YOUR CONTRIBUTION</span>
+                    <h2 id="donation-checkout--donation-seva-type-title">
+                      Select Seva Type
+                    </h2>
+                  </div>
+                </div>
+                <div
+                  class="donation-seva-type-options"
+                  role="radiogroup"
+                  aria-labelledby="donation-checkout--donation-seva-type-title"
+                >
+                  <label class="donation-choice-card">
+                    <input
+                      type="radio"
+                      name="donation-seva-type"
+                      value="One-time"
+                      [(ngModel)]="sevaType"
+                      [ngModelOptions]="{ standalone: true }"
+                    />
+                    <span>
+                      <strong>One-time Seva</strong>
+                      <small>Make a single offering</small>
+                    </span>
+                  </label>
+                  <label class="donation-choice-card">
+                    <input
+                      type="radio"
+                      name="donation-seva-type"
+                      value="Monthly"
+                      [(ngModel)]="sevaType"
+                      [ngModelOptions]="{ standalone: true }"
+                    />
+                    <span>
+                      <strong>Monthly Seva</strong>
+                      <small>Choose a monthly intention</small>
+                    </span>
+                  </label>
+                  <label class="donation-choice-card">
+                    <input
+                      type="radio"
+                      name="donation-seva-type"
+                      value="Annual"
+                      [(ngModel)]="sevaType"
+                      [ngModelOptions]="{ standalone: true }"
+                    />
+                    <span>
+                      <strong>Annual Seva</strong>
+                      <small>Choose an annual intention</small>
+                    </span>
+                  </label>
+                </div>
+              </section>
+              <section
+                class="donation-checkout-section"
+                aria-labelledby="donation-checkout--donation-amount-title"
+              >
+                <div class="donation-checkout-section-heading">
+                  <span class="donation-checkout-step" aria-hidden="true">02</span>
+                  <div>
+                    <span class="donation-section-kicker">OFFER AS YOU WISH</span>
+                    <h2 id="donation-checkout--donation-amount-title">
+                      Select Donation Amount
+                    </h2>
+                  </div>
+                </div>
+                <p class="donation-checkout-amount-intro">
+                  Suggested contribution for this seva:
+                  <strong id="donation-checkout--checkout-suggested-amount">{{
+                    cause.suggested_amount | rupees
+                  }}</strong>
+                </p>
+                <div
+                  class="donation-amount-options"
+                  id="donation-checkout--donation-amount-options"
+                  role="radiogroup"
+                  aria-labelledby="donation-checkout--donation-amount-title"
+                >
+                  @for (amount of amountOptions(); track amount) {
+                    <label class="donation-amount-choice">
+                      <input
+                        type="radio"
+                        name="donation-amount"
+                        [value]="amount"
+                        [(ngModel)]="amountChoice"
+                        [ngModelOptions]="{ standalone: true }"
+                      />
+                      <span>{{ amountValue(amount) | rupees }}</span>
+                    </label>
+                  }
+                </div>
+                <label
+                  class="donation-amount-choice donation-custom-amount-option"
+                >
+                  <input
+                    type="radio"
+                    name="donation-amount"
+                    value="custom"
+                    id="donation-checkout--donation-custom-amount-radio"
+                    [(ngModel)]="amountChoice"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                  <span>Custom amount</span>
+                  <input
+                    id="donation-checkout--donation-custom-amount"
+                    type="number"
+                    min="1"
+                    step="1"
+                    inputmode="numeric"
+                    aria-label="Enter a custom donation amount in rupees"
+                    placeholder="Enter amount (₹)"
+                    [(ngModel)]="customAmount"
+                    [ngModelOptions]="{ standalone: true }"
+                    (input)="amountChoice = 'custom'"
+                  />
+                </label>
+                <p class="donation-checkout-demo-note">
+                  Illustrative demo only. No donation is collected and no
+                  payment is processed.
+                </p>
+                <button
+                  class="donation-checkout-proceed"
+                  id="donation-checkout--donation-checkout-proceed"
+                  type="button"
+                  (click)="proceedToDetails()"
+                >
+                  Proceed
+                </button>
+                <p
+                  class="donation-checkout-proceed-status"
+                  id="donation-checkout--donation-checkout-proceed-status"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></p>
+              </section>
+            </div>
+
+            <!-- Step 2: fill details -->
+            <form
+              class="donation-checkout-section donation-fill-details"
+              id="donation-checkout--donation-fill-details"
+              aria-labelledby="donation-checkout--donation-fill-details-title"
+              [hidden]="step() !== 1"
+              (ngSubmit)="submitDetails()"
+            >
+              <div class="donation-checkout-section-heading">
+                <span class="donation-checkout-step" aria-hidden="true">02</span>
+                <div>
+                  <span class="donation-section-kicker"
+                    >YOUR PERSONAL INTENTION</span
+                  >
+                  <h2 id="donation-checkout--donation-fill-details-title">
+                    Fill details
+                  </h2>
+                </div>
+              </div>
+              <p class="donation-details-note">
+                To receive a donation slip, complete the details below.
+                Tax-deductible contribution receipts require valid contact
+                information.
+              </p>
+              <div class="donation-details-grid">
+                <label class="field">
+                  Name <span class="required">*</span>
+                  <input
+                    id="donation-checkout--donation-devotee-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    maxlength="100"
+                    required
+                    [(ngModel)]="donorName"
+                    [ngModelOptions]="{ standalone: true }"
+                    placeholder="Enter Name"
+                  />
+                </label>
+                <label class="field">
+                  Mobile <span class="required">*</span>
+                  <input
+                    id="donation-checkout--donation-devotee-phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    inputmode="numeric"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    title="Enter a 10-digit mobile number"
+                    required
+                    [(ngModel)]="donorPhone"
+                    [ngModelOptions]="{ standalone: true }"
+                    placeholder="Enter Mobile"
+                  />
+                </label>
+                <label class="field">
+                  Donation Date <span class="required">*</span>
+                  <input
+                    id="donation-checkout--donation-date"
+                    name="donationDate"
+                    type="date"
+                    required
+                    [(ngModel)]="donationDate"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                </label>
+                <label class="field">
+                  Email <span class="required">*</span>
+                  <input
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    maxlength="254"
+                    required
+                    [(ngModel)]="donorEmail"
+                    [ngModelOptions]="{ standalone: true }"
+                    placeholder="Enter Email"
+                  />
+                </label>
+                <label class="field">
+                  Amount <span class="required">*</span>
+                  <input
+                    id="donation-checkout--donation-details-amount"
+                    name="amount"
+                    type="text"
+                    inputmode="numeric"
+                    readonly
+                    required
+                    aria-describedby="donation-checkout--donation-amount-help"
+                    [(ngModel)]="amountText"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                  <small id="donation-checkout--donation-amount-help"
+                    >Amount from your selected seva</small
+                  >
+                </label>
+                <label class="field">
+                  PAN Number <span class="optional">(optional)</span>
+                  <input
+                    name="pan"
+                    type="text"
+                    autocomplete="off"
+                    maxlength="10"
+                    pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]"
+                    title="Enter a valid 10-character PAN number"
+                    placeholder="Enter PAN number"
+                    [(ngModel)]="panNumber"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                </label>
+                <label class="field">
+                  Select Country <span class="required">*</span>
+                  <select name="country" required [(ngModel)]="country" [ngModelOptions]="{ standalone: true }">
+                    <option value="India" selected>India</option>
+                  </select>
+                </label>
+                <label class="field">
+                  Select State <span class="required">*</span>
+                  <select
+                    id="donation-checkout--donation-state"
+                    name="state"
+                    required
+                    [(ngModel)]="state"
+                    [ngModelOptions]="{ standalone: true }"
+                    (change)="onStateChange()"
+                  >
+                    <option value="">Select State</option>
+                    @for (stateName of states; track stateName) {
+                      <option [value]="stateName">{{ stateName }}</option>
+                    }
+                  </select>
+                </label>
+                <label class="field">
+                  Select City <span class="required">*</span>
+                  <select
+                    id="donation-checkout--donation-city"
+                    name="city"
+                    required
+                    [disabled]="!state"
+                    [(ngModel)]="city"
+                    [ngModelOptions]="{ standalone: true }"
+                  >
+                    <option value="">
+                      {{ state ? "Select City" : "Select State first" }}
+                    </option>
+                    @for (cityName of citiesFor(state); track cityName) {
+                      <option [value]="cityName">{{ cityName }}</option>
+                    }
+                    @if (state) {
+                      <option value="other">Other (enter city)</option>
+                    }
+                  </select>
+                </label>
+                <label
+                  class="field"
+                  id="donation-checkout--donation-city-other-field"
+                  [hidden]="city !== 'other'"
+                >
+                  Enter City <span class="required">*</span>
+                  <input
+                    id="donation-checkout--donation-city-other"
+                    name="otherCity"
+                    type="text"
+                    maxlength="100"
+                    placeholder="Enter Your City"
+                    [(ngModel)]="otherCity"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                </label>
+                <label class="field">
+                  Landmark <span class="required">*</span>
+                  <input
+                    name="landmark"
+                    type="text"
+                    maxlength="150"
+                    required
+                    placeholder="Enter Your landmark"
+                    [(ngModel)]="landmark"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                </label>
+                <label class="field">
+                  Address <span class="required">*</span>
+                  <textarea
+                    name="address"
+                    rows="2"
+                    autocomplete="street-address"
+                    maxlength="300"
+                    required
+                    placeholder="Enter Your Address"
+                    [(ngModel)]="address"
+                    [ngModelOptions]="{ standalone: true }"
+                  ></textarea>
+                </label>
+                <label class="field">
+                  Zip/Postal Code <span class="required">*</span>
+                  <input
+                    name="postalCode"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="postal-code"
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    title="Enter a 6-digit Indian postal code"
+                    required
+                    placeholder="Enter Zip/Postal Code"
+                    [(ngModel)]="postalCode"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                </label>
+                <label class="field">
+                  Purpose of Donation
+                  <textarea
+                    name="purpose"
+                    rows="2"
+                    maxlength="300"
+                    placeholder="Enter Purpose of Donation"
+                    [(ngModel)]="purpose"
+                    [ngModelOptions]="{ standalone: true }"
+                  ></textarea>
+                </label>
+                <div class="field donation-captcha-field">
+                  <span>Captcha Code <span class="required">*</span></span>
+                  <output
+                    id="donation-checkout--donation-captcha-code"
+                    class="donation-captcha-code"
+                    aria-label="Demo captcha code"
+                    >{{ captchaCode() }}</output
+                  >
+                </div>
+                <label class="field">
+                  Enter Captcha <span class="required">*</span>
+                  <input
+                    id="donation-checkout--donation-captcha-input"
+                    name="captcha"
+                    type="text"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    maxlength="5"
+                    required
+                    placeholder="Enter Captcha Code"
+                    [(ngModel)]="captchaInput"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                </label>
+              </div>
+              <label class="donation-terms">
+                <input
+                  name="terms"
+                  type="checkbox"
+                  required
+                  [(ngModel)]="terms"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+                <span
+                  >I have read the <strong>Terms and Conditions</strong> and
+                  hereby agree to the same.</span
+                >
+              </label>
+              <p class="donation-checkout-demo-note">
+                Demo only. This form does not submit personal details, create a
+                donation slip, arrange services, or collect payment.
+              </p>
+              <p
+                class="donation-checkout-proceed-status"
+                id="donation-checkout--donation-details-status"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
+              <div class="donation-details-actions">
+                <button
+                  class="donation-details-back"
+                  id="donation-checkout--donation-details-back"
+                  type="button"
+                  (click)="setDonationStep(0)"
+                >
+                  Back
+                </button>
+                <button class="donation-checkout-proceed" type="submit">
+                  Proceed to Donate
+                </button>
+              </div>
+            </form>
+
+            <!-- Step 3: final review -->
+            <section
+              class="donation-checkout-section donation-final-review"
+              id="donation-checkout--donation-final-review"
+              aria-labelledby="donation-checkout--donation-final-review-title"
+              [hidden]="step() !== 2"
+            >
+              <div class="donation-checkout-section-heading">
+                <span class="donation-checkout-step" aria-hidden="true">03</span>
+                <div>
+                  <span class="donation-section-kicker">FINAL REVIEW</span>
+                  <h2 id="donation-checkout--donation-final-review-title">
+                    Review your <em>Donation.</em>
+                  </h2>
+                </div>
+              </div>
+              <dl class="donation-review-list">
+                <div>
+                  <dt>Seva</dt>
+                  <dd id="donation-checkout--review-seva-name">{{ cause.name }}</dd>
+                </div>
+                <div>
+                  <dt>Seva type</dt>
+                  <dd id="donation-checkout--review-seva-type">{{ sevaType }}</dd>
+                </div>
+                <div>
+                  <dt>Donation amount</dt>
+                  <dd id="donation-checkout--review-seva-amount">{{ amountText }}</dd>
+                </div>
+                <div class="donation-review-total">
+                  <dt>Illustrative total</dt>
+                  <dd id="donation-checkout--review-donation-total">
+                    {{ amountText }}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Name</dt>
+                  <dd id="donation-checkout--review-donor-name">{{ donorName }}</dd>
+                </div>
+                <div>
+                  <dt>Mobile</dt>
+                  <dd id="donation-checkout--review-donor-mobile">{{ donorPhone }}</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd id="donation-checkout--review-donor-email">{{ donorEmail }}</dd>
+                </div>
+                <div>
+                  <dt>Donation date</dt>
+                  <dd id="donation-checkout--review-donation-date">
+                    {{ donationDate | prettyDate }}
+                  </dd>
+                </div>
+                <div>
+                  <dt>PAN</dt>
+                  <dd id="donation-checkout--review-donor-pan">
+                    {{ panNumber.trim() || "Not provided" }}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Country</dt>
+                  <dd id="donation-checkout--review-donor-country">{{ country }}</dd>
+                </div>
+                <div>
+                  <dt>State</dt>
+                  <dd id="donation-checkout--review-donor-state">{{ state }}</dd>
+                </div>
+                <div>
+                  <dt>City</dt>
+                  <dd id="donation-checkout--review-donor-city">
+                    {{ city === "other" ? otherCity : city }}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Landmark</dt>
+                  <dd id="donation-checkout--review-donor-landmark">
+                    {{ landmark }}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Address</dt>
+                  <dd id="donation-checkout--review-donor-address">{{ address }}</dd>
+                </div>
+                <div>
+                  <dt>Zip/Postal code</dt>
+                  <dd id="donation-checkout--review-donor-postal-code">
+                    {{ postalCode }}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Purpose of donation</dt>
+                  <dd id="donation-checkout--review-donation-purpose">
+                    {{ purpose.trim() || "Not provided" }}
+                  </dd>
+                </div>
+              </dl>
+              <p class="donation-review-intro">
+                Review your donation details and illustrative amount before
+                continuing.
+              </p>
+              <p
+                class="donation-checkout-proceed-status"
+                id="donation-checkout--donation-review-status"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
+              <div class="donation-details-actions">
+                <button
+                  class="donation-details-back"
+                  id="donation-checkout--donation-review-back"
+                  type="button"
+                  (click)="setDonationStep(1)"
+                >
+                  Back
+                </button>
+                <button
+                  class="donation-checkout-proceed"
+                  id="donation-checkout--donation-review-confirm"
+                  type="button"
+                  (click)="setDonationStep(3)"
+                >
+                  Continue to payment
+                </button>
+              </div>
+            </section>
+
+            <!-- Step 4: payment -->
+            <section
+              class="donation-checkout-section donation-payment-step"
+              id="donation-checkout--donation-payment-step"
+              aria-labelledby="donation-checkout--donation-payment-title"
+              [hidden]="step() !== 3"
+            >
+              <div class="donation-checkout-section-heading">
+                <span class="donation-checkout-step" aria-hidden="true">04</span>
+                <div>
+                  <span class="donation-section-kicker">DEMO PAYMENT STEP</span>
+                  <h2 id="donation-checkout--donation-payment-title">
+                    Payment <em>method.</em>
+                  </h2>
+                </div>
+              </div>
+              <fieldset class="donation-payment-methods">
+                <legend>
+                  Choose a payment method
+                  <span>(demo only)</span>
+                </legend>
+                <label class="donation-payment-method">
+                  <input
+                    type="radio"
+                    name="donation-payment-method"
+                    value="upi"
+                    [(ngModel)]="paymentMethod"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                  <span>
+                    <strong>UPI</strong>
+                    <small>Method selection only; no app will open.</small>
+                  </span>
+                </label>
+                <label class="donation-payment-method">
+                  <input
+                    type="radio"
+                    name="donation-payment-method"
+                    value="card"
+                    [(ngModel)]="paymentMethod"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                  <span>
+                    <strong>Card</strong>
+                    <small>No card information is requested or stored.</small>
+                  </span>
+                </label>
+                <label class="donation-payment-method">
+                  <input
+                    type="radio"
+                    name="donation-payment-method"
+                    value="netbanking"
+                    [(ngModel)]="paymentMethod"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                  <span>
+                    <strong>Net Banking</strong>
+                    <small>No bank connection will be made.</small>
+                  </span>
+                </label>
+              </fieldset>
+              <p class="donation-payment-disclaimer">
+                This is a local demo request. No temple service or payment is
+                confirmed.
+              </p>
+              <p
+                class="donation-checkout-proceed-status"
+                id="donation-checkout--donation-payment-status"
+                role="status"
+                aria-live="polite"
+                [hidden]="!paymentStatus()"
+              >
+                {{ paymentStatus() }}
+              </p>
+              <a
+                class="text-link donation-profile-link"
+                routerLink="/profile"
+                fragment="profile--requests"
+                [hidden]="!paymentStatus()"
+                >View my donations <span>↗</span></a
+              >
+              <div class="donation-details-actions">
+                <button
+                  class="donation-details-back"
+                  id="donation-checkout--donation-payment-back"
+                  type="button"
+                  (click)="setDonationStep(2)"
+                >
+                  Back
+                </button>
+                <button
+                  class="donation-checkout-proceed donation-payment-save"
+                  id="donation-checkout--donation-payment-save"
+                  type="button"
+                  [disabled]="saving()"
+                  (click)="saveDonation()"
+                >
+                  Save request (no payment)
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <aside
+            class="donation-checkout-summary"
+            aria-labelledby="donation-checkout--donation-checkout-summary-title"
+          >
+            <span class="donation-section-kicker">YOUR SELECTION</span>
+            <div class="donation-checkout-summary-image">
+              <img
+                id="donation-checkout--checkout-seva-image"
+                [src]="cause.image"
+                [alt]="cause.alt_text ?? cause.name"
+              />
+            </div>
+            <span
+              class="donation-checkout-category"
+              id="donation-checkout--checkout-seva-category"
+            >
+              {{ cause.category }}
+            </span>
+            <h2 id="donation-checkout--donation-checkout-summary-title">
+              {{ cause.name }}
+            </h2>
+            <p id="donation-checkout--checkout-seva-description">
+              {{ cause.description }}
+            </p>
+            <dl class="donation-checkout-summary-lines">
+              <div>
+                <dt>Seva type</dt>
+                <dd id="donation-checkout--checkout-selected-type">{{ sevaType }}</dd>
+              </div>
+              <div>
+                <dt>Selected amount</dt>
+                <dd id="donation-checkout--checkout-selected-amount">
+                  {{ selectedAmountText() }}
+                </dd>
+              </div>
+            </dl>
+            <p class="donation-checkout-summary-note">
+              Your selected seva is shown for review. This demo does not collect
+              payments or arrange services.
+            </p>
+          </aside>
+        </div>
+      </section>
+    }

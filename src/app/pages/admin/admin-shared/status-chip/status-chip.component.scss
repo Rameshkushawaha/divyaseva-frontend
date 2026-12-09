@@ -1,0 +1,33 @@
+/* Status chips — tinted by semantic tone. */
+:host {
+  display: inline-block;
+}
+
+.chip {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.chip-good {
+  background: rgba(24, 105, 57, 0.12);
+  color: #186939;
+}
+
+.chip-warn {
+  background: rgba(183, 121, 6, 0.14);
+  color: #9a6a05;
+}
+
+.chip-bad {
+  background: rgba(134, 19, 31, 0.12);
+  color: #86131f;
+}
+
+.chip-neutral {
+  background: rgba(45, 34, 26, 0.08);
+  color: rgba(45, 34, 26, 0.72);
+}

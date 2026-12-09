@@ -1,0 +1,133 @@
+/* Staff Management — scoped admin styling on the shared palette. */
+
+:host {
+  display: block;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 27px;
+    line-height: 1.2;
+    color: #2d1a12;
+  }
+
+  .page-sub {
+    margin: 6px 0 0;
+    color: #8a7668;
+    font-size: 13.5px;
+  }
+}
+
+.head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-card {
+  background: #fffdf9;
+  border: 1px solid #efe4d3;
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 12px 34px rgba(66, 37, 18, 0.06);
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7a1f2b;
+  }
+}
+
+.form-card {
+  border-color: #ecd9a8;
+}
+
+.form-note {
+  margin: -6px 0 16px;
+  color: #8a7668;
+  font-size: 13px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  column-gap: 18px;
+}
+
+.form-actions {
+  margin-top: 4px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #efe4d3;
+  border-radius: 12px;
+  background: #fffdf9;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 820px;
+
+    th {
+      text-align: left;
+      padding: 11px 14px;
+      background: #f8efe2;
+      color: #6b5240;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-top: 1px solid #f2e8d8;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background: #fdf7ec;
+    }
+  }
+}
+
+.state-card {
+  padding: 34px 24px;
+  text-align: center;
+}
+
+.loading,
+.empty {
+  margin: 0;
+  color: #8a7668;
+  font-size: 13.5px;
+}
+
+.btn.danger {
+  color: #86131f;
+  border-color: #d9b3b8;
+
+  &:hover:not(:disabled) {
+    background: #fbeff0;
+  }
+}
+
+.nowrap {
+  white-space: nowrap;
+}

@@ -1,0 +1,348 @@
+<header class="ws-head">
+  <p class="eyebrow">Temple staff console</p>
+  <h1>Staff Workspace</h1>
+  <p class="ws-sub">Bookings and chadhava requests for your temple(s).</p>
+</header>
+
+<section class="ws-stats" aria-label="Workspace summary">
+  @for (card of statCards(); track card.key) {
+    <article class="ws-stat">
+      <span class="ws-stat-value">{{ card.value }}</span>
+      <span class="ws-stat-label">{{ card.label }}</span>
+    </article>
+  }
+</section>
+
+<div class="ws-toolbar">
+  <div class="ws-tabs" role="tablist" aria-label="Request queues">
+    <button
+      type="button"
+      role="tab"
+      class="ws-tab"
+      [class.active]="tab() === 'bookings'"
+      [attr.aria-selected]="tab() === 'bookings'"
+      (click)="setTab('bookings')"
+    >
+      Puja Bookings
+    </button>
+    <button
+      type="button"
+      role="tab"
+      class="ws-tab"
+      [class.active]="tab() === 'chadhava'"
+      [attr.aria-selected]="tab() === 'chadhava'"
+      (click)="setTab('chadhava')"
+    >
+      Chadhava Requests
+    </button>
+  </div>
+  <label class="field ws-filter">
+    <span>Status filter</span>
+    <select
+      [ngModel]="statusFilter()"
+      (ngModelChange)="onStatusFilterChange($event)"
+      [disabled]="loading() || busy()"
+    >
+      <option value="all">All statuses</option>
+      @for (option of statusOptions; track option) {
+        <option [value]="option">{{ option }}</option>
+      }
+    </select>
+  </label>
+</div>
+
+@if (loading()) {
+  <section class="ws-card">
+    <p class="ws-empty">Loading requests…</p>
+  </section>
+} @else if (tab() === "bookings") {
+  <section class="ws-card">
+    @if (bookings().length === 0) {
+      <p class="ws-empty">
+        No puja bookings to show here yet. New devotee bookings will appear in this queue.
+      </p>
+    } @else {
+      <div class="ws-table-wrap">
+        <table class="ws-table">
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Puja</th>
+              <th>Temple</th>
+              <th>Devotee Date</th>
+              <th>Devotees</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Ritual state</th>
+              <th>Pujari</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (b of bookings(); track b.id) {
+              @let next = nextPerformed(b);
+              <tr>
+                <td class="ws-strong">{{ b.reference_no }}</td>
+                <td>
+                  {{ b.puja_name }}
+                  <span class="ws-muted">{{ b.package_name }}</span>
+                </td>
+                <td>{{ b.temple_name }}</td>
+                <td>{{ b.preferred_date | prettyDate }}</td>
+                <td>{{ b.devotees }}</td>
+                <td class="ws-strong">{{ b.total_amount | rupees }}</td>
+                <td><app-status-chip [status]="b.status" /></td>
+                <td><app-status-chip [status]="b.performed_status" /></td>
+                <td>{{ b.assigned_pujari_name || "—" }}</td>
+                <td>
+                  <div class="ws-actions">
+                    @if (canManage() && b.performed_status === "unassigned") {
+                      <button
+                        type="button"
+                        class="btn ws-btn"
+                        [disabled]="busy()"
+                        (click)="startAssign(b)"
+                      >
+                        Assign Pujari
+                      </button>
+                    }
+                    @if (next) {
+                      <button
+                        type="button"
+                        class="btn btn-primary ws-btn"
+                        [disabled]="busy()"
+                        (click)="advancePerformance(b)"
+                      >
+                        Mark {{ performedLabel(next) }}
+                      </button>
+                    }
+                    @if (canManage() && b.status === "pending") {
+                      <button
+                        type="button"
+                        class="btn ws-btn"
+                        [disabled]="busy()"
+                        (click)="setStatus(b, 'confirmed')"
+                      >
+                        Confirm
+                      </button>
+                      <button
+                        type="button"
+                        class="btn ws-btn ws-btn-ghost"
+                        [disabled]="busy()"
+                        (click)="setStatus(b, 'cancelled')"
+                      >
+                        Cancel
+                      </button>
+                    }
+                    @if (canManage() && b.status === "confirmed" && b.performed_status === "completed") {
+                      <button
+                        type="button"
+                        class="btn btn-primary ws-btn"
+                        [disabled]="busy()"
+                        (click)="setStatus(b, 'completed')"
+                      >
+                        Complete
+                      </button>
+                    }
+                  </div>
+                </td>
+              </tr>
+              @if (assigningId() === b.id) {
+                <tr class="ws-assign-row">
+                  <td colspan="10">
+                    <div class="ws-assign">
+                      <div class="ws-assign-info">
+                        <strong>Assign a pujari</strong>
+                        <span>{{ b.puja_name }} · {{ b.temple_name }}</span>
+                      </div>
+                      <label class="field ws-assign-field">
+                        Pujari
+                        <select
+                          [ngModel]="chosenPujari()"
+                          (ngModelChange)="chosenPujari.set($event)"
+                          [disabled]="busy()"
+                        >
+                          <option value="" disabled>Choose a pujari…</option>
+                          @for (option of pujarisForTemple(b.temple_name); track option.userId) {
+                            <option [value]="option.userId">
+                              {{ option.fullName }}{{ option.specialization ? " — " + option.specialization : "" }}
+                            </option>
+                          } @empty {
+                            <option value="" disabled>No pujaris mapped to this temple yet</option>
+                          }
+                        </select>
+                      </label>
+                      <div class="ws-assign-actions">
+                        <button
+                          type="button"
+                          class="btn btn-primary ws-btn"
+                          [disabled]="busy() || !chosenPujari()"
+                          (click)="confirmAssign(b)"
+                        >
+                          Confirm
+                        </button>
+                        <button
+                          type="button"
+                          class="btn ws-btn ws-btn-ghost"
+                          [disabled]="busy()"
+                          (click)="cancelAssign()"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+} @else {
+  <section class="ws-card">
+    @if (chadhavaRequests().length === 0) {
+      <p class="ws-empty">
+        No chadhava requests to show here yet. Devotee offerings will appear in this queue.
+      </p>
+    } @else {
+      <div class="ws-table-wrap">
+        <table class="ws-table">
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Campaign</th>
+              <th>Temple</th>
+              <th>Devotee</th>
+              <th>Intention</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Ritual state</th>
+              <th>Pujari</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of chadhavaRequests(); track c.id) {
+              @let next = nextPerformed(c);
+              <tr>
+                <td class="ws-strong">{{ c.reference_no }}</td>
+                <td>{{ c.campaign_name }}</td>
+                <td>{{ c.temple_name }}</td>
+                <td>{{ c.devotee_name }}</td>
+                <td class="ws-intention">{{ c.intention || "—" }}</td>
+                <td>
+                  <span class="ws-strong">{{ c.total_amount | rupees }}</span>
+                  <span class="ws-muted">campaign {{ c.campaign_amount | rupees }}</span>
+                </td>
+                <td><app-status-chip [status]="c.status" /></td>
+                <td><app-status-chip [status]="c.performed_status" /></td>
+                <td>{{ c.assigned_pujari_name || "—" }}</td>
+                <td>
+                  <div class="ws-actions">
+                    @if (canManage() && c.performed_status === "unassigned") {
+                      <button
+                        type="button"
+                        class="btn ws-btn"
+                        [disabled]="busy()"
+                        (click)="startAssign(c)"
+                      >
+                        Assign Pujari
+                      </button>
+                    }
+                    @if (next) {
+                      <button
+                        type="button"
+                        class="btn btn-primary ws-btn"
+                        [disabled]="busy()"
+                        (click)="advancePerformance(c)"
+                      >
+                        Mark {{ performedLabel(next) }}
+                      </button>
+                    }
+                    @if (canManage() && c.status === "pending") {
+                      <button
+                        type="button"
+                        class="btn ws-btn"
+                        [disabled]="busy()"
+                        (click)="setStatus(c, 'confirmed')"
+                      >
+                        Confirm
+                      </button>
+                      <button
+                        type="button"
+                        class="btn ws-btn ws-btn-ghost"
+                        [disabled]="busy()"
+                        (click)="setStatus(c, 'cancelled')"
+                      >
+                        Cancel
+                      </button>
+                    }
+                    @if (canManage() && c.status === "confirmed" && c.performed_status === "completed") {
+                      <button
+                        type="button"
+                        class="btn btn-primary ws-btn"
+                        [disabled]="busy()"
+                        (click)="setStatus(c, 'completed')"
+                      >
+                        Complete
+                      </button>
+                    }
+                  </div>
+                </td>
+              </tr>
+              @if (assigningId() === c.id) {
+                <tr class="ws-assign-row">
+                  <td colspan="10">
+                    <div class="ws-assign">
+                      <div class="ws-assign-info">
+                        <strong>Assign a pujari</strong>
+                        <span>{{ c.campaign_name }} · {{ c.temple_name }}</span>
+                      </div>
+                      <label class="field ws-assign-field">
+                        Pujari
+                        <select
+                          [ngModel]="chosenPujari()"
+                          (ngModelChange)="chosenPujari.set($event)"
+                          [disabled]="busy()"
+                        >
+                          <option value="" disabled>Choose a pujari…</option>
+                          @for (option of pujarisForTemple(c.temple_name); track option.userId) {
+                            <option [value]="option.userId">
+                              {{ option.fullName }}{{ option.specialization ? " — " + option.specialization : "" }}
+                            </option>
+                          } @empty {
+                            <option value="" disabled>No pujaris mapped to this temple yet</option>
+                          }
+                        </select>
+                      </label>
+                      <div class="ws-assign-actions">
+                        <button
+                          type="button"
+                          class="btn btn-primary ws-btn"
+                          [disabled]="busy() || !chosenPujari()"
+                          (click)="confirmAssign(c)"
+                        >
+                          Confirm
+                        </button>
+                        <button
+                          type="button"
+                          class="btn ws-btn ws-btn-ghost"
+                          [disabled]="busy()"
+                          (click)="cancelAssign()"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+}

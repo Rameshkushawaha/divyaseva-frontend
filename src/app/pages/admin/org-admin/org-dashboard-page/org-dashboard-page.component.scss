@@ -1,0 +1,170 @@
+/* Organization Overview — scoped admin styling on the shared palette
+   (#faf6f0 canvas, #2d1a12 ink, #7a1f2b wine, #e9b949 gold). */
+
+:host {
+  display: block;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 27px;
+    line-height: 1.2;
+    color: #2d1a12;
+  }
+
+  .page-sub {
+    margin: 6px 0 0;
+    color: #8a7668;
+    font-size: 13.5px;
+  }
+}
+
+.head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-card {
+  background: #fffdf9;
+  border: 1px solid #efe4d3;
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 12px 34px rgba(66, 37, 18, 0.06);
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7a1f2b;
+  }
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+
+  &.stat-grid-two {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+.stat-card {
+  display: grid;
+  gap: 4px;
+  background: #faf3e8;
+  border: 1px solid #f0e3cd;
+  border-radius: 12px;
+  padding: 14px 16px;
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9b7654;
+  }
+
+  .stat-value {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 700;
+    color: #2d1a12;
+  }
+
+  &.stat-gold {
+    background: #fff6e0;
+    border-color: #ecd9a8;
+
+    .stat-value {
+      color: #7a1f2b;
+    }
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #efe4d3;
+  border-radius: 12px;
+  background: #fffdf9;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 680px;
+
+    th {
+      text-align: left;
+      padding: 11px 14px;
+      background: #f8efe2;
+      color: #6b5240;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-top: 1px solid #f2e8d8;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background: #fdf7ec;
+    }
+  }
+}
+
+.state-card {
+  padding: 34px 24px;
+  text-align: center;
+}
+
+.loading,
+.empty {
+  margin: 0;
+  color: #8a7668;
+  font-size: 13.5px;
+}
+
+.kind-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(122, 31, 43, 0.08);
+  color: #7a1f2b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mono {
+  font-family: "DM Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.muted {
+  color: #8a7668;
+}
+
+.nowrap {
+  white-space: nowrap;
+}

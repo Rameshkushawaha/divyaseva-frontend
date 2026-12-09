@@ -1,0 +1,14 @@
+/* The login card reuses the shared .puja-login-dialog styles from
+   src/styles.css; only the page frame is component-scoped here. */
+:host {
+  display: block;
+}
+
+.page-login-card {
+  margin: 0 auto;
+}
+
+a {
+  color: var(--wine, #7a1f2b);
+  font-weight: 600;
+}

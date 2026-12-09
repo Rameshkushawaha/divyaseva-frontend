@@ -1,0 +1,102 @@
+<app-site-header />
+<section class="feature-hero rashifal-hero">
+  <img
+    class="rashifal-hero-image"
+    src="assets/rashifal-hero-background.png"
+    alt=""
+    aria-hidden="true"
+    fetchpriority="high"
+  />
+  <div class="rashifal-hero-shade" aria-hidden="true"></div>
+  <div class="container">
+    <span class="eyebrow">TODAY’S GUIDANCE</span>
+    <h1>Daily Rashifal</h1>
+    <p>Thoughtful, illustrative readings for all twelve zodiac signs.</p>
+    <p id="rashifal--rashifal-date" class="eyebrow" aria-live="polite">
+      {{ dateLabel() }}
+    </p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <p class="demo-notice">
+      These sample readings are for demonstration only. They are not live
+      astrological guidance.
+    </p>
+    <div class="rashi-grid">
+      @for (sign of signs(); track sign.slug) {
+        <article class="rashi-card">
+          <span class="rashi-symbol">{{ sign.symbol }}</span>
+          <h2>{{ signName(sign) }}</h2>
+          <p>
+            {{ signText(sign) }}
+          </p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+<section
+  class="home-section home-reviews-section review-experience-section"
+  aria-labelledby="rashifal--rashifal-reviews-title"
+>
+  <div class="home-section-heading">
+    <span class="heading-flourish" aria-hidden="true"></span>
+    <div>
+      <h2 id="rashifal--rashifal-reviews-title">Reader Notes &amp; Ratings</h2>
+      <p>Sample feedback · demonstration only, not verified</p>
+    </div>
+    <span class="heading-flourish" aria-hidden="true"></span>
+  </div>
+  <div class="home-reviews">
+    @for (review of reviews(); track $index) {
+      <article>
+        <span
+          class="review-avatar"
+          [class]="'review-avatar review-avatar-' + avatarName($index)"
+          aria-hidden="true"
+        >
+          {{ initials(review.author_name) }}
+        </span>
+        <div>
+          <div
+            class="review-stars"
+            [attr.aria-label]="'Sample ' + review.rating + ' out of 5 stars'"
+          >
+            ★★★★★
+          </div>
+          <p>{{ review.comment }}</p>
+          <div class="review-meta">
+            <strong>{{ review.author_name }}</strong>
+            <small>{{ review.author_city }}</small>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+<section
+  class="home-section home-faq-section faq-experience-section"
+  id="rashifal--faq"
+  aria-labelledby="rashifal--faq-title"
+>
+  <div class="home-section-heading">
+    <span class="heading-flourish" aria-hidden="true"></span>
+    <div>
+      <h2 id="rashifal--faq-title">Frequently Asked Questions</h2>
+      <p>Answers about daily Rashifal readings</p>
+    </div>
+    <span class="heading-flourish" aria-hidden="true"></span>
+  </div>
+  <div class="home-faq-list">
+    @for (faq of faqs(); track $index) {
+      <details>
+        <summary>
+          <span>{{ $index + 1 }}. &nbsp;{{ faqLabel(faq.question) }}</span>
+          <span aria-hidden="true">+</span>
+        </summary>
+        <p>{{ faq.answer }}</p>
+      </details>
+    }
+  </div>
+</section>

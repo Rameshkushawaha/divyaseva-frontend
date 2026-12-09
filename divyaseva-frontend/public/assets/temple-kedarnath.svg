@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 820">
+ <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e4e9e4"/><stop offset="1" stop-color="#fff4df"/></linearGradient><linearGradient id="wall" x2="1" y2="1"><stop stop-color="#79929a"/><stop offset="1" stop-color="#4b6767"/></linearGradient><linearGradient id="lake" x2="0" y2="1"><stop stop-color="#bdc4b3"/><stop offset="1" stop-color="#d6ccaa"/></linearGradient></defs>
+ <rect width="1100" height="820" fill="url(#sky)"/><circle cx="850" cy="174" r="98" fill="#ffefcc" opacity=".72"/>
+ <path d="M0 425q150-84 309-10t315-19 476 21v403H0Z" fill="#d0d8cf" opacity=".64"/>
+ <path d="M0 550q210-72 460-8t640-20v298H0Z" fill="#79929a" opacity=".12"/>
+ <path d="M0 655q400-35 1100 0v165H0Z" fill="url(#lake)"/>
+ <g fill="url(#wall)" stroke="#4b6767" stroke-width="4">
+ <rect x="235" y="437" width="630" height="186" rx="3"/>
+ <rect x="199" y="607" width="710" height="38"/><rect x="169" y="640" width="770" height="22"/>
+ <path d="M412 449V336h276v113Z"/>
+ <path d="M464 336 485 214h130l21 122Z"/><path d="M485 214 516 147h68l31 67Z"/>
+ <path d="M517 147 535 103h29l20 44Z"/><path d="M538 100V73h24v27Z"/><path d="M550 74V56" fill="none" stroke="#4b6767" stroke-width="8"/>
+ <path d="M475 265h150M468 296h164M498 188h105M523 148h54M425 372h249M435 409h229" fill="none" stroke="#d0d8cf" stroke-width="12"/>
+ <path d="M274 438 292 348h70l18 90Z"/><path d="M300 347 317 292h20l18 55Z"/>
+ <path d="M724 438 741 348h71l17 90Z"/><path d="M749 347 764 292h23l16 55Z"/>
+ </g>
+ <g stroke="#d0d8cf" stroke-width="8" opacity=".78"><path d="M270 471h560M270 507h560M270 543h560M270 579h560"/></g>
+ <g fill="#4b6767" opacity=".9"><path d="M503 622V516a47 47 0 0 1 94 0v106Z"/><path d="M329 615V529a31 31 0 0 1 62 0v86Z"/><path d="M707 615V529a31 31 0 0 1 62 0v86Z"/></g>
+ <path d="M0 696q182-33 355 0t379-5 366 0" stroke="#ffffff" stroke-width="8" opacity=".3" fill="none"/>
+ <g fill="#4b6767" opacity=".32"><path d="M108 617q-14-72 27-102 43 44 24 102Z"/><path d="M950 615q-11-90 35-116 33 56 20 116Z"/></g>
+ </svg>

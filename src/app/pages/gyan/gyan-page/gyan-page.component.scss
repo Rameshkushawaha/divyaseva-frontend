@@ -1,0 +1,24 @@
+/* Glue: the shell wraps page sections in the component host, so the
+   body[data-page] "main > section" rules are re-applied here. */
+:host {
+  display: block;
+}
+:host > section {
+  padding: clamp(56px, 1vw, 80px) clamp(24px, 6vw, 88px) !important;
+}
+:host > section.gyan-section {
+  margin-block: 0;
+  padding: clamp(0px, 1vw, 0px) 0 !important;
+}
+:host > section.gyan-spotlight {
+  box-sizing: border-box;
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 22px 0 !important;
+}
+@media (max-width: 650px) {
+  :host > section.gyan-spotlight {
+    width: calc(100% - 32px);
+    padding: 20px 0 !important;
+  }
+}

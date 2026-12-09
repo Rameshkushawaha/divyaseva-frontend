@@ -1,0 +1,182 @@
+<header class="page-head">
+  <div>
+    <h1>Users &amp; Roles</h1>
+    <p>
+      Every account on the platform. Create super admins and devotees, switch accounts on or
+      off, and grant or revoke the scoped staff roles that reach into organizations and temples.
+    </p>
+  </div>
+  <button class="btn btn-primary btn-small" type="button" (click)="toggleCreate()">
+    {{ showCreate() ? "Close form" : "+ Create user" }}
+  </button>
+</header>
+
+<section class="admin-card toolbar-card">
+  <div class="toolbar">
+    <label class="field grow">Search
+      <input
+        type="search"
+        name="userSearch"
+        [(ngModel)]="q"
+        (keyup.enter)="applyFilters()"
+        placeholder="Name, phone or email…"
+      />
+    </label>
+    <label class="field">Role
+      <select name="roleFilter" [(ngModel)]="role">
+        <option value="all">All roles</option>
+        <option value="devotee">Devotees</option>
+        <option value="super_admin">Super admins</option>
+      </select>
+    </label>
+    <button class="btn btn-primary btn-small" type="button" (click)="applyFilters()" [disabled]="loading()">
+      Apply
+    </button>
+    <button class="btn btn-outline btn-small" type="button" (click)="resetFilters()">Reset</button>
+  </div>
+</section>
+
+@if (showCreate()) {
+  <section class="admin-card admin-section form-card">
+    <h2 class="section-title">Create user</h2>
+    <p class="section-sub">
+      Platform-level accounts only. Staff roles (temple_manager, pujari, org_admin) are granted
+      per user with the "Grant role" panel below.
+    </p>
+    <form class="form-grid" (submit)="$event.preventDefault(); createUser()">
+      <label class="field">Full name <span class="required">*</span><input type="text" name="fullName" [(ngModel)]="createForm.fullName" /></label>
+      <label class="field">Phone <span class="required">*</span> <span class="optional">(10 digits)</span><input type="tel" name="phone" maxlength="10" [(ngModel)]="createForm.phone" placeholder="9876543210" /></label>
+      <label class="field">Email <span class="optional">(optional)</span><input type="email" name="email" [(ngModel)]="createForm.email" /></label>
+      <label class="field">Role
+        <select name="newRole" [(ngModel)]="createForm.role">
+          <option value="devotee">devotee</option>
+          <option value="super_admin">super_admin</option>
+        </select>
+      </label>
+      <label class="field form-wide">Password <span class="optional">(optional, min 8 characters — set only for super admins; leave empty for devotees)</span>
+        <input type="password" name="newPassword" autocomplete="new-password" [(ngModel)]="createForm.password" />
+      </label>
+      <div class="form-actions form-wide">
+        <button class="btn btn-primary btn-small" type="submit" [disabled]="saving()">
+          {{ saving() ? "Creating…" : "Create user" }}
+        </button>
+        <button class="btn btn-outline btn-small" type="button" (click)="toggleCreate()">Cancel</button>
+      </div>
+    </form>
+  </section>
+}
+
+<section class="admin-card">
+  @if (loading()) {
+    <p class="state-note">Loading users…</p>
+  } @else if (!users().length) {
+    <p class="state-note">No users match these filters.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Scopes</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users(); track user.id) {
+            <tr>
+              <td><span class="cell-main">{{ user.fullName }}</span></td>
+              <td>{{ user.phone }}</td>
+              <td>{{ user.email || "—" }}</td>
+              <td><app-status-chip [status]="user.role" /></td>
+              <td><app-status-chip [status]="user.isActive ? 'active' : 'inactive'" /></td>
+              <td class="scopes-cell" [title]="scopeSummary(user)">{{ scopeSummary(user) }}</td>
+              <td class="actions">
+                <button class="btn btn-outline btn-small" type="button" [disabled]="busy()" (click)="toggleActive(user)">
+                  {{ user.isActive ? "Deactivate" : "Activate" }}
+                </button>
+                <button class="btn btn-outline btn-small btn-quiet" type="button" [disabled]="grantBusy()" (click)="openGrant(user)">
+                  {{ grantFor() === user.id ? "Close panel" : "Grant role" }}
+                </button>
+              </td>
+            </tr>
+            @if (grantFor() === user.id) {
+              <tr class="grant-row">
+                <td colspan="7">
+                  <div class="grant-grid">
+                    <div class="grant-form">
+                      <h3>Grant a scoped role</h3>
+                      <div class="grant-fields">
+                        <label class="field">Role
+                          <select name="grantRole" [ngModel]="grantRoleField" (ngModelChange)="onGrantRoleChange($event)">
+                            <option value="org_admin">org_admin — whole organization</option>
+                            <option value="temple_manager">temple_manager — one temple</option>
+                            <option value="pujari">pujari — one temple</option>
+                          </select>
+                        </label>
+                        <label class="field">Organization
+                          <select name="grantOrg" [ngModel]="grantOrgId" (ngModelChange)="onGrantOrgChange($event)">
+                            <option value="">Select organization…</option>
+                            @for (org of orgs(); track org.id) {
+                              <option [value]="org.id">{{ org.name }}</option>
+                            }
+                          </select>
+                        </label>
+                        <label class="field">Temple
+                          {{ grantRoleField === "org_admin" ? "(not needed for org_admin)" : "(required for temple roles)" }}
+                          <select
+                            name="grantTemple"
+                            [ngModel]="grantTempleId"
+                            (ngModelChange)="grantTempleId = $event"
+                            [disabled]="grantRoleField === 'org_admin'"
+                          >
+                            <option value="">—</option>
+                            @for (temple of grantTempleOptions(); track temple.id) {
+                              <option [value]="temple.id">{{ temple.name }}</option>
+                            }
+                          </select>
+                        </label>
+                        <button class="btn btn-primary btn-small" type="button" (click)="submitGrant(user)" [disabled]="grantBusy()">
+                          {{ grantBusy() ? "Granting…" : "Grant role" }}
+                        </button>
+                      </div>
+                      <p class="hint">
+                        org_admin covers every temple of the organization; temple_manager and
+                        pujari must be scoped to exactly one temple.
+                      </p>
+                    </div>
+                    <div class="grant-scopes">
+                      <h3>Current scopes</h3>
+                      @if (!user.scopes.length) {
+                        <p class="hint">No scoped roles yet.</p>
+                      }
+                      @for (scope of user.scopes; track $index) {
+                        <div class="scope-row">
+                          <span class="scope-name">
+                            <strong>{{ scope.role }}</strong> &#64;
+                            {{ scope.templeName || scope.orgName || truncate(scope.templeId || scope.orgId) }}
+                          </span>
+                          <button
+                            class="btn btn-outline btn-small btn-quiet"
+                            type="button"
+                            [disabled]="grantBusy()"
+                            (click)="revokeScope(user, scope)"
+                          >
+                            Revoke role
+                          </button>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

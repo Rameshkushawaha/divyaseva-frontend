@@ -1,0 +1,271 @@
+/* Staff Workspace — page-scoped styling on the admin ivory palette
+   (#faf6f0 background, #2d1a12 ink, #7a1f2b wine, #e9b949 gold come
+   from the shared admin shell / global tokens). */
+
+:host {
+  display: block;
+}
+
+/* ------------------------------- heading ------------------------------ */
+
+.ws-head {
+  margin-bottom: 26px;
+
+  h1 {
+    margin: 10px 0 6px;
+    font-family: var(--serif);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 600;
+    color: #2d1a12;
+  }
+}
+
+.ws-sub {
+  margin: 0;
+  font-size: 14.5px;
+  color: #7c6f63;
+}
+
+/* ------------------------------ stat cards ---------------------------- */
+
+.ws-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.ws-stat {
+  display: grid;
+  gap: 4px;
+  background: #fff;
+  border: 1px solid #e9e1d4;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 10px 26px rgba(66, 37, 18, 0.06);
+}
+
+.ws-stat-value {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: #7a1f2b;
+}
+
+.ws-stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a7d6f;
+}
+
+/* --------------------------- tabs + filter ---------------------------- */
+
+.ws-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.ws-tabs {
+  display: inline-flex;
+  gap: 4px;
+  background: #fff;
+  border: 1px solid #e9e1d4;
+  border-radius: 12px;
+  padding: 5px;
+}
+
+.ws-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6f6255;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    color: #2d1a12;
+  }
+
+  &.active {
+    background: #7a1f2b;
+    color: #fff;
+  }
+}
+
+.ws-filter {
+  margin-bottom: 0;
+  min-width: 210px;
+
+  span {
+    display: block;
+    margin-bottom: 6px;
+  }
+}
+
+/* ------------------------------ card/table ---------------------------- */
+
+.ws-card {
+  background: #fff;
+  border: 1px solid #e9e1d4;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 10px 26px rgba(66, 37, 18, 0.05);
+}
+
+.ws-empty {
+  margin: 0;
+  padding: 46px 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #8a7d6f;
+}
+
+.ws-table-wrap {
+  overflow-x: auto;
+}
+
+.ws-table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8a7d6f;
+    background: #faf5ec;
+    border-bottom: 1px solid #e9e1d4;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #f0e8db;
+    vertical-align: top;
+    font-size: 13.5px;
+    color: #3d2f26;
+  }
+
+  tbody tr:not(.ws-assign-row):hover td {
+    background: #fdf9f2;
+  }
+}
+
+.ws-strong {
+  font-weight: 700;
+  color: #2d1a12;
+}
+
+td .ws-strong,
+td .ws-muted {
+  display: block;
+}
+
+.ws-muted {
+  font-size: 11.5px;
+  color: #9b8d7e;
+  margin-top: 3px;
+}
+
+.ws-intention {
+  max-width: 220px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ------------------------------- actions ------------------------------ */
+
+.ws-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ws-btn {
+  min-height: 32px;
+  padding: 6px 11px;
+  font-size: 11.5px;
+  border-radius: 7px;
+  gap: 0;
+}
+
+.ws-btn-ghost {
+  color: #7a1f2b;
+  background: transparent;
+  border-color: #d8c8bb;
+
+  &:hover:not(:disabled) {
+    background: #fcf3ee;
+    box-shadow: none;
+  }
+}
+
+/* --------------------------- assign panel ----------------------------- */
+
+.ws-assign-row td {
+  background: #fbf4e7;
+  border-bottom: 1px solid #e9dfcc;
+}
+
+.ws-assign {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 4px 2px;
+}
+
+.ws-assign-info {
+  display: grid;
+  gap: 3px;
+  min-width: 200px;
+
+  strong {
+    font-size: 13px;
+    color: #2d1a12;
+  }
+
+  span {
+    font-size: 12px;
+    color: #8a7d6f;
+  }
+}
+
+.ws-assign-field {
+  margin-bottom: 0;
+  flex: 0 1 320px;
+}
+
+.ws-assign-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ----------------------------- responsive ----------------------------- */
+
+@media (max-width: 720px) {
+  .ws-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ws-filter {
+    min-width: 0;
+    width: 100%;
+  }
+}

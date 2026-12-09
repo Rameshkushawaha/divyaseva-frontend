@@ -1,0 +1,294 @@
+<app-site-header />
+<section class="profile-top">
+  <div class="container profile-heading">
+    <div>
+      <span class="eyebrow">YOUR PERSONAL SANCTUARY</span>
+      <h1>A place for your <em>prayers.</em></h1>
+      <p>
+        Keep your intentions, demo bookings, and offering requests
+        together.
+      </p>
+    </div>
+    <div class="profile-symbol">ॐ</div>
+  </div>
+</section>
+<section class="section profile-section">
+  <div class="container">
+    @if (!auth.isLoggedIn()) {
+      <div class="profile-login" id="profile--profile-login">
+        <div class="login-intro">
+          <div class="login-mark">
+            <svg class="icon" aria-hidden="true">
+              <use href="assets/icons.svg#user"></use>
+            </svg>
+          </div>
+          <span class="eyebrow">WELCOME</span>
+          <h2>Make this space <em>yours.</em></h2>
+          <p>
+            Log in with your name and mobile number to access your profile,
+            bookings, offering requests and donation intentions.
+          </p>
+        </div>
+        <div id="profile--profile-form" class="login-form">
+          <a routerLink="/login" class="btn btn-primary btn-block">
+            Login to continue
+            <svg class="icon" aria-hidden="true">
+              <use href="assets/icons.svg#arrow-right"></use>
+            </svg>
+          </a>
+          <p>Demo only — no SMS is sent; a sample OTP appears on screen.</p>
+        </div>
+      </div>
+    } @else {
+      <div id="profile--profile-dashboard">
+        <div class="profile-welcome">
+          <div id="profile--profile-overview">
+            <h2>
+              Hello,
+              <em id="profile--profile-greeting">{{
+                auth.user()?.fullName || "Devotee"
+              }}</em>
+            </h2>
+            <p>Welcome to Divya Seva</p>
+            <p id="profile--profile-email-display">
+              {{ auth.user()?.email || auth.user()?.phone || "" }}
+            </p>
+          </div>
+          <button
+            id="profile--profile-logout"
+            type="button"
+            class="btn btn-outline btn-small"
+            (click)="logout()"
+          >
+            Log out
+          </button>
+        </div>
+        <div class="stat-grid profile-stat-grid">
+          <article class="stat-card">
+            <span aria-hidden="true">
+              <svg class="icon">
+                <use href="assets/icons.svg#calendar"></use>
+              </svg>
+            </span>
+            <strong id="profile--profile-booking-count">
+              {{ bookings().length }}
+            </strong>
+            <small>Puja bookings</small>
+          </article>
+          <article class="stat-card">
+            <span aria-hidden="true">
+              <svg class="icon">
+                <use href="assets/icons.svg#flower"></use>
+              </svg>
+            </span>
+            <strong id="profile--profile-offering-count">
+              {{ chadhavaRequests().length }}
+            </strong>
+            <small>Offering requests</small>
+          </article>
+          <article class="stat-card">
+            <span aria-hidden="true">
+              <svg class="icon">
+                <use href="assets/icons.svg#heart"></use>
+              </svg>
+            </span>
+            <strong id="profile--profile-donation-count">
+              {{ donations().length }}
+            </strong>
+            <small>Donation intentions</small>
+          </article>
+          <article class="stat-card">
+            <span aria-hidden="true">
+              <svg class="icon">
+                <use href="assets/icons.svg#sparkles"></use>
+              </svg>
+            </span>
+            <strong id="profile--profile-total-count">
+              {{ allRequests().length }}
+            </strong>
+            <small>Total intentions</small>
+          </article>
+        </div>
+        <section
+          class="profile-account-section"
+          aria-labelledby="profile--profile-details-title"
+        >
+          <div class="profile-account-heading">
+            <h2 id="profile--profile-details-title">My Profile</h2>
+            <p>Keep your contact and personal details up to date.</p>
+          </div>
+          <form
+            id="profile--profile-details-form"
+            class="profile-details-form"
+            (ngSubmit)="saveDetails()"
+          >
+            <fieldset class="profile-contact-fields">
+              <legend>Contact Information</legend>
+              <label class="field" for="profile--profile-details-phone">
+                Mobile number
+                <input
+                  id="profile--profile-details-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  inputmode="numeric"
+                  pattern="[0-9]{10}"
+                  maxlength="10"
+                  title="Enter a 10-digit mobile number"
+                  placeholder="10-digit mobile number"
+                  [(ngModel)]="detailsPhone"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+              </label>
+              <label class="field" for="profile--profile-details-email">
+                Email address
+                <input
+                  id="profile--profile-details-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="120"
+                  placeholder="you@example.com"
+                  [(ngModel)]="detailsEmail"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+              </label>
+            </fieldset>
+            <div class="profile-personal-fields">
+              <label class="field" for="profile--profile-details-name">
+                Name
+                <input
+                  id="profile--profile-details-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="80"
+                  required
+                  [(ngModel)]="detailsName"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+              </label>
+              <label class="field" for="profile--profile-details-gender">
+                Gender
+                <select
+                  id="profile--profile-details-gender"
+                  name="gender"
+                  [(ngModel)]="detailsGender"
+                  [ngModelOptions]="{ standalone: true }"
+                >
+                  <option value="">Select gender</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+              <label class="field" for="profile--profile-details-birth-date">
+                Date of Birth
+                <input
+                  id="profile--profile-details-birth-date"
+                  name="birthDate"
+                  type="date"
+                  autocomplete="bday"
+                  [(ngModel)]="detailsBirthDate"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+              </label>
+              <label class="field" for="profile--profile-details-birthplace">
+                Birthplace
+                <input
+                  id="profile--profile-details-birthplace"
+                  name="birthplace"
+                  type="text"
+                  autocomplete="off"
+                  maxlength="120"
+                  placeholder="City, State"
+                  [(ngModel)]="detailsBirthplace"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+              </label>
+            </div>
+            <button class="btn btn-primary btn-small" type="submit">
+              Save Profile
+            </button>
+          </form>
+        </section>
+
+        <section
+          class="profile-requests"
+          id="profile--requests"
+          aria-labelledby="profile--booking-history-title"
+        >
+          <div class="section-top">
+            <div>
+              <span class="eyebrow">YOUR ACTIVITY</span>
+              <h2 id="profile--booking-history-title">
+                Booking <em>History</em>
+              </h2>
+            </div>
+          </div>
+          <div class="profile-tabs">
+            @for (option of tabs; track option.value) {
+              <button
+                class="chip"
+                type="button"
+                [attr.data-request-tab]="option.value"
+                [class.active]="tab() === option.value"
+                [attr.aria-pressed]="tab() === option.value"
+                (click)="setTab(option.value)"
+              >
+                {{ option.label }}
+              </button>
+            }
+          </div>
+          <section
+            class="profile-account-section profile-payment-history"
+            aria-labelledby="profile--payment-history-title"
+          >
+            <div class="profile-account-heading">
+              <h2 id="profile--payment-history-title">Payment History</h2>
+              <p>Payments are not processed or collected in this demo.</p>
+            </div>
+            <div
+              class="profile-payment-empty"
+              id="profile--payment-history-empty"
+            >
+              <svg class="icon" aria-hidden="true">
+                <use href="assets/icons.svg#receipt"></use>
+              </svg>
+              <p>No payment records yet.</p>
+            </div>
+          </section>
+          <div id="profile--request-list" class="request-list">
+            @for (row of visibleRequests(); track row.reference + row.type) {
+              <article class="request-row">
+                <span class="request-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use [attr.href]="'assets/icons.svg#' + row.icon"></use>
+                  </svg>
+                </span>
+                <div>
+                  <strong>{{ row.label }}</strong>
+                  <p>{{ row.detail }} · {{ row.reference }}</p>
+                </div>
+                <div class="request-side">
+                  <strong>{{ row.total | rupees }}</strong>
+                  <small>{{ row.when | prettyDate }} · Demo saved</small>
+                </div>
+              </article>
+            }
+          </div>
+          <div
+            id="profile--request-empty"
+            class="empty-state"
+            [hidden]="visibleRequests().length > 0"
+          >
+            <div class="empty-flower">✿</div>
+            <h3>Your journey begins with a prayer.</h3>
+            <p>Explore meaningful rituals and save your first request.</p>
+            <a routerLink="/puja" class="btn btn-primary">Explore pujas</a>
+          </div>
+        </section>
+      </div>
+    }
+  </div>
+</section>

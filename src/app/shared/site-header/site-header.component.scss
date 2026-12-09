@@ -1,0 +1,29 @@
+.home-main-nav a.active {
+  color: var(--wine);
+}
+
+/* Role entry point ("Workspace" / "Admin" / "Super Admin") in the
+   header actions — kept subtle so the donor-facing design stays intact. */
+.home-nav-staff {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border: 1.5px solid var(--wine, #7a1f2b);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wine, #7a1f2b);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-nav-staff:hover {
+  background: var(--wine, #7a1f2b);
+  color: #fff;
+}
+
+@media (max-width: 720px) {
+  .home-nav-staff {
+    display: none;
+  }
+}

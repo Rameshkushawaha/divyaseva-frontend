@@ -1,0 +1,58 @@
+<app-site-header />
+<section class="feature-hero">
+  <div class="container">
+    <span class="eyebrow">WE’RE HERE TO HELP</span>
+    <h1>Contact DivyaSeva</h1>
+    <p>Share a question or feedback about this website.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container contact-layout">
+    <div class="contact-card">
+      <h2>Send a message</h2>
+      <form class="contact-form" (ngSubmit)="submit()" #contactForm="ngForm">
+        <label class="field"
+          >Name<input
+            name="name"
+            type="text"
+            autocomplete="name"
+            maxlength="80"
+            required
+            [(ngModel)]="name"
+            placeholder="Your full name"
+        /></label>
+        <label class="field"
+          >Email address<input
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="120"
+            required
+            [(ngModel)]="email"
+            placeholder="you@example.com"
+        /></label>
+        <label class="field"
+          >Message<textarea
+            name="message"
+            maxlength="1000"
+            required
+            [(ngModel)]="message"
+            placeholder="How can we help?"
+          ></textarea>
+        </label>
+        <button class="btn btn-primary" type="submit" [disabled]="submitting()">
+          Send message
+        </button>
+        <p class="contact-status" aria-live="polite">{{ status() }}</p>
+      </form>
+    </div>
+    <aside class="contact-aside">
+      <h2>What happens next?</h2>
+      <p>
+        Your message is delivered to the DivyaSeva team and saved securely
+        for a reply. Please do not enter sensitive personal information
+        such as card numbers or passwords.
+      </p>
+    </aside>
+  </div>
+</section>

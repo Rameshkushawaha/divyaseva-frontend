@@ -1,0 +1,208 @@
+
+    <app-site-header />
+    <section class="booking-top">
+      <div class="container">
+        <span class="eyebrow">YOUR SACRED INTENTION</span>
+        <h1>Fill your <em>details.</em></h1>
+        <p>Share the participant and contact details for your selected puja.</p>
+        <div
+          class="booking-progress booking-progress-four"
+          aria-label="Booking steps"
+        >
+          <span><b>1</b> Additional services</span><i></i
+          ><span class="active" aria-current="step"
+            ><b>2</b> Fill details</span
+          ><i></i><span><b>3</b> Final review</span><i></i
+          ><span><b>4</b> Payment</span>
+        </div>
+      </div>
+    </section>
+    <section class="section fill-details-section">
+      <div class="container fill-details-grid">
+        <form
+          class="form-card fill-details-form"
+          id="fill-details-form"
+          (ngSubmit)="submitDetails()"
+        >
+          <div class="form-section-title">
+            <span class="form-step">02</span>
+            <div>
+              <span class="eyebrow">PUJA PARTICIPANTS</span>
+              <h2>Participant <em>details.</em></h2>
+            </div>
+          </div>
+          <div class="form-two">
+            <label class="field"
+              >WhatsApp Number <span class="required">*</span>
+              <input
+                name="whatsapp"
+                id="fill-details-whatsapp"
+                type="tel"
+                autocomplete="tel"
+                inputmode="numeric"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                title="Enter a 10-digit WhatsApp number"
+                required
+                placeholder="10-digit WhatsApp number"
+                [(ngModel)]="whatsapp"
+                [ngModelOptions]="{ standalone: true }"
+            /></label>
+            <label class="field"
+              >Calling Number <span class="required">*</span>
+              <input
+                name="callingNumber"
+                id="fill-details-calling"
+                type="tel"
+                autocomplete="tel"
+                inputmode="numeric"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                title="Enter a 10-digit calling number"
+                required
+                placeholder="10-digit calling number"
+                [(ngModel)]="callingNumber"
+                [ngModelOptions]="{ standalone: true }"
+            /></label>
+          </div>
+          <label class="field"
+            >Name(s) of the Member(s) Participating in the Puja
+            <span class="required">*</span>
+            <textarea
+              name="participants"
+              id="fill-details-participants"
+              rows="3"
+              maxlength="500"
+              required
+              placeholder="Enter the names of all participating members"
+              [(ngModel)]="participants"
+              [ngModelOptions]="{ standalone: true }"
+            ></textarea>
+          </label>
+          <label class="field"
+            >Participant’s Gotra <span class="optional">(optional)</span>
+            <input
+              name="gotra"
+              id="fill-details-gotra"
+              type="text"
+              maxlength="100"
+              placeholder="Enter gotra, if known"
+              [(ngModel)]="gotra"
+              [ngModelOptions]="{ standalone: true }"
+          /></label>
+          <fieldset class="aashirwad-field">
+            <legend>
+              Would you like to receive the Aashirwad Box?
+              <span class="required">*</span>
+            </legend>
+            <div class="aashirwad-options">
+              <label
+                ><input
+                  type="radio"
+                  name="aashirwadBox"
+                  value="yes"
+                  required
+                  [(ngModel)]="aashirwadBox"
+                  [ngModelOptions]="{ standalone: true }"
+                /><span>Yes</span></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="aashirwadBox"
+                  value="no"
+                  required
+                  [(ngModel)]="aashirwadBox"
+                  [ngModelOptions]="{ standalone: true }"
+                /><span>No</span></label
+              >
+            </div>
+          </fieldset>
+          <p class="fill-details-disclaimer">
+            This is a demo request. No temple service, delivery, or payment is
+            confirmed.
+          </p>
+          <button
+            class="btn btn-primary btn-large btn-block"
+            id="fill-details-submit"
+            type="submit"
+          >
+            Proceed to Book<svg class="icon" aria-hidden="true">
+              <use href="assets/icons.svg#arrow-right"></use>
+            </svg>
+          </button>
+          <p
+            class="fill-details-status"
+            id="fill-details-status"
+            role="status"
+            aria-live="polite"
+          >
+            {{ status() }}
+          </p>
+        </form>
+        <aside class="booking-summary fill-details-summary" aria-label="Puja bill details">
+          <div class="summary-art">
+            <img
+              id="fill-details-image"
+              [src]="puja()?.detail_image || puja()?.image || 'assets/ritual-diya.svg'"
+              [alt]="puja()?.name || 'Selected puja illustration'"
+            />
+          </div>
+          <div class="summary-content">
+            <span class="eyebrow">YOUR SELECTION</span>
+            <h3 id="fill-details-title">{{ puja()?.name || "Selected puja" }}</h3>
+            <p id="fill-details-description">{{ puja()?.description }}</p>
+            <div class="summary-lines">
+              <div>
+                <span>Puja Dakshina</span
+                ><strong id="fill-details-puja-total">{{ pujaTotal() | rupees }}</strong>
+              </div>
+              <div>
+                <span>Devotees</span
+                ><strong id="fill-details-devotees">{{ checkout()?.devotees || 1 }}</strong>
+              </div>
+              <div>
+                <span>Package</span
+                ><strong id="fill-details-package">{{ packageName() }}</strong>
+              </div>
+            </div>
+            <div
+              class="summary-additional"
+              id="fill-details-offerings"
+              [hidden]="selectedAddons().length === 0"
+            >
+              <h4>Additional Services</h4>
+              <div
+                class="summary-additional-items"
+                id="fill-details-offerings-list"
+              >
+                @for (entry of selectedAddons(); track entry.offer.slug) {
+                  <div>
+                    <span>{{ entry.offer.name }} × {{ entry.quantity }}</span
+                    ><strong>{{ entry.offer.price * entry.quantity | rupees }}</strong>
+                  </div>
+                }
+              </div>
+              <div class="summary-additional-total">
+                <span>Offerings total</span
+                ><strong id="fill-details-offerings-total">{{ offeringsTotal() | rupees }}</strong>
+              </div>
+            </div>
+            <div class="summary-total">
+              <span>Total Dakshina</span
+              ><strong id="fill-details-grand-total">{{ grandTotal() | rupees }}</strong>
+            </div>
+            <p class="summary-disclaimer">
+              Amounts are illustrative estimates for this demo only.
+            </p>
+            <a
+              class="fill-details-back"
+              id="fill-details-back"
+              [routerLink]="['/book-puja']"
+              [queryParams]="backQueryParams()"
+              >← Back to additional services</a
+            >
+          </div>
+        </aside>
+      </div>
+    </section>

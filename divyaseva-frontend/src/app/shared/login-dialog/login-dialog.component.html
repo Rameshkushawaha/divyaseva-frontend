@@ -1,0 +1,107 @@
+<div
+      class="puja-login-backdrop"
+      [hidden]="!login.isOpen()"
+      (click)="onBackdrop($event)"
+    >
+      <div
+        class="puja-login-dialog"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-labelledby]="'login-title'"
+      >
+        <button
+          class="puja-login-close"
+          type="button"
+          aria-label="Close login form"
+          (click)="login.close(null)"
+        >
+          ×
+        </button>
+
+        @if (login.step() === "details") {
+          <span class="eyebrow"
+            ><span class="eyebrow-line"></span>{{ login.flowLabel() }}</span
+          >
+          <h2 id="login-title">{{ login.flowTitle() }}</h2>
+          @if (login.selection()) {
+            <p class="puja-login-selection">{{ login.selection() }}</p>
+          }
+          <form (ngSubmit)="submitDetails()" #detailsForm="ngForm">
+            <label class="field" for="login-name"
+              >Your name <span class="required">*</span>
+              <input
+                id="login-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                maxlength="80"
+                required
+                [(ngModel)]="name"
+                placeholder="Enter your full name"
+            /></label>
+            <label class="field" for="login-phone"
+              >Mobile number <span class="required">*</span>
+              <input
+                id="login-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                inputmode="numeric"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                title="Enter a 10-digit mobile number"
+                required
+                [(ngModel)]="phone"
+                placeholder="10-digit mobile number"
+            /></label>
+            <p class="puja-login-notice" role="status" aria-live="polite">
+              {{ login.notice() }}
+            </p>
+            <button class="btn btn-primary btn-block" type="submit">
+              Request OTP
+            </button>
+          </form>
+        } @else {
+          <span class="eyebrow"
+            ><span class="eyebrow-line"></span>MOBILE VERIFICATION</span
+          >
+          <h2 id="login-title">Verify your number</h2>
+          <p class="puja-login-selection">
+            A real SMS cannot be sent in this demo. Use the demo code below
+            to continue.
+          </p>
+          <p class="puja-otp-demo-code">
+            Demo OTP <strong>{{ login.demoOtp() }}</strong>
+          </p>
+          <form (ngSubmit)="submitOtp()" #otpForm="ngForm">
+            <label class="field" for="login-otp"
+              >Enter 6-digit OTP
+              <input
+                id="login-otp"
+                name="otp"
+                type="text"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                required
+                [(ngModel)]="otp"
+                placeholder="Enter demo OTP"
+            /></label>
+            <p class="puja-login-notice" role="status" aria-live="polite">
+              {{ login.otpNotice() }}
+            </p>
+            <button class="btn btn-primary btn-block" type="submit">
+              Verify &amp; Continue
+            </button>
+            <button
+              class="puja-login-back"
+              type="button"
+              (click)="login.backToDetails()"
+            >
+              Back to details
+            </button>
+          </form>
+        }
+      </div>
+    </div>

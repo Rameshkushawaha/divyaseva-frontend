@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title">
+<title id="title">Shiva lingam decorated with flowers during puja</title>
+<defs>
+  <linearGradient id="room" x2="0" y2="1"><stop stop-color="#25110d"/><stop offset=".58" stop-color="#7a3918"/><stop offset="1" stop-color="#23100c"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#ffce71" stop-opacity=".88"/><stop offset=".26" stop-color="#df8129" stop-opacity=".48"/><stop offset="1" stop-color="#1b100b" stop-opacity="0"/></radialGradient>
+  <linearGradient id="stone" x2="1" y2="1"><stop stop-color="#121719"/><stop offset=".42" stop-color="#46504c"/><stop offset=".7" stop-color="#14191a"/><stop offset="1" stop-color="#080c0e"/></linearGradient>
+  <linearGradient id="basin" x2="0" y2="1"><stop stop-color="#48433b"/><stop offset=".48" stop-color="#171a19"/><stop offset="1" stop-color="#080a0b"/></linearGradient>
+  <linearGradient id="brass" x2="1" y2="1"><stop stop-color="#ffe29a"/><stop offset=".48" stop-color="#ba6d20"/><stop offset="1" stop-color="#57270e"/></linearGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="17"/></filter>
+  <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="960" height="420" fill="url(#room)"/>
+<ellipse cx="474" cy="188" rx="340" ry="260" fill="url(#glow)"/>
+<g fill="#ffc15a" opacity=".8" filter="url(#blur)">
+  <circle cx="78" cy="113" r="25"/><circle cx="188" cy="75" r="20"/><circle cx="300" cy="145" r="18"/>
+  <circle cx="698" cy="92" r="26"/><circle cx="825" cy="152" r="24"/><circle cx="744" cy="250" r="20"/>
+</g>
+<g fill="#f3bd55" opacity=".7">
+  <circle cx="128" cy="186" r="3"/><circle cx="238" cy="118" r="4"/><circle cx="694" cy="169" r="3"/>
+  <circle cx="818" cy="80" r="4"/><circle cx="766" cy="192" r="3"/><circle cx="339" cy="96" r="3"/>
+</g>
+<path d="M0 0h86l49 39-35 15 38 29-34 25 43 29-53 34 31 39-47 18 42 39-37 32 19 120H0Z" fill="#6a2d15" opacity=".8"/>
+<path d="M0 0h29v420H0Z" fill="#1d100d"/>
+<path d="M960 0H908l-42 51 35 23-45 33 49 34-32 31 42 31-31 34 29 40-35 33 37 29v111h50Z" fill="#582811" opacity=".78"/>
+<g opacity=".65" fill="none" stroke="#d08a3b">
+  <path d="M88 0v86m-13-19h26m-26 20 13 13 13-13M873 0v84m-13-18h26m-26 21 13 13 13-13" stroke-width="4"/>
+  <path d="M65 252q46-55 94 0M803 242q48-53 100 0" stroke-width="7"/>
+</g>
+<g filter="url(#shadow)">
+  <ellipse cx="477" cy="362" rx="257" ry="37" fill="#080b0c" opacity=".8"/>
+  <path d="M215 315q9-22 37-27h451q28 5 38 27l-44 56q-17 19-44 19H306q-29 0-48-20Z" fill="url(#basin)" stroke="#998052" stroke-width="5"/>
+  <ellipse cx="477" cy="316" rx="256" ry="39" fill="#121716" stroke="#c6a567" stroke-width="5"/>
+  <ellipse cx="477" cy="309" rx="206" ry="21" fill="#949188" opacity=".52"/>
+  <path d="M370 178q1-87 107-112 102 25 107 112l-10 91q-11 53-97 62-86-9-97-62Z" fill="url(#stone)" stroke="#92938a" stroke-width="5"/>
+  <ellipse cx="477" cy="177" rx="106" ry="36" fill="#252c2b"/>
+  <path d="M404 199q73 22 146 0M402 222q75 22 150 0M407 245q69 19 140 0" fill="none" stroke="#e6ddd0" stroke-linecap="round" stroke-width="14"/>
+  <circle cx="477" cy="222" r="10" fill="#ba2e22" stroke="#ef9b57" stroke-width="4"/>
+</g>
+<g>
+  <path d="M477 81q-21-26 0-53 21 27 0 53Z" fill="#ffb238"/>
+  <g fill="#ee7b91" stroke="#ffd19e" stroke-width="2">
+    <ellipse cx="477" cy="82" rx="8" ry="20"/><ellipse cx="477" cy="82" rx="8" ry="20" transform="rotate(45 477 82)"/>
+    <ellipse cx="477" cy="82" rx="8" ry="20" transform="rotate(90 477 82)"/><ellipse cx="477" cy="82" rx="8" ry="20" transform="rotate(135 477 82)"/>
+  </g>
+  <circle cx="477" cy="82" r="8" fill="#ffc957"/>
+</g>
+<g fill="#f2a22d">
+  <circle cx="293" cy="313" r="15"/><circle cx="311" cy="301" r="12"/><circle cx="331" cy="319" r="13"/>
+  <circle cx="632" cy="309" r="14"/><circle cx="651" cy="319" r="13"/><circle cx="668" cy="303" r="12"/>
+</g>
+<g fill="#f8d573">
+  <circle cx="286" cy="313" r="5"/><circle cx="307" cy="300" r="4"/><circle cx="330" cy="319" r="4"/>
+  <circle cx="628" cy="308" r="4"/><circle cx="652" cy="319" r="4"/><circle cx="670" cy="302" r="4"/>
+</g>
+<g fill="#e94f57">
+  <circle cx="359" cy="316" r="9"/><circle cx="382" cy="328" r="8"/><circle cx="578" cy="324" r="9"/><circle cx="600" cy="312" r="8"/>
+</g>
+<g>
+  <path d="M852 342h74l-10 14h-54Z" fill="url(#brass)"/>
+  <path d="M888 341V175l-10-28h21l-10 28m-15 93h30m-25-49h20" fill="none" stroke="url(#brass)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M888 142q-13-23 0-47 14 25 0 47Z" fill="#ffc64c"/>
+  <path d="M888 138q-6-12 0-22 7 11 0 22Z" fill="#fff3c2"/>
+</g>
+<g opacity=".72" fill="#ffbf51">
+  <path d="M90 365h65l-10 12h-45Z"/><path d="M122 364v-49q-8-15 0-30 9 15 0 30" fill="none" stroke="#d49a49" stroke-width="6"/>
+  <path d="M122 316q-12-17 0-32 13 16 0 32Z"/>
+</g>
+<rect y="395" width="960" height="25" fill="#160d0a" opacity=".55"/>
+</svg>
